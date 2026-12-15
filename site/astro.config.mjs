@@ -1,12 +1,16 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightImageZoom from 'starlight-image-zoom';
+import starlightLlmsTxt from 'starlight-llms-txt';
+import starlightPageActions from 'starlight-page-actions';
 import { readdirSync, readFileSync } from 'node:fs';
 
-// Until docs.powert8n.com is set up, the site lives under the repository's path on github.io.
-// For the custom domain: SITE_URL=https://docs.powert8n.com SITE_BASE=/ (see README).
+// The deploy workflow builds for https://docs.powert8n.com/ (SITE_URL, SITE_BASE=/).
+// Local builds default to the old github.io path.
 const site = process.env.SITE_URL ?? 'https://hu-it.github.io';
 const base = process.env.SITE_BASE ?? '/pt8n-user-guide-public';
+const ogImage = new URL(`${base.replace(/\/$/, '')}/og.jpg`, site).href;
 
 // One sidebar entry per example, in folder order, labelled with its title ("01 Set up the project").
 const examplesDir = new URL('../examples/', import.meta.url);
@@ -29,6 +33,24 @@ export default defineConfig({
       logo: { src: './src/assets/logo.png', alt: 'Power Testmation' },
       favicon: '/favicon.png',
       customCss: ['@fontsource-variable/inter', './src/styles/brand.css'],
+      plugins: [
+        starlightImageZoom(),
+        starlightLlmsTxt({
+          projectName: 'Power Testmation',
+          description: 'Power Testmation is an Azure DevOps extension for test management. Alicia, its AI tester, writes and organizes test cases; AI agents run them on runners you host; Knowledge lets Alicia see every synced test plan; test plans export to Playwright projects.',
+        }),
+        starlightPageActions({
+          actions: { chatgpt: true, claude: true, markdown: true, t3chat: false, v0: false, cursor: false, perplexity: false, githubCopilot: false },
+          share: true,
+        }),
+      ],
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: ogImage } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Power Testmation: your AI tester, inside Azure DevOps' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: ogImage } },
+      ],
       description: 'User guide and worked examples for Power Testmation and Alicia, the AI tester in Azure DevOps.',
       sidebar: [
         {

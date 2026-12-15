@@ -29,7 +29,8 @@
   background-clip: text;
   color: transparent;
 }
-.hero img {
+.hero img,
+.pt-hero-video {
   border-radius: var(--pt-radius);
   box-shadow: 0 0 40px hsl(230 80% 55% / 0.25);
 }
@@ -42,4 +43,14 @@
 .sl-link-button.primary {
   background: var(--pt-gradient);
   border-color: transparent;
+}
+
+/* Landing hero video: same frame as the screenshot it replaces */
+.pt-hero-video {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #141f5e;
 }
