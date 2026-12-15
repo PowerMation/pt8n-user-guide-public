@@ -40,6 +40,7 @@ export default defineConfig({
             { label: 'Playwright export', link: '/tour/playwright/' },
           ],
         },
+        { label: 'Videos', link: '/videos/' },
         { label: "What's new", link: '/whats-new/' },
         { label: 'User guide', items: [{ autogenerate: { directory: 'guide' } }] },
         {

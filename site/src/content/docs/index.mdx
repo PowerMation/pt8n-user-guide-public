@@ -31,18 +31,20 @@ import exportReady from './examples/11-playwright-export/img/11a-export-ready.jp
 
 ## Everything happens in your Azure DevOps project
 
+Test plans, suites, test cases and runs are ordinary Azure DevOps work items, so your boards, queries and permissions work with them. Users need only Basic access, not the Azure Test Plans licence. Power Testmation adds four things on top:
+
 <CardGrid>
-  <Card title="Test management in Azure DevOps" icon="list-format">
-    Test plans, suites, test cases and runs are ordinary Azure DevOps work items, so your boards, queries and permissions work with them. Users need only Basic access, not the Azure Test Plans licence.
-  </Card>
   <Card title="Alicia, your AI tester" icon="comment">
     A chat next to your test plan. Alicia writes test cases from a user story or a document, organizes suites, links requirements and finds duplicates. Nothing is saved until you say so.
   </Card>
   <Card title="AI agents that run your tests" icon="rocket">
     Agents run test cases on runners you host and report each step, the verdict, evidence and a screenshot. Steer one live in a supervised session and save it as a new test case.
   </Card>
-  <Card title="Knowledge and Playwright export" icon="open-book">
-    Knowledge lets Alicia see every synced plan, so she spots existing test cases and tells you which tests to run for a change. Export a plan as a Playwright project when you want code.
+  <Card title="Knowledge" icon="open-book">
+    Sync Knowledge and Alicia sees every synced test plan in the project. She spots tests that already exist, and when something changes she finds what you need for regression: ask which tests to run and she names them, with their plan and suite.
+  </Card>
+  <Card title="Playwright export" icon="laptop">
+    Export a test plan as a Playwright project, with one test file per test case and an Azure Pipelines file. It comes with coding agents that read each test case from Azure DevOps and pull Knowledge into the project, so they plan and write each test with what already exists in view. Use them in any IDE with AI coding tools, like VS Code with Claude Code.
   </Card>
 </CardGrid>
 
@@ -63,6 +65,8 @@ import exportReady from './examples/11-playwright-export/img/11a-export-ready.jp
 </Steps>
 
 ## See it in action
+
+Prefer video? Watch the [short clips](videos/), each under a minute.
 
 <Showcase title="Test cases from a user story, in minutes" image={drafts} alt="Alicia's draft test cases for a user story, each with steps and expected results" href="/tour/alicia/" linkText="How Alicia writes test cases">
   Point Alicia at a user story and she analyses its scope, drafts test cases with steps and expected results, and waits for your review. You change anything in plain words, and she creates them in the right suite, linked to the story.
