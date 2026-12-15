@@ -1,0 +1,16 @@
+{
+  "name": "pt8n-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-content": "node scripts/prepare-content.mjs",
+    "dev": "node scripts/prepare-content.mjs && astro dev",
+    "build": "node scripts/prepare-content.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1",
+    "sharp": "^0.35.6"
+  }
+}

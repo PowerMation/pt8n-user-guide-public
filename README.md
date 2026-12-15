@@ -8,7 +8,8 @@ The onboarding guide for Power Testmation (PT8N) and Alicia, the AI tester in Az
 |---|---|
 | `guide/` | The guide, one Markdown file per section, and its screenshots in `guide/img/`. |
 | `examples/` | Eleven worked examples, from an empty project to agent runs and a Playwright export. Start at [examples/README.md](examples/README.md). |
-| `build/` | The script and stylesheet that turn the guide into one HTML page and a PDF. |
+| `build/` | The script and stylesheet that turn the guide into one HTML page and a PDF, and `make_public.py` for the public copy. |
+| `site/` | The website (Astro + Starlight). It reads `guide/` and `examples/` when it builds. |
 
 Sections:
 
@@ -36,6 +37,19 @@ chrome --headless --no-pdf-header-footer --print-to-pdf=dist/pt8n-quick-help-gui
 On Windows, Chrome is usually `"C:\Program Files\Google\Chrome\Application\chrome.exe"`. Give it the full path to `print.html`.
 
 The build leaves out the "Notes for the reviewer" blocks, HTML comments and each section's footer, and shows the footer once at the end. `dist/` is not committed: attach the built files to a GitHub release instead.
+
+## Website
+
+The website is built from `guide/` and `examples/`; nothing is copied by hand. You need Node.js 22 or later.
+
+```
+cd site
+npm ci
+npm run dev      # http://localhost:4321/pt8n-user-guide-public/
+npm run build    # site/dist/
+```
+
+It is published from the public repository by `.github/workflows/deploy-site.yml` on every push to `main`. Until the custom domain is set up, it lives at https://hu-it.github.io/pt8n-user-guide-public/.
 
 ## Editing
 
