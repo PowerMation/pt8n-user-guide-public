@@ -49,7 +49,7 @@ npm run dev      # http://localhost:4321/pt8n-user-guide-public/
 npm run build    # site/dist/
 ```
 
-It is published from the public repository by `.github/workflows/deploy-site.yml` on every push to `main`. Until the custom domain is set up, it lives at https://hu-it.github.io/pt8n-user-guide-public/.
+It is published from the public repository by `.github/workflows/deploy-site.yml` on every push to `main`. It lives at https://docs.powert8n.com/ (a DNS CNAME record `docs` points to the GitHub organization's `github.io` address; the custom domain is set in the public repository's Settings > Pages). Local builds keep the `/pt8n-user-guide-public/` path unless you set `SITE_URL` and `SITE_BASE`.
 
 ## Editing
 

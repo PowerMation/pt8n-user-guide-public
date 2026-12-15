@@ -18,11 +18,15 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'hu-it/pt8n-user-guide-public'
+    # Any organization, so the check survives moving the repository.
+    if: endsWith(github.repository, '/pt8n-user-guide-public')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
+        env:
+          SITE_URL: https://docs.powert8n.com
+          SITE_BASE: /
         with:
           path: ./site
   deploy:
