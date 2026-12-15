@@ -1,0 +1,66 @@
+---
+// One showcase row on the landing page: a screenshot beside a short pitch. `reverse` puts the image on the left.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  image: ImageMetadata;
+  alt: string;
+  href: string;
+  linkText: string;
+  reverse?: boolean;
+}
+const { title, image, alt, href, linkText, reverse = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class:list={['showcase', 'not-content', { reverse }]}>
+  <div class="text">
+    <h3>{title}</h3>
+    <div class="body"><slot /></div>
+    <a class="more" href={`${base}${href}`}>{linkText} →</a>
+  </div>
+  <Image src={image} alt={alt} widths={[640, 960, 1280]} sizes="(min-width: 50rem) 34rem, 100vw" />
+</section>
+
+<style>
+  .showcase {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    margin-block: 3.5rem;
+  }
+  @media (min-width: 50rem) {
+    .showcase {
+      grid-template-columns: 1fr 1.4fr;
+    }
+    .showcase.reverse .text {
+      order: 2;
+    }
+  }
+  h3 {
+    font-size: var(--sl-text-2xl);
+    line-height: 1.25;
+    color: var(--sl-color-white);
+    margin-bottom: 0.75rem;
+  }
+  .body {
+    color: var(--sl-color-gray-2);
+    line-height: 1.6;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--sl-color-accent);
+    text-decoration: none;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--pt-radius);
+    border: 1px solid var(--sl-color-gray-5);
+    box-shadow: 0 0 40px hsl(230 80% 55% / 0.18);
+  }
+</style>

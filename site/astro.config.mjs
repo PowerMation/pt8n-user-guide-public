@@ -26,8 +26,21 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Power Testmation',
+      logo: { src: './src/assets/logo.png', alt: 'Power Testmation' },
+      favicon: '/favicon.png',
+      customCss: ['@fontsource-variable/inter', './src/styles/brand.css'],
       description: 'User guide and worked examples for Power Testmation and Alicia, the AI tester in Azure DevOps.',
       sidebar: [
+        {
+          label: 'Product tour',
+          items: [
+            { label: 'Alicia writes your test cases', link: '/tour/alicia/' },
+            { label: 'AI agents run them', link: '/tour/agents/' },
+            { label: 'Knowledge', link: '/tour/knowledge/' },
+            { label: 'Playwright export', link: '/tour/playwright/' },
+          ],
+        },
+        { label: "What's new", link: '/whats-new/' },
         { label: 'User guide', items: [{ autogenerate: { directory: 'guide' } }] },
         {
           label: 'Examples',
@@ -38,6 +51,7 @@ export default defineConfig({
         },
       ],
       lastUpdated: false,
+      social: [{ icon: 'external', label: 'Power Testmation website', href: 'https://powert8n.com' }],
       pagination: true,
     }),
   ],

@@ -1,0 +1,45 @@
+/* Power Testmation brand, taken from powert8n.com: primary hsl(230 80% 55%), secondary hsl(270 70% 60%),
+   accent hsl(190 95% 45%), text hsl(220 20% 20%), font Inter, radius 0.75rem. */
+
+:root {
+  --sl-font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pt-primary: #304fe8;
+  --pt-secondary: #9952e0;
+  --pt-cyan: #06bbe0;
+  --pt-gradient: linear-gradient(135deg, var(--pt-primary), var(--pt-secondary));
+  --pt-radius: 0.75rem;
+
+  /* dark theme */
+  --sl-color-accent-low: #141f5e;
+  --sl-color-accent: #7088f5;
+  --sl-color-accent-high: #ccd5fd;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dde3fd;
+  --sl-color-accent: #304fe8;
+  --sl-color-accent-high: #16288a;
+  --sl-color-white: #29303d;
+}
+
+/* Hero: the product name in the brand gradient, as on powert8n.com */
+.hero h1 {
+  background: linear-gradient(90deg, var(--pt-primary), var(--pt-cyan) 55%, var(--pt-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero img {
+  border-radius: var(--pt-radius);
+  box-shadow: 0 0 40px hsl(230 80% 55% / 0.25);
+}
+
+.sl-markdown-content img {
+  border-radius: 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+}
+
+.sl-link-button.primary {
+  background: var(--pt-gradient);
+  border-color: transparent;
+}

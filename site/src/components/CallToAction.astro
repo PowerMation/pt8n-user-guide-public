@@ -1,0 +1,54 @@
+---
+// Closing banner on the landing page.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="cta not-content">
+  <h2>Try Power Testmation free for 30 days</h2>
+  <p>Install it from the Visual Studio Marketplace. The trial starts when your team first opens it.</p>
+  <div class="buttons">
+    <a class="primary" href="https://marketplace.visualstudio.com/items?itemName=hu-it.pt8n">Get it on the Marketplace</a>
+    <a class="secondary" href={`${base}/guide/01-getting-started/`}>Read the getting started guide</a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    margin-block: 4rem 2rem;
+    padding: 2.5rem 2rem;
+    border-radius: var(--pt-radius);
+    background: var(--pt-gradient);
+    color: #fff;
+    text-align: center;
+  }
+  h2 {
+    color: #fff;
+    font-size: var(--sl-text-3xl);
+    margin-bottom: 0.5rem;
+  }
+  p {
+    margin: 0 auto 1.5rem;
+    max-width: 36rem;
+    opacity: 0.9;
+  }
+  .buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  a {
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .primary {
+    background: #fff;
+    color: #304fe8;
+  }
+  .secondary {
+    border: 1px solid rgb(255 255 255 / 0.7);
+    color: #fff;
+  }
+</style>

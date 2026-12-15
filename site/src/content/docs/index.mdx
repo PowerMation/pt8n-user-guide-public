@@ -1,16 +1,131 @@
 ---
-title: Power Testmation
-description: Alicia, your AI tester inside Azure DevOps. User guide and worked examples.
+title: Your AI tester, inside Azure DevOps
+description: Power Testmation brings test plans, Alicia the AI tester and AI agent runs into Azure DevOps. User guide, product tour and worked examples.
 template: splash
 hero:
-  tagline: Alicia, your AI tester inside Azure DevOps, writes and organizes your test cases, runs them with AI agents and exports them to Playwright.
+  title: Your AI tester, inside Azure DevOps
+  tagline: Power Testmation puts your test plans in Azure DevOps. Alicia, your AI tester, writes and organizes the test cases, AI agents run them, and Playwright export turns them into code.
+  image:
+    file: ./examples/09-agent-run-website/img/09d-passed.jpg
+    alt: An AI agent run of test case 15495 marked Passed in Power Testmation, inside Azure DevOps
   actions:
+    - text: Get it on the Marketplace
+      link: https://marketplace.visualstudio.com/items?itemName=hu-it.pt8n
+      icon: external
     - text: Read the user guide
       link: guide/01-getting-started/
+      variant: secondary
       icon: right-arrow
     - text: See the examples
       link: examples/
       variant: minimal
 ---
 
-This is the phase 1 skeleton. The branded landing page, product tour and videos come in phase 2.
+import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import Showcase from '../../components/Showcase.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import drafts from './examples/03-test-cases-from-a-user-story/img/03b-drafts.jpg';
+import regression from './examples/04-first-knowledge-sync/img/04i-regression-answer.jpg';
+import results from './examples/09-agent-run-website/img/09e-results.jpg';
+import exportReady from './examples/11-playwright-export/img/11a-export-ready.jpg';
+
+## Everything happens in your Azure DevOps project
+
+<CardGrid>
+  <Card title="Test management in Azure DevOps" icon="list-format">
+    Test plans, suites, test cases and runs are ordinary Azure DevOps work items, so your boards, queries and permissions work with them. Users need only Basic access, not the Azure Test Plans licence.
+  </Card>
+  <Card title="Alicia, your AI tester" icon="comment">
+    A chat next to your test plan. Alicia writes test cases from a user story or a document, organizes suites, links requirements and finds duplicates. Nothing is saved until you say so.
+  </Card>
+  <Card title="AI agents that run your tests" icon="rocket">
+    Agents run test cases on runners you host and report each step, the verdict, evidence and a screenshot. Steer one live in a supervised session and save it as a new test case.
+  </Card>
+  <Card title="Knowledge and Playwright export" icon="open-book">
+    Knowledge lets Alicia see every synced plan, so she spots existing test cases and tells you which tests to run for a change. Export a plan as a Playwright project when you want code.
+  </Card>
+</CardGrid>
+
+## How it works
+
+<Steps>
+
+1. **Install** Power Testmation from the Visual Studio Marketplace. An organization admin does this once, and a 30-day trial starts.
+
+2. **Create a test plan** in the new Power Testmation group in your project's menu.
+
+3. **Ask Alicia** to write test cases from a user story. Review her drafts, change what you want, and let her create them.
+
+4. **Run them** by hand, or let an AI agent run them on a runner and watch it live.
+
+5. **Export** the plan to Playwright when you want the tests as code, and finish them in any IDE with AI coding tools, like VS Code with Claude Code.
+
+</Steps>
+
+## See it in action
+
+<Showcase title="Test cases from a user story, in minutes" image={drafts} alt="Alicia's draft test cases for a user story, each with steps and expected results" href="/tour/alicia/" linkText="How Alicia writes test cases">
+  Point Alicia at a user story and she analyses its scope, drafts test cases with steps and expected results, and waits for your review. You change anything in plain words, and she creates them in the right suite, linked to the story.
+</Showcase>
+
+<Showcase title="“Which tests should we run for this change?”" image={regression} alt="Alicia recommends two regression test cases after searching nine test cases across four synced plans" href="/tour/knowledge/" linkText="How Knowledge works" reverse>
+  With Knowledge synced, Alicia searches every plan in the project before she answers. Ask which test cases cover a change and she names them, with the plan and suite each one lives in.
+</Showcase>
+
+<Showcase title="Watch an AI agent run your test" image={results} alt="Test execution results of an agent run: passed, with run id, times, environment and nine steps" href="/tour/agents/" linkText="How AI agent runs work">
+  Run a test case, or ask Alicia to run a whole suite. The live dock shows every step as it happens, and the results keep the verdict, the times, the steps and a screenshot of the final state.
+</Showcase>
+
+<Showcase title="From test plan to Playwright project" image={exportReady} alt="Alicia's message: the Playwright project is ready to download, with first steps" href="/tour/playwright/" linkText="How the export works" reverse>
+  Ask Alicia to export a plan. You get a Playwright project with one test file per test case, an Azure Pipelines file, and instructions your coding agent can follow to write each test.
+</Showcase>
+
+## Learn by example
+
+Eleven walkthroughs recorded in a real Azure DevOps project, from an empty project to agent runs and a Playwright export.
+
+<CardGrid>
+  <LinkCard title="Set up the project" description="Environments, user stories and the Knowledge repository." href="examples/01-set-up-the-project/" />
+  <LinkCard title="Alicia writes test cases from a user story" description="Scope analysis, drafts, review and create." href="examples/03-test-cases-from-a-user-story/" />
+  <LinkCard title="Run website tests with an AI agent" description="One test case from its menu, then a whole suite from the chat." href="examples/09-agent-run-website/" />
+  <LinkCard title="All 11 examples" description="With short reading paths by topic." href="examples/" />
+</CardGrid>
+
+## Questions
+
+<details>
+<summary>Do our testers need the Azure Test Plans licence?</summary>
+
+No. Each user needs only the Basic access level in Azure DevOps, plus a Power Testmation licence. See [What you need](guide/01-getting-started/#12-what-you-need).
+
+</details>
+
+<details>
+<summary>Which Azure DevOps does it work with?</summary>
+
+Azure DevOps Services, the cloud version on `dev.azure.com`.
+
+</details>
+
+<details>
+<summary>Where do the AI agents run?</summary>
+
+On runners: Docker containers that you host. You only need one if you want agents to run tests. See [Running tests with AI agents](guide/04-running-tests/).
+
+</details>
+
+<details>
+<summary>Is there a free trial?</summary>
+
+Yes, 30 days from the first time someone in your organization opens Power Testmation. The Knowledge add-on has its own free 30-day trial.
+
+</details>
+
+<details>
+<summary>Does Alicia answer in my language?</summary>
+
+Yes. Alicia answers in the language you write in.
+
+</details>
+
+<CallToAction />
