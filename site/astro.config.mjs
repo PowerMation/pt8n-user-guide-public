@@ -36,6 +36,7 @@ export default defineConfig({
           items: [
             { label: 'Alicia writes your test cases', link: '/tour/alicia/' },
             { label: 'AI agents run them', link: '/tour/agents/' },
+            { label: 'Supervised sessions', link: '/tour/supervised/' },
             { label: 'Knowledge', link: '/tour/knowledge/' },
             { label: 'Playwright export', link: '/tour/playwright/' },
           ],

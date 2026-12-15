@@ -27,18 +27,23 @@ import CallToAction from '../../components/CallToAction.astro';
 import drafts from './examples/03-test-cases-from-a-user-story/img/03b-drafts.jpg';
 import regression from './examples/04-first-knowledge-sync/img/04i-regression-answer.jpg';
 import results from './examples/09-agent-run-website/img/09e-results.jpg';
+import session from './examples/10-supervised-session/img/10c-turn2-answer.jpg';
 import exportReady from './examples/11-playwright-export/img/11a-export-ready.jpg';
 
 ## Everything happens in your Azure DevOps project
 
-Test plans, suites, test cases and runs are ordinary Azure DevOps work items, so your boards, queries and permissions work with them. Users need only Basic access, not the Azure Test Plans licence. Power Testmation adds four things on top:
-
 <CardGrid>
+  <Card title="Test management in Azure DevOps" icon="list-format">
+    Test plans, suites, test cases and runs are ordinary Azure DevOps work items, so your boards, queries and permissions work with them. Users need only Basic access, not the Azure Test Plans licence.
+  </Card>
   <Card title="Alicia, your AI tester" icon="comment">
     A chat next to your test plan. Alicia writes test cases from a user story or a document, organizes suites, links requirements and finds duplicates. Nothing is saved until you say so.
   </Card>
   <Card title="AI agents that run your tests" icon="rocket">
-    Agents run test cases on runners you host and report each step, the verdict, evidence and a screenshot. Steer one live in a supervised session and save it as a new test case.
+    Agents run test cases on runners you host and report each step, the verdict, evidence and a screenshot.
+  </Card>
+  <Card title="Supervised sessions" icon="pencil">
+    Tell an agent in plain words what to test, watch it work and steer it turn by turn. When it got it right, save the session as a new test case that agents can run again.
   </Card>
   <Card title="Knowledge" icon="open-book">
     Sync Knowledge and Alicia sees every synced test plan in the project. She spots tests that already exist, and when something changes she finds what you need for regression: ask which tests to run and she names them, with their plan and suite.
@@ -58,7 +63,7 @@ Test plans, suites, test cases and runs are ordinary Azure DevOps work items, so
 
 3. **Ask Alicia** to write test cases from a user story. Review her drafts, change what you want, and let her create them.
 
-4. **Run them** by hand, or let an AI agent run them on a runner and watch it live.
+4. **Run them** by hand, or let an AI agent run them on a runner and watch it live. Or steer an agent yourself in a **supervised session** and save it as a new test case.
 
 5. **Export** the plan to Playwright when you want the tests as code, and finish them in any IDE with AI coding tools, like VS Code with Claude Code.
 
@@ -80,7 +85,11 @@ Prefer video? Watch the [short clips](videos/), each under a minute.
   Run a test case, or ask Alicia to run a whole suite. The live dock shows every step as it happens, and the results keep the verdict, the times, the steps and a screenshot of the final state.
 </Showcase>
 
-<Showcase title="From test plan to Playwright project" image={exportReady} alt="Alicia's message: the Playwright project is ready to download, with first steps" href="/tour/playwright/" linkText="How the export works" reverse>
+<Showcase title="Steer an agent, then save it as a test case" image={session} alt="A supervised session: the tester's second message steers the agent, and it answers with the price it found and the screenshot it ended on" href="/tour/supervised/" linkText="How supervised sessions work" reverse>
+  Tell an agent what to check in plain words and watch it work in a real browser. If it gets stuck, interrupt it and point the way. When it got it right, save the session as a new test case, ready for agents to run again.
+</Showcase>
+
+<Showcase title="From test plan to Playwright project" image={exportReady} alt="Alicia's message: the Playwright project is ready to download, with first steps" href="/tour/playwright/" linkText="How the export works">
   Ask Alicia to export a plan. You get a Playwright project with one test file per test case, an Azure Pipelines file, and instructions your coding agent can follow to write each test.
 </Showcase>
 

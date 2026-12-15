@@ -23,11 +23,9 @@ Each result keeps the outcome, every step, the total time next to the execution 
 
 ![Test execution results: the outcome, the times, the agent's sentence and the steps](../guide/img/s16b-run-results.jpg)
 
-## Supervised sessions
+## Steer one yourself
 
-Tell an agent in plain words what to do, watch it work, and steer it turn by turn. When it got it right, save the session as a new test case, with its replay.
-
-![A supervised session with two turns: the tester steers the agent and it completes the task](../guide/img/s17a-session-turns.jpg)
+Want to guide the agent step by step instead? Start a [supervised session](../supervised/), and save what it did as a new test case.
 
 ## Learn more
 
