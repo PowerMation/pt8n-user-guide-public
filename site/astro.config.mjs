@@ -62,6 +62,7 @@ export default defineConfig({
             { label: 'QA tester', link: '/start/tester/' },
             { label: 'Developer', link: '/start/developer/' },
             { label: 'Coming from Azure Test Plans', link: '/azure-test-plans/' },
+            { label: 'How we compare', link: '/compare/' },
           ],
         },
         {

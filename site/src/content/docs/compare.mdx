@@ -1,0 +1,37 @@
+---
+title: How Power Testmation compares
+description: Power Testmation next to Azure Test Plans, TestRail, Testmo, Zephyr, Xray and Tricentis qTest, on the main features and price.
+tableOfContents: false
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import CompareTable from '../../components/CompareTable.astro';
+import { sources, checked } from '../../data/competitors.mjs';
+
+Power Testmation is test management that lives inside Azure DevOps, with an AI tester that writes your test cases and AI agents that run them. Here is how it sits next to the best-known test management tools.
+
+<Aside type="caution" title="Gathered from each vendor's public website">
+We put this table together from each product's own website and pricing page in {checked}. It may have mistakes, and features and prices change often. “Not listed” means we didn't find it on their site, not that the product can't do it. Please check with each vendor before you decide, and [tell us](https://powert8n.com) if something here is wrong so we can fix it.
+</Aside>
+
+<CompareTable />
+
+## What only Power Testmation does
+
+- **[AI agents run your test cases](../tour/agents/)** in a real browser on runners you host, and save every step, the verdict and a screenshot as an ordinary Azure DevOps test run.
+- **[Supervised sessions](../tour/supervised/)** let you steer an agent in plain words and save what it did as a new test case.
+- **[Knowledge](../tour/knowledge/)** lets Alicia see every synced test plan in the project, so she can tell you which tests to run for a change.
+- **[Playwright export](../tour/playwright/)** turns a test plan into a Playwright project with coding agents that read each test case from Azure DevOps.
+
+Coming from Azure Test Plans? See [how to move your suites over](../azure-test-plans/).
+
+<details>
+<summary>Sources</summary>
+
+<ul>
+  {sources.map(([title, href]) => <li><a href={href}>{title}</a></li>)}
+</ul>
+
+</details>
+
+<p class="pt-small-print">Product names are trademarks of their owners. Power Testmation is not affiliated with or endorsed by any of the companies named here. Prices are list prices in US dollars as shown on each vendor's site in {checked}, without taxes or discounts.</p>

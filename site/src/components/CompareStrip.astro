@@ -1,0 +1,75 @@
+---
+// Slim banner on the landing page that points to /compare/.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const names = ['Azure Test Plans', 'TestRail', 'Testmo', 'Zephyr', 'Xray', 'qTest'];
+---
+
+<a class="strip not-content" href={`${base}/compare/`}>
+  <span class="badge">Compare</span>
+  <span class="body">
+    <strong>How does Power Testmation stack up?</strong>
+    <span class="names">Side by side with {names.join(', ')}: features and price.</span>
+  </span>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .strip {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 2.5rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--pt-radius);
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--sl-color-bg), var(--sl-color-bg)) padding-box,
+      linear-gradient(90deg, var(--pt-primary), var(--pt-cyan) 55%, var(--pt-secondary)) border-box;
+    box-shadow: 0 0 24px hsl(230 80% 55% / 0.15);
+    text-decoration: none;
+    color: var(--sl-color-white);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .strip:hover {
+    box-shadow: 0 0 32px hsl(230 80% 55% / 0.3);
+    transform: translateY(-1px);
+  }
+  .badge {
+    flex: none;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--pt-gradient);
+    color: #fff;
+    font-size: var(--sl-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  strong {
+    font-size: var(--sl-text-base);
+  }
+  .names {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+  .arrow {
+    font-size: 1.4rem;
+    color: var(--sl-color-accent);
+  }
+  @media (max-width: 40rem) {
+    .strip {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .arrow {
+      display: none;
+    }
+  }
+</style>

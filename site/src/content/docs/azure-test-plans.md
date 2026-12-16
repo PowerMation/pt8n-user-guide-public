@@ -16,6 +16,8 @@ Power Testmation is test management inside Azure DevOps, like Azure Test Plans. 
 
 Microsoft lists Basic + Test Plans at $52 per user per month and Basic at $6, with the first five Basic users free ([Azure DevOps pricing](https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/), checked December 2026).
 
+Comparing more tools? See [Power Testmation next to TestRail, Testmo, Zephyr, Xray and qTest](../compare/).
+
 ## What Power Testmation adds
 
 - **[Alicia, your AI tester](../tour/alicia/).** She writes test cases from a user story, a document or a sentence, organizes suites, links requirements and finds duplicates. Nothing is saved until you say so.

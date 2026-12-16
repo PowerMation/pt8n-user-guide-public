@@ -54,3 +54,13 @@
   aspect-ratio: 16 / 9;
   background: #141f5e;
 }
+
+.pt-small-print {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
+
+/* The compare page needs the room for its seven-column table */
+:root:has(.compare) {
+  --sl-content-width: 76rem;
+}

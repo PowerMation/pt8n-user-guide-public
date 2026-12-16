@@ -23,6 +23,7 @@ hero:
 import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 import Showcase from '../../components/Showcase.astro';
 import CallToAction from '../../components/CallToAction.astro';
+import CompareStrip from '../../components/CompareStrip.astro';
 import drafts from './examples/03-test-cases-from-a-user-story/img/03b-drafts.jpg';
 import regression from './examples/04-first-knowledge-sync/img/04i-regression-answer.jpg';
 import results from './examples/09-agent-run-website/img/09e-results.jpg';
@@ -51,6 +52,8 @@ import exportReady from './examples/11-playwright-export/img/11a-export-ready.jp
     Export a test plan as a Playwright project, with one test file per test case and an Azure Pipelines file. It comes with coding agents that read each test case from Azure DevOps and pull Knowledge into the project, so they plan and write each test with what already exists in view. Use them in any IDE with AI coding tools, like VS Code with Claude Code.
   </Card>
 </CardGrid>
+
+<CompareStrip />
 
 ## How it works
 
