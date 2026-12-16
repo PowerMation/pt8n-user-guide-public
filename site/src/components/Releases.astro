@@ -1,0 +1,39 @@
+---
+import { releases } from '../data/releases.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmt = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<div class="pt-releases">
+  {
+    releases.map((r) => (
+      <section class="pt-release" id={`v${r.version.replaceAll('.', '-')}`}>
+        <h2>{r.version}</h2>
+        <p class="pt-release-date">
+          Released <time datetime={r.date}>{fmt(r.date)}</time>
+        </p>
+        <ul>
+          {r.items.map((i) => (
+            <li>
+              <strong>{i.title}.</strong> {i.text}
+              {i.link && (
+                <>
+                  {' '}
+                  <a href={`${base}${i.link}`}>Learn more</a>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .pt-release-date {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    margin-top: 0.25rem;
+  }
+</style>

@@ -1,0 +1,248 @@
+---
+// A click-through demo of example 03: Alicia turns a user story into test cases.
+// Each step shows a real screenshot, what happened, and a hotspot on where you act next.
+import { getImage } from 'astro:assets';
+import a from '../content/docs/examples/03-test-cases-from-a-user-story/img/03a-scope-analysis.jpg';
+import b from '../content/docs/examples/03-test-cases-from-a-user-story/img/03b-drafts.jpg';
+import c from '../content/docs/examples/03-test-cases-from-a-user-story/img/03c-draft-updated.jpg';
+import d from '../content/docs/examples/03-test-cases-from-a-user-story/img/03d-test-2-guessed-links.jpg';
+import e from '../content/docs/examples/03-test-cases-from-a-user-story/img/03e-created-and-linked.jpg';
+import f from '../content/docs/examples/03-test-cases-from-a-user-story/img/03f-suite-with-test-cases.jpg';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const raw = [
+  {
+    img: a,
+    alt: "Alicia's scope and coverage analysis for user story 15456",
+    title: 'Alicia proposes the scope',
+    text: 'She read user story 15456 and the suite, and lists what to test, one row per acceptance criterion. Nothing is written yet: she asks for your approval first.',
+    next: 'Yes, I approve. Draft the test cases.',
+    spot: [50, 88],
+  },
+  {
+    img: b,
+    alt: "Alicia's three draft test cases",
+    title: 'Three drafts to review',
+    text: 'Each draft has a description, preconditions, steps and expected results. Test 3 checks the Product page, which has its own suite.',
+    next: 'Two changes: leave test 3 out, because it belongs in the Product page suite. In test 2, open each main navigation link in its own step.',
+    spot: [50, 88],
+  },
+  {
+    img: c,
+    alt: 'Alicia confirms the drafts were updated',
+    title: 'Changed in plain words',
+    text: 'Test 3 is out and test 2 now has one step per link. Before approving, check the details.',
+    next: 'Show me test 2 as it is now.',
+    spot: [50, 88],
+  },
+  {
+    img: d,
+    alt: 'Test 2 with steps for Home, Product, Pricing and Legal',
+    title: 'Catch what she guessed',
+    text: "Alicia hasn't seen the site, so she guessed the menu: Pricing and Legal aren't in it. This is why you review drafts. Give her the facts and approve in one message.",
+    next: 'The main navigation has Home, Product and Contact. Fix test 2, then create both test cases and link them to user story 15456.',
+    spot: [50, 88],
+  },
+  {
+    img: e,
+    alt: 'Alicia reports both test cases created and linked to 15456',
+    title: 'Created and linked',
+    text: 'Alicia created both test cases in the suite and linked them to the user story, so the story shows which tests cover it.',
+    next: 'Open Plan suites to see them.',
+    spot: [9, 9],
+  },
+  {
+    img: f,
+    alt: 'The Home and navigation suite with its two new test cases',
+    title: 'Ready to run',
+    text: 'The suite has its two new test cases, ready to run by hand or with an AI agent. In our example it took about two minutes from the first message, and nobody typed a single step.',
+    next: null,
+    spot: [37, 91],
+  },
+];
+const steps = await Promise.all(
+  raw.map(async (s) => ({ ...s, src: (await getImage({ src: s.img, format: 'webp', width: 800 })).src }))
+);
+---
+
+<div class="pt-demo not-content" data-step="0">
+  <div class="pt-demo-intro">
+    <p class="pt-demo-kicker">Interactive demo · 6 steps</p>
+    <h2>Turn a user story into test cases</h2>
+    <p>
+      In the Alicia tab next to your test plan, a tester asks:
+      <q>Write test cases for user story 15456 in this suite.</q> Click through what happens next, using real screens from
+      our <a href={`${base}/examples/03-test-cases-from-a-user-story/`}>example project</a>.
+    </p>
+    <button class="pt-demo-start" type="button">Start the demo</button>
+  </div>
+  {
+    steps.map((s, i) => (
+      <figure class="pt-demo-step" data-index={i + 1} hidden>
+        <div class="pt-demo-frame">
+          <img src={s.src} alt={s.alt} width="800" height="546" loading="lazy" decoding="async" />
+          <button
+            class="pt-demo-spot"
+            type="button"
+            style={`left:${s.spot[0]}%;top:${s.spot[1]}%`}
+            aria-label={s.next ? `Next: ${s.next}` : 'Finish the demo'}
+          />
+        </div>
+        <figcaption>
+          <p class="pt-demo-count">Step {i + 1} of {steps.length}</p>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          {s.next && (
+            <p class="pt-demo-next">
+              <span>Next, you say</span> {s.next}
+            </p>
+          )}
+          <div class="pt-demo-nav">
+            <button type="button" class="pt-demo-back">Back</button>
+            <button type="button" class="pt-demo-forward">{s.next ? 'Next' : 'Finish'}</button>
+          </div>
+        </figcaption>
+      </figure>
+    ))
+  }
+  <div class="pt-demo-end" hidden>
+    <h2>That's Alicia</h2>
+    <p>She asked twice before writing anything, took changes in plain words, and created linked test cases in your suite.</p>
+    <div class="pt-demo-nav">
+      <a class="pt-demo-cta" href="https://marketplace.visualstudio.com/items?itemName=hu-it.pt8n">Try it free for 30 days</a>
+      <a href={`${base}/tour/alicia/`}>More about Alicia</a>
+      <button type="button" class="pt-demo-restart">Watch again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.pt-demo')) {
+    const steps = [...root.querySelectorAll<HTMLElement>('.pt-demo-step')];
+    const intro = root.querySelector<HTMLElement>('.pt-demo-intro')!;
+    const end = root.querySelector<HTMLElement>('.pt-demo-end')!;
+    const show = (n: number) => {
+      intro.hidden = n !== 0;
+      end.hidden = n !== steps.length + 1;
+      steps.forEach((s, i) => (s.hidden = i + 1 !== n));
+      root.dataset.step = String(n);
+      if (n > 0) root.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    const at = () => Number(root.dataset.step);
+    root.querySelector('.pt-demo-start')!.addEventListener('click', () => show(1));
+    root.querySelector('.pt-demo-restart')!.addEventListener('click', () => show(1));
+    root.querySelectorAll('.pt-demo-spot, .pt-demo-forward').forEach((b) => b.addEventListener('click', () => show(at() + 1)));
+    root.querySelectorAll('.pt-demo-back').forEach((b) => b.addEventListener('click', () => show(Math.max(0, at() - 1))));
+    root.addEventListener('keydown', (e) => {
+      if (at() === 0) return;
+      if (e.key === 'ArrowRight') show(Math.min(steps.length + 1, at() + 1));
+      if (e.key === 'ArrowLeft') show(Math.max(0, at() - 1));
+    });
+  }
+</script>
+
+<style>
+  .pt-demo {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--pt-radius, 0.75rem);
+    padding: 1.5rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .pt-demo h2 {
+    font-size: var(--sl-text-2xl);
+    margin: 0.25rem 0 0.75rem;
+  }
+  .pt-demo h3 {
+    font-size: var(--sl-text-xl);
+    margin: 0.25rem 0 0.5rem;
+  }
+  .pt-demo p {
+    margin: 0 0 0.75rem;
+  }
+  .pt-demo-kicker,
+  .pt-demo-count {
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+  .pt-demo-step:not([hidden]) {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+  .pt-demo-frame {
+    position: relative;
+  }
+  .pt-demo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+  }
+  .pt-demo-spot {
+    position: absolute;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: -1.125rem 0 0 -1.125rem;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: var(--pt-primary, #304fe8);
+    box-shadow: 0 0 0 0 hsl(230 80% 55% / 0.6);
+    cursor: pointer;
+    animation: pt-pulse 1.6s infinite;
+  }
+  @keyframes pt-pulse {
+    to {
+      box-shadow: 0 0 0 1.25rem hsl(230 80% 55% / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pt-demo-spot {
+      animation: none;
+    }
+  }
+  .pt-demo-next {
+    border-left: 3px solid var(--pt-primary, #304fe8);
+    padding: 0.5rem 0.75rem;
+    background: var(--sl-color-gray-6);
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  .pt-demo-next span {
+    display: block;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+  .pt-demo-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .pt-demo button,
+  .pt-demo-cta {
+    font: inherit;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-gray-4);
+    background: transparent;
+    color: var(--sl-color-white);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .pt-demo .pt-demo-start,
+  .pt-demo .pt-demo-forward,
+  .pt-demo-cta {
+    background: var(--pt-gradient, #304fe8);
+    border-color: transparent;
+    color: #fff;
+  }
+  .pt-demo .pt-demo-spot {
+    padding: 0;
+    border: 3px solid #fff;
+    background: var(--pt-primary, #304fe8);
+  }
+</style>

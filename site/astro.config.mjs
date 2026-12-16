@@ -45,6 +45,7 @@ export default defineConfig({
         }),
       ],
       head: [
+        { tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'Power Testmation changelog', href: `${base.replace(/\/$/, '')}/changelog.xml` } },
         { tag: 'meta', attrs: { property: 'og:image', content: ogImage } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
@@ -54,8 +55,19 @@ export default defineConfig({
       description: 'User guide and worked examples for Power Testmation and Alicia, the AI tester in Azure DevOps.',
       sidebar: [
         {
+          label: 'Start here',
+          items: [
+            { label: 'Azure DevOps admin', link: '/start/admin/' },
+            { label: 'QA lead', link: '/start/qa-lead/' },
+            { label: 'QA tester', link: '/start/tester/' },
+            { label: 'Developer', link: '/start/developer/' },
+            { label: 'Coming from Azure Test Plans', link: '/azure-test-plans/' },
+          ],
+        },
+        {
           label: 'Product tour',
           items: [
+            { label: 'Interactive demo', link: '/demo/' },
             { label: 'Alicia writes your test cases', link: '/tour/alicia/' },
             { label: 'AI agents run them', link: '/tour/agents/' },
             { label: 'Supervised sessions', link: '/tour/supervised/' },
@@ -64,7 +76,7 @@ export default defineConfig({
           ],
         },
         { label: 'Videos', link: '/videos/' },
-        { label: "What's new", link: '/whats-new/' },
+        { label: 'Changelog', link: '/whats-new/' },
         { label: 'User guide', items: [{ autogenerate: { directory: 'guide' } }] },
         {
           label: 'Examples',
