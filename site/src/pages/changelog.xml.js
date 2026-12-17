@@ -11,7 +11,7 @@ export function GET(context) {
     trailingSlash: false,
     items: releases.map((r) => ({
       title: `Power Testmation ${r.version}`,
-      pubDate: new Date(`${r.date}T12:00:00Z`),
+      pubDate: new Date(`${r.date.length === 7 ? `${r.date}-01` : r.date}T12:00:00Z`),
       description: r.summary,
       link: `${page}#v${r.version.replaceAll('.', '-')}`,
       content: `<ul>${r.items.map((i) => `<li><strong>${i.title}.</strong> ${i.text}</li>`).join('')}</ul>`,
