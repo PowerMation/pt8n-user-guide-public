@@ -1,0 +1,303 @@
+{
+ "about": "The recorded Alicia conversation of example 06 (PT8N extension plan, Environments suite, 12:54 PM to 1:01 PM), word for word, as the chat showed it, at the times it showed. Raw captures examples-run/raw/06/ (k01-request.png, k02-reading-knowledge.png, k04-phase1-no-knowledge.png, 06a-knowledge-finds-15502.png, k03-creating.png, 06b-draft-created-anyway.png, k05-final-check.png, k06-creating.png, 06c-created-15505.png, 06d-three-questions.png, k07-reading.png, 06e-duplicate-pair.png, k08-editing.png, 06f-renamed-asks-link.png, 06g-duplicate-of-link.png). Read with macOS Vision OCR and checked by eye at full size (code spans such as `Browser (guide)` included); emoji compared with Apple Color Emoji, status rows with the templates of AliciaWebClient.ts. scripts/check-captures.mjs compares every recorded-session block of the page with it. Thinking rows carry no text.",
+ "page": "examples/06-find-duplicates",
+ "session": {
+  "date": "2026-12-18",
+  "extension": "1.0.0.389",
+  "organization": "tfslaboratory",
+  "project": "MyFirstProject",
+  "suite": {
+   "id": 15573,
+   "title": "Environments",
+   "plan": "15556"
+  }
+ },
+ "messages": [
+  {
+   "id": "welcome1",
+   "kind": "welcome",
+   "time": "12:54:09 PM"
+  },
+  {
+   "id": "ask",
+   "kind": "user",
+   "time": "12:54:31 PM",
+   "text": "Write one test case in the Environments suite for user story 15536: a tester adds a new variable called Browser (guide) with the values Chrome and Edge, and checks that both values are listed under it."
+  },
+  {
+   "id": "thinking1",
+   "kind": "thinking",
+   "time": "12:54:38 PM"
+  },
+  {
+   "id": "status1",
+   "kind": "status",
+   "time": "12:54:43 PM",
+   "text": "📚 Reading knowledge..."
+  },
+  {
+   "id": "status2",
+   "kind": "status",
+   "time": "12:54:43 PM",
+   "text": "👓 Reading plan tree [15556] (--standard)..."
+  },
+  {
+   "id": "status3",
+   "kind": "status",
+   "time": "12:54:43 PM",
+   "text": "🔍 Searching 1 work items..."
+  },
+  {
+   "id": "scope",
+   "kind": "alicia",
+   "time": "12:54:45 PM",
+   "markdown": [
+    "## Phase 1: Scope and gap analysis",
+    "",
+    "- **Plan:** PT8N extension (#15556)",
+    "- **Suite:** Environments (#15573)",
+    "- **Requirement: #15536** — Define test environments and their variables",
+    "- The requested test case fits the **Environments** suite.",
+    "- Existing test cases could not be checked because the knowledge consultation token was unavailable.",
+    "",
+    "| parameter | features |",
+    "|---|---|",
+    "| Variable name | **Browser (guide)** |",
+    "| Variable values | **Chrome**, **Edge** |",
+    "| Value listing | **Both values displayed under Browser (guide)** |",
+    "",
+    "**EP/BVA analysis:** valid variable name and multiple valid values are covered. No numeric or length boundaries were specified.",
+    "",
+    "Do you approve this parameter, feature, EP, and BVA gap analysis to proceed with drafting the new test case?"
+   ]
+  },
+  {
+   "id": "approve",
+   "kind": "user",
+   "time": "12:55:33 PM",
+   "text": "Yes, I approve. Draft the test case."
+  },
+  {
+   "id": "thinking2",
+   "kind": "thinking",
+   "time": "12:55:36 PM"
+  },
+  {
+   "id": "check",
+   "kind": "status",
+   "time": "12:55:37 PM",
+   "text": "📚 Reading knowledge..."
+  },
+  {
+   "id": "status5",
+   "kind": "status",
+   "time": "12:55:41 PM",
+   "text": "👓 Reading test cases (--full) in suite [15573]..."
+  },
+  {
+   "id": "overlap",
+   "kind": "alicia",
+   "time": "12:55:43 PM",
+   "markdown": [
+    "🚨 A potentially overlapping test case exists:",
+    "",
+    "- **#15593 Create a variable with multiple values** — covers creating a variable and verifying multiple values.",
+    "",
+    "Would you like me to **adapt #15593** for `Browser (guide)`, or **draft a separate test case anyway**?"
+   ]
+  },
+  {
+   "id": "separate",
+   "kind": "user",
+   "time": "12:56:20 PM",
+   "text": "Yes, create it."
+  },
+  {
+   "id": "draft",
+   "kind": "alicia",
+   "time": "12:56:23 PM",
+   "markdown": [
+    "| **Test (-1): Add Browser (guide) variable with Chrome and Edge values** |",
+    "|---|",
+    "| **Description:** Verify that a tester can create the `Browser (guide)` variable with the values `Chrome` and `Edge`, and that both values are listed under the variable. |",
+    "| **Preconditions:** The tester can access the Environments hub and Variables tab. |",
+    "| **Steps** |",
+    "| **1)** Open the Environments hub and select the **Variables** tab. |",
+    "| **2)** Add a new variable named `Browser (guide)` with the values `Chrome` and `Edge`. **ER:** The variable is created successfully. |",
+    "| **3)** View the values listed under `Browser (guide)`. **ER:** Both `Chrome` and `Edge` are listed under the variable. |",
+    "",
+    "This is a separate test case from **#15593**, which uses different variable values.",
+    "",
+    "Please provide final authorization to create this test case in the **Environments** suite and link it to **#15536**."
+   ]
+  },
+  {
+   "id": "create",
+   "kind": "user",
+   "time": "12:57:20 PM",
+   "text": "Yes, create it."
+  },
+  {
+   "id": "thinking3",
+   "kind": "thinking",
+   "time": "12:57:23 PM"
+  },
+  {
+   "id": "status6",
+   "kind": "status",
+   "time": "12:57:24 PM",
+   "text": "📚 Reading knowledge..."
+  },
+  {
+   "id": "blocked",
+   "kind": "alicia",
+   "time": "12:57:32 PM",
+   "markdown": [
+    "The creation was blocked because the final duplicate check identified existing coverage:",
+    "",
+    "- **#15593 Create a variable with multiple values** — covers creating a variable and verifying multiple values.",
+    "- **#15594 Create an environment and assign variable values** — covers assigning variable values to an environment.",
+    "",
+    "Please confirm: **create the new test case anyway**, or update **#15593** instead?"
+   ]
+  },
+  {
+   "id": "anyway",
+   "kind": "user",
+   "time": "12:58:16 PM",
+   "text": "Create the new test case anyway."
+  },
+  {
+   "id": "status7",
+   "kind": "status",
+   "time": "12:58:19 PM",
+   "text": "📄 Creating 1 test cases..."
+  },
+  {
+   "id": "status8",
+   "kind": "status",
+   "time": "12:58:24 PM",
+   "text": "🔗 Creating 1 'Tests' relations..."
+  },
+  {
+   "id": "created",
+   "kind": "alicia",
+   "time": "12:58:26 PM",
+   "markdown": [
+    "## Test case created",
+    "",
+    "- **#15599 Add Browser (guide) variable with Chrome and Edge values**",
+    "- Created in the **Environments** suite.",
+    "- Linked to **#15536**."
+   ]
+  },
+  {
+   "id": "review-ask",
+   "kind": "user",
+   "time": "12:59:09 PM",
+   "text": "Check the Environments suite for duplicate test cases."
+  },
+  {
+   "id": "setup",
+   "kind": "alicia",
+   "time": "12:59:11 PM",
+   "markdown": [
+    "## Duplicate analysis setup",
+    "",
+    "Before I analyze the **Environments** suite, please confirm:",
+    "",
+    "- **Match type:** exact or semantic",
+    "- **Analysis depth:** summary, standard, or full",
+    "- **Master selection:** most complete, oldest, most recent, or another criterion"
+   ]
+  },
+  {
+   "id": "answers",
+   "kind": "user",
+   "time": "12:59:45 PM",
+   "text": "Semantic, full, keep the most complete one."
+  },
+  {
+   "id": "thinking4",
+   "kind": "thinking",
+   "time": "12:59:47 PM"
+  },
+  {
+   "id": "status9",
+   "kind": "status",
+   "time": "12:59:49 PM",
+   "text": "👓 Reading test cases (--full) in suite [15573]..."
+  },
+  {
+   "id": "analysis",
+   "kind": "alicia",
+   "time": "12:59:51 PM",
+   "markdown": [
+    "## Semantic duplicate analysis",
+    "",
+    "Analyzed **7 test cases** in the **Environments** suite using full details.",
+    "",
+    "| Cluster Num | Duplicate ids | Reason |",
+    "|---|---|---|",
+    "| 1 | **#15593**, **#15599** | Both create a variable with multiple values and verify that the values are listed. **#15599** is more complete because it includes the specific `Browser (guide)`, `Chrome`, and `Edge` scenario plus preconditions. |",
+    "",
+    "Recommended master: **#15599** (most complete).",
+    "",
+    "Shall I mark the duplicate by renaming **#15593** to `[15599 duplicate] Create a variable with multiple values` and the master to `[15599 base] Add Browser (guide) variable with Chrome and Edge values`?"
+   ]
+  },
+  {
+   "id": "mark",
+   "kind": "user",
+   "time": "1:00:40 PM",
+   "text": "Yes, mark it. Do you also add a Duplicate link between the two test cases?"
+  },
+  {
+   "id": "status10",
+   "kind": "status",
+   "time": "1:00:45 PM",
+   "text": "📚 Reading knowledge..."
+  },
+  {
+   "id": "status11",
+   "kind": "status",
+   "time": "1:00:50 PM",
+   "text": "✏️ Editing 2 test cases..."
+  },
+  {
+   "id": "marked",
+   "kind": "alicia",
+   "time": "1:00:53 PM",
+   "markdown": [
+    "## Duplicates marked",
+    "",
+    "- **#15593** renamed to `[15599 duplicate] Create a variable with multiple values`",
+    "- **#15599** renamed to `[15599 base] Add Browser (guide) variable with Chrome and Edge values`",
+    "",
+    "Yes, I can also add a **Duplicate Of** link from **#15593** to **#15599**. Shall I proceed?"
+   ]
+  },
+  {
+   "id": "proceed",
+   "kind": "user",
+   "time": "1:01:36 PM",
+   "text": "Yes, proceed."
+  },
+  {
+   "id": "status12",
+   "kind": "status",
+   "time": "1:01:39 PM",
+   "text": "🔗 Creating 1 'Duplicate Of' relations..."
+  },
+  {
+   "id": "linked",
+   "kind": "alicia",
+   "time": "1:01:42 PM",
+   "markdown": [
+    "## Duplicate link created",
+    "",
+    "**#15593** is now linked as **Duplicate Of #15599**."
+   ]
+  }
+ ]
+}

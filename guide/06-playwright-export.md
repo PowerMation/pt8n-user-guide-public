@@ -28,17 +28,49 @@ You can name plans or suites, an area or iteration path, tags, priority, state, 
 - **The Azure Pipelines file is included** unless you ask her to leave it out.
 - **Test cases with no steps** are exported too, and Alicia counts them in her summary. The coding agents then work from the test case's description.
 
-![Alicia states the scope in one line, then posts the project's download message](img/s20a-export-summary.jpg)
+The end of the download message: the quick start and the download link.
 
-![The end of the download message: the quick start and the download link](img/s20b-export-download-message.jpg)
+> **Recorded session** · 18 Dec 2026
+>
+> **Alicia** · 11:52:22 AM
+>
+> <details><summary>…</summary>
+>
+> 📦 **Your Playwright project is ready to download**
+>
+> **playwright-project** holds 2 test skeletons, one per exported test case, from the test plan \"flights\", suite \"flights\". They are placeholders, not automated tests yet: you or your coding agent write each one.
+>
+> Azure DevOps pipeline: `azure-pipelines.yml` is included.
+>
+> ---
+>
+> </details>
+>
+> **First steps** (Node.js 20 or later):
+>
+> Extract the .zip, open a terminal in its folder and run:
+>
+> `npm install`\
+> `npx playwright install chromium`
+>
+> In `.env`, set `BASE_URL` and the credentials of the application under test. `AGENT_AZDO_ORG` and `AGENT_AZDO_PROJECT` are preset from your session; add your own **PAT** as `AGENT_AZDO_PAT` (Azure DevOps → User settings → Personal access tokens). The README\'s \"Azure DevOps access\" section lists the scopes it needs.
+>
+> Then choose your coding agent (Claude, Cursor, Codex, etc.):
+>
+> `npm run agent`
+>
+> 👉 Click here to download playwright-project.zip
+>
+> The project includes a knowledge skill: to feed it, press \"Sync knowledge\" in the plan and then run `npm run knowledge -- pull` in the project.
 
 ## 6.2 Download the project
 
 1. Choose the **download link** in Alicia's message. The **Download playwright-project.zip** dialog opens.
 2. Leave **Include a 1-hour session token** cleared, unless you want to try the project right away without a personal access token (see below).
-3. Choose **Download**.
 
-![The download dialog, with the session token option cleared](img/s20c-download-dialog.jpg)
+   ![The Download playwright-project.zip dialog, with Include a 1-hour session token cleared](img/s20c-download-dialog.png)
+
+3. Choose **Download**.
 
 **The 1-hour session token**
 

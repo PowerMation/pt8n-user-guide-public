@@ -10,7 +10,7 @@
 // visitors without JavaScript and with reduced motion see. With JavaScript and motion allowed the panel arrives
 // showing the request, the status cards and Alicia's analysis (the later turns are hidden by CSS before first paint),
 // then plays the rest of the conversation once (alicia-chat.ts). The suggested messages stay clickable all the time
-// and take over. The /demo/ page keeps the screenshot walkthrough (AliciaDemo.astro).
+// and take over. The /demo/ page is a live PT8N window with four tasks (src/components/demo/LiveDemo.astro).
 import { icons } from './alicia-icons.mjs';
 import { message, turnHtml } from './alicia-render.mjs';
 import { starters, turns, welcome } from '../../data/alicia-demo.mjs';

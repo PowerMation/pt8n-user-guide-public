@@ -1,0 +1,77 @@
+{
+ "about": "The recorded Alicia conversation of example 11 (the export of the PT8N website plan), word for word, as the chat showed it. Read from the raw 2x window capture examples-run/raw/11/11a-export-ready.png (3360 px wide), the run the README describes (its download dialog, 11b, was closed with Cancel), by eye at full size and checked with macOS Vision OCR; the request is also in examples-run/messages.md (18:41:59 UTC = 1:41:59 PM). The later recapture of the same request (recapture/11a-export-ready.png, 2:44:46 PM, the image published until now) says the same words. Line breaks inside a paragraph are written as separate paragraphs; a code block is one unit, its lines in order. The link 'Click here to download pt8n-website-tests.zip' is plain text here (it expired). Thinking rows carry no text. scripts/check-captures.mjs compares every recorded-session block of the page with this file.",
+ "page": "examples/11-playwright-export",
+ "session": {
+  "date": "2026-12-18",
+  "extension": "1.0.0.389",
+  "organization": "tfslaboratory",
+  "project": "MyFirstProject",
+  "plan": "PT8N website (15554)"
+ },
+ "sources": ["examples-run/raw/11/11a-export-ready.png"],
+ "messages": [
+  {
+   "id": "welcome",
+   "kind": "welcome",
+   "time": "1:41:40 PM"
+  },
+  {
+   "id": "export",
+   "kind": "user",
+   "time": "1:41:59 PM",
+   "text": "Export the whole PT8N website plan as a Playwright project called pt8n-website-tests."
+  },
+  {
+   "id": "think1",
+   "kind": "thinking",
+   "time": "1:42:03 PM"
+  },
+  {
+   "id": "st1",
+   "kind": "status",
+   "time": "1:42:04 PM",
+   "text": "🧭 Resolving the test case scope..."
+  },
+  {
+   "id": "st2",
+   "kind": "status",
+   "time": "1:42:11 PM",
+   "text": "📦 Receiving test scaffolding project..."
+  },
+  {
+   "id": "ready",
+   "kind": "alicia",
+   "time": "1:42:11 PM",
+   "markdown": [
+    "📦 **Your Playwright project is ready to download**",
+    "",
+    "**pt8n-website-tests** holds 8 test skeletons, one per exported test case, from the test plan \"PT8N website\", 5 suites. They are placeholders, not automated tests yet: you or your coding agent write each one.",
+    "",
+    "Azure DevOps pipeline: `azure-pipelines.yml` is included.",
+    "",
+    "---",
+    "",
+    "**First steps** (Node.js 20 or later):",
+    "",
+    "Extract the .zip, open a terminal in its folder and run:",
+    "",
+    "```",
+    "npm install",
+    "npx playwright install chromium",
+    "```",
+    "",
+    "In `.env`, set `BASE_URL` and the credentials of the application under test. `AGENT_AZDO_ORG` and `AGENT_AZDO_PROJECT` are preset from your session; add your own **PAT** as `AGENT_AZDO_PAT` (Azure DevOps → User settings → Personal access tokens). The README's \"Azure DevOps access\" section lists the scopes it needs.",
+    "",
+    "Then choose your coding agent (Claude, Cursor, Codex, etc.):",
+    "",
+    "```",
+    "npm run agent",
+    "```",
+    "",
+    "👉 Click here to download pt8n-website-tests.zip",
+    "",
+    "The project includes a knowledge skill: to feed it, press \"Sync knowledge\" in the plan and then run `npm run knowledge -- pull` in the project."
+   ]
+  }
+ ]
+}

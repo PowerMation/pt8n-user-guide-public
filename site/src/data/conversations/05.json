@@ -1,0 +1,258 @@
+{
+ "about": "The recorded Alicia conversation of example 05 (PT8N website plan, 12:49 to 12:52 PM), word for word, as the chat showed it, at the times it showed. Raw captures examples-run/raw/05/ (k01-request.png, 05a-overview.png, k02-request.png, 05b-proposed-move.png, 05c-moved.png, k03-reading.png, 05d-rename-confirm.png, 05e-renamed-and-story-links.png) and, for what fell between two captures (the Reading plan tree row at 12:49:58 PM, our 12:52:33 PM message and the rows after it), frames of the screen recordings footage/05-overview/05-overview.mp4 and footage/05-rename-and-links/05-rename-and-links.mp4 (3360x2294). Read with macOS Vision OCR and checked by eye at full size; emoji compared with Apple Color Emoji, status rows with the templates of AliciaWebClient.ts. The line breaks inside the rename confirmation are kept as two paragraphs. scripts/check-captures.mjs compares every recorded-session block of the page with it. Thinking rows carry no text.",
+ "page": "examples/05-organize-and-link",
+ "session": {
+  "date": "2026-12-18",
+  "extension": "1.0.0.389",
+  "organization": "tfslaboratory",
+  "project": "MyFirstProject",
+  "plan": {
+   "id": 15554,
+   "title": "PT8N website"
+  }
+ },
+ "messages": [
+  {
+   "id": "welcome1",
+   "kind": "welcome",
+   "time": "12:49:38 PM"
+  },
+  {
+   "id": "overview-ask",
+   "kind": "user",
+   "time": "12:49:56 PM",
+   "text": "Show me the plan's suites and how many test cases each has."
+  },
+  {
+   "id": "status1",
+   "kind": "status",
+   "time": "12:49:58 PM",
+   "text": "👓 Reading plan tree [15554] (--full)..."
+  },
+  {
+   "id": "status2",
+   "kind": "status",
+   "time": "12:50:01 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15555]..."
+  },
+  {
+   "id": "status3",
+   "kind": "status",
+   "time": "12:50:01 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15562]..."
+  },
+  {
+   "id": "status4",
+   "kind": "status",
+   "time": "12:50:01 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15563]..."
+  },
+  {
+   "id": "status5",
+   "kind": "status",
+   "time": "12:50:01 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15564]..."
+  },
+  {
+   "id": "status6",
+   "kind": "status",
+   "time": "12:50:01 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15565]..."
+  },
+  {
+   "id": "status7",
+   "kind": "status",
+   "time": "12:50:07 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15562]..."
+  },
+  {
+   "id": "status8",
+   "kind": "status",
+   "time": "12:50:08 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15563]..."
+  },
+  {
+   "id": "status9",
+   "kind": "status",
+   "time": "12:50:10 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15564]..."
+  },
+  {
+   "id": "status10",
+   "kind": "status",
+   "time": "12:50:12 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15565]..."
+  },
+  {
+   "id": "overview",
+   "kind": "alicia",
+   "time": "12:50:13 PM",
+   "markdown": [
+    "## Plan: **PT8N website** (#15554)",
+    "",
+    "| Suite | Test cases |",
+    "|---|---|",
+    "| PT8N website (#15555) | 0 |",
+    "| Product page (#15562) | 1 |",
+    "| Legal pages (#15563) | 4 |",
+    "| Pricing (#15564) | 0 |",
+    "| Home and navigation (#15565) | 2 |",
+    "",
+    "**Total:** 7 test cases."
+   ]
+  },
+  {
+   "id": "move-ask",
+   "kind": "user",
+   "time": "12:50:44 PM",
+   "text": "The footer isn't only a legal topic. Create a suite called Footer directly under the plan, and move test case 15589 from Legal pages into it."
+  },
+  {
+   "id": "status11",
+   "kind": "status",
+   "time": "12:50:47 PM",
+   "text": "📂 Creating suite [Footer] below [15554]..."
+  },
+  {
+   "id": "status12",
+   "kind": "status",
+   "time": "12:50:50 PM",
+   "text": "🔀 Moving 1 test case(s)..."
+  },
+  {
+   "id": "moved",
+   "kind": "alicia",
+   "time": "12:50:53 PM",
+   "markdown": [
+    "## Completed",
+    "",
+    "- Created **Footer** suite directly under plan **#15554**.",
+    "- Moved test case **#15589** from **Legal pages (#15563)** to **Footer (#15598)**."
+   ]
+  },
+  {
+   "id": "rename-ask",
+   "kind": "user",
+   "time": "12:51:45 PM",
+   "text": "Rename 15589 to \"Footer shows the company name on every page\"."
+  },
+  {
+   "id": "thinking1",
+   "kind": "thinking",
+   "time": "12:51:47 PM"
+  },
+  {
+   "id": "status13",
+   "kind": "status",
+   "time": "12:51:49 PM",
+   "text": "📚 Reading knowledge..."
+  },
+  {
+   "id": "rename-confirm",
+   "kind": "alicia",
+   "time": "12:51:54 PM",
+   "markdown": [
+    "Please confirm that I should rename test case **#15589** to:",
+    "",
+    "**“Footer shows the company name on every page”**"
+   ]
+  },
+  {
+   "id": "links-ask",
+   "kind": "user",
+   "time": "12:52:33 PM",
+   "text": "Yes, rename it. Then tell me which user story each test case in this plan is linked to.",
+   "seenIn": [
+    "footage/05-rename-and-links/05-rename-and-links.mp4 at 4 s to 10 s"
+   ]
+  },
+  {
+   "id": "thinking2",
+   "kind": "thinking",
+   "time": "12:52:35 PM"
+  },
+  {
+   "id": "status14",
+   "kind": "status",
+   "time": "12:52:37 PM",
+   "text": "✏️ Editing 1 test cases..."
+  },
+  {
+   "id": "thinking3",
+   "kind": "thinking",
+   "time": "12:52:39 PM"
+  },
+  {
+   "id": "status15",
+   "kind": "status",
+   "time": "12:52:41 PM",
+   "text": "👓 Reading test cases (--full) in suite [15555]..."
+  },
+  {
+   "id": "status16",
+   "kind": "status",
+   "time": "12:52:41 PM",
+   "text": "👓 Reading test cases (--full) in suite [15562]..."
+  },
+  {
+   "id": "status17",
+   "kind": "status",
+   "time": "12:52:41 PM",
+   "text": "👓 Reading test cases (--full) in suite [15563]..."
+  },
+  {
+   "id": "status18",
+   "kind": "status",
+   "time": "12:52:41 PM",
+   "text": "👓 Reading test cases (--full) in suite [15564]..."
+  },
+  {
+   "id": "status19",
+   "kind": "status",
+   "time": "12:52:41 PM",
+   "text": "👓 Reading test cases (--full) in suite [15565]..."
+  },
+  {
+   "id": "status20",
+   "kind": "status",
+   "time": "12:52:41 PM",
+   "text": "👓 Reading test cases (--full) in suite [15598]..."
+  },
+  {
+   "id": "thinking4",
+   "kind": "thinking",
+   "time": "12:52:43 PM"
+  },
+  {
+   "id": "status21",
+   "kind": "status",
+   "time": "12:52:45 PM",
+   "text": "🔍 Searching 1 work items..."
+  },
+  {
+   "id": "status22",
+   "kind": "status",
+   "time": "12:52:45 PM",
+   "text": "🔍 Searching 1 work items..."
+  },
+  {
+   "id": "links",
+   "kind": "alicia",
+   "time": "12:52:46 PM",
+   "markdown": [
+    "## Rename completed",
+    "",
+    "Test case **#15589** is now **“Footer shows the company name on every page.”**",
+    "",
+    "## User story links",
+    "",
+    "| Test cases | Linked user story |",
+    "|---|---|",
+    "| #15585, #15586, #15587 | **#15546 — Learn what PT8N does on the website** |",
+    "| #15588, #15589, #15590, #15591 | **#15547 — See prices and legal terms on the website** |",
+    "",
+    "All 7 test cases in the plan are linked to a user story."
+   ]
+  }
+ ]
+}

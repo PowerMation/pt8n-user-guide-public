@@ -1,26 +1,30 @@
 ---
-// Starlight MarkdownContent override: the image-zoom plugin's own override (tap-to-zoom for every image), plus compact
-// frames for tall and wide captures on pages written in Markdown (the guide, the examples, the tour), and the examples
-// index as a list of cards (examples-index.ts). See
-// src/data/captures.mjs. MDX pages (the home page, the demo) render untouched.
+// Starlight MarkdownContent override: the image-zoom plugin's own override (tap-to-zoom for any other image), plus the
+// docs image system on pages written in Markdown (the guide, the examples, the tour, the start pages): screens open
+// large in the viewer below, small actions sit in their step (frame.mjs, src/data/captures.mjs); recorded conversations
+// as text; and the examples index as a list of cards (examples-index.ts). MDX pages (the home page, the demo) render
+// untouched.
 import StarlightMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
 import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro';
-import { frameTallCaptures } from './frame.mjs';
+import { placeShots } from './frame.mjs';
 import { examplesIndex } from './examples-index';
+// T17: recorded conversations as text, in the look of the product's chat (the landing's copy of its CSS)
+import { renderConversations } from '../conversation/conversation.mjs';
+import '../landing/alicia-chat.css';
 
 const route = Astro.locals.starlightRoute;
 const markdown = /\.md$/.test(route.entry?.filePath ?? '');
-const framed0 = markdown ? frameTallCaptures(await Astro.slots.render('default'), route.id) : '';
+const placed = markdown ? placeShots(renderConversations(await Astro.slots.render('default'))) : '';
 // T12 (fix 21): the examples index's table, as a list of cards
-const html = route.id === 'examples' ? await examplesIndex(framed0) : framed0;
-const framed = html.includes('data-pt-cap');
+const html = route.id === 'examples' ? await examplesIndex(placed) : placed;
+const screens = html.includes('data-pt-shot');
 ---
 
 <ImageZoom />
 <StarlightMarkdownContent>{markdown ? <Fragment set:html={html} /> : <slot />}</StarlightMarkdownContent>
 {
-  framed && (
-    <dialog class="pt-capview" aria-label="Full capture" data-pagefind-ignore>
+  screens && (
+    <dialog class="pt-capview" aria-label="Screen" data-pagefind-ignore>
       <div class="pt-capview-bar">
         <p class="pt-capview-title" />
         <button type="button" class="pt-capview-close" data-pt-capview-close>

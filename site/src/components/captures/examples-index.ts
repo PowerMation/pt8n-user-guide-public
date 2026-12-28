@@ -1,30 +1,28 @@
 // The examples index on the site (T12, fix 21): the Markdown table of examples/README.md (#, Example, What it shows,
 // Guide sections) is rendered as a list of cards: the number, the title (the link), what it shows and the guide
-// sections, with a small piece of a real capture where one reads at that size (src/data/examples-index.mjs). The
-// Markdown source and the page's Markdown copy keep the table. Every link of the table stays.
+// sections, with a small landscape picture of the example (T17: its own thumbnail file, all eleven the same size and
+// style; src/data/examples-index.mjs). The Markdown source and the page's Markdown copy keep the table. Every link of
+// the table stays.
 import { getImage } from 'astro:assets';
-import { exampleThumbs } from '../../data/examples-index.mjs';
+import { THUMB, exampleThumbs } from '../../data/examples-index.mjs';
 
-const captures = import.meta.glob<{ default: ImageMetadata }>('../../content/docs/examples/*/img/*.{jpg,png}', { eager: true });
+const thumbs = import.meta.glob<{ default: ImageMetadata }>('../../content/docs/examples/*/img/*-thumb.jpg', { eager: true });
 
 const cells = (row: string) => [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].trim());
 const strip = (s: string) => s.replace(/<[^>]*>/g, '').trim();
 
-/** The thumbnail's HTML: the capture at 1x (half its pixels), shifted so the chosen piece fills the frame. */
+/** The thumbnail's HTML: the file at its own size (2 px per CSS px of the card), decorative (alt=""). */
 async function thumb(dir: string) {
-  const t = (exampleThumbs as Record<string, { img: string; x: number; y: number; why: string }>)[dir];
-  if (!t) return '';
-  const hit = captures[`../../content/docs/examples/${dir}/img/${t.img}`];
-  if (!hit) throw new Error(`examples index: no capture ${dir}/img/${t.img}`);
+  const t = (exampleThumbs as Record<string, { img: string }>)[dir];
+  if (!t) throw new Error(`examples index: no thumbnail for ${dir} in src/data/examples-index.mjs`);
+  const hit = thumbs[`../../content/docs/examples/${dir}/img/${t.img}`];
+  if (!hit) throw new Error(`examples index: no file ${dir}/img/${t.img}`);
   const meta = hit.default;
-  const w = Math.round(meta.width / 2);
-  const h = Math.round(meta.height / 2);
-  const img = await getImage({ src: meta, width: w, format: 'webp', quality: 80 });
-  const x = Math.round(t.x / 2);
-  const y = Math.round(t.y / 2);
+  if (meta.width !== THUMB[0] || meta.height !== THUMB[1]) throw new Error(`examples index: ${t.img} is ${meta.width}x${meta.height}, not ${THUMB.join('x')}`);
+  const img = await getImage({ src: meta, width: meta.width, format: 'webp', quality: 82 });
   return (
     `<span class="pt-ex-thumb" aria-hidden="true">` +
-    `<img src="${img.src}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" style="--x:${x}px;--y:${y}px">` +
+    `<img src="${img.src}" alt="" width="${meta.width}" height="${meta.height}" loading="lazy" decoding="async">` +
     `</span>`
   );
 }
@@ -39,7 +37,7 @@ export async function examplesIndex(html: string) {
       const dir = title.match(/href="[^"]*\/examples\/([^/"]+)\/?"/)?.[1] ?? '';
       const pic = await thumb(dir);
       return (
-        `<li class="pt-ex${pic ? ' pt-ex--pic' : ''}">` +
+        `<li class="pt-ex pt-ex--pic">` +
         `<span class="pt-ex-n" aria-hidden="true">${strip(n)}</span>` +
         `<span class="pt-ex-body">` +
         `<span class="pt-ex-t"><span class="sr-only">Example ${strip(n)}: </span>${title.replace('<a ', '<a class="pt-ex-a" ')}</span>` +

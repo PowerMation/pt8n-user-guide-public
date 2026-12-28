@@ -10,25 +10,54 @@
 
 ### 1. Get an overview of the plan
 
-Open **PT8N website** in **Active work**, choose the **Alicia** tab, and ask for an overview of the plan ("Show me the plan's suites and how many test cases each has."). Alicia reads each suite and answers with a list:
+Open **PT8N website** in **Active work**, choose the **Alicia** tab, and ask for an overview of the plan. Alicia reads each suite and answers with a table:
 
-![Plan suites and test case counts: PT8N website 0, Product page 1, Legal pages 2, Pricing 1, Home and navigation 2, Footer 1](img/05a-overview.jpg)
-
-(This screenshot was taken after examples 05 to 10, so it already shows **Footer**, and **Pricing** with one test case. In step 1, Legal pages had 4 test cases and Pricing none. Her counts here add up to 7, but the plan has 8 test cases: count the suite yourself when the number matters.)
+> **Recorded session** · 18 Dec 2026
+>
+> **You** · 12:49:56 PM
+>
+> Show me the plan\'s suites and how many test cases each has.
+>
+> **Alicia** · 12:50:13 PM
+>
+> #### Plan: **PT8N website** (#15554)
+>
+> | Suite | Test cases |
+> |---|---|
+> | PT8N website (#15555) | 0 |
+> | Product page (#15562) | 1 |
+> | Legal pages (#15563) | 4 |
+> | Pricing (#15564) | 0 |
+> | Home and navigation (#15565) | 2 |
+>
+> **Total:** 7 test cases.
 
 ### 2. Create a suite and move a test case into it
 
 Test case #15589 checks the footer on every page, but example 04 saved it in **Legal pages**. We asked:
 
-> The footer isn't only a legal topic. Create a suite called Footer directly under the plan, and move test case 15589 from Legal pages into it.
+> **Recorded session** · 18 Dec 2026
+>
+> **You** · 12:50:44 PM
+>
+> The footer isn\'t only a legal topic. Create a suite called Footer directly under the plan, and move test case 15589 from Legal pages into it.
+>
+> **Alicia** · 12:50:47 PM · progress
+>
+> 📂 Creating suite \[Footer\] below \[15554\]\.\.\.
+>
+> **Alicia** · 12:50:50 PM · progress
+>
+> 🔀 Moving 1 test case(s)\.\.\.
+>
+> **Alicia** · 12:50:53 PM
+>
+> #### Completed
+>
+> - Created **Footer** suite directly under plan **#15554**.
+> - Moved test case **#15589** from **Legal pages (#15563)** to **Footer (#15598)**.
 
-This time Alicia didn't propose the change first: the message named the suite, its place and the test case, so she went straight ahead:
-
-![Creating suite Footer, moving 1 test case](img/05b-proposed-move.jpg)
-
-She created **Footer** (#15598) and moved the test case:
-
-![Created Footer (#15598) and moved #15589](img/05c-moved.jpg)
+This time Alicia didn't propose the change first: the message named the suite, its place and the test case, so she went straight ahead. She created **Footer** (#15598) and moved the test case.
 
 In other runs she proposes such a change, with a description for the new suite, and waits for "Confirmed, go ahead." before she makes it.
 
@@ -36,19 +65,48 @@ In other runs she proposes such a change, with a description for the new suite, 
 
 The old title, "Verify the footer displays the company name on the website", says "the website", but the test checks the footer on three pages. We asked:
 
-> Rename 15589 to "Footer shows the company name on every page".
+> **Recorded session** · 18 Dec 2026
+>
+> **You** · 12:51:45 PM
+>
+> Rename 15589 to \"Footer shows the company name on every page\".
+>
+> **Alicia** · 12:51:49 PM · progress
+>
+> 📚 Reading knowledge\.\.\.
+>
+> **Alicia** · 12:51:54 PM
+>
+> Please confirm that I should rename test case **#15589** to:
+>
+> **“Footer shows the company name on every page”**
 
-Alicia checks Knowledge for an existing test case with that title (the chat shows **Reading knowledge**) and asks you to confirm the new title:
-
-![Alicia asks to confirm the new title](img/05d-rename-confirm.jpg)
+Alicia checks Knowledge for an existing test case with that title (the chat shows **Reading knowledge**) and asks you to confirm the new title.
 
 ### 4. Check which story each test case covers
 
 In the same message we confirmed the rename and asked a second question:
 
+> **Recorded session** · 18 Dec 2026
+>
+> **You** · 12:52:33 PM
+>
 > Yes, rename it. Then tell me which user story each test case in this plan is linked to.
-
-![Renamed #15589, and a table of test cases and their linked user stories](img/05e-renamed-and-story-links.jpg)
+>
+> **Alicia** · 12:52:46 PM
+>
+> #### Rename completed
+>
+> Test case **#15589** is now **“Footer shows the company name on every page.”**
+>
+> #### User story links
+>
+> | Test cases | Linked user story |
+> |---|---|
+> | #15585, #15586, #15587 | **#15546 — Learn what PT8N does on the website** |
+> | #15588, #15589, #15590, #15591 | **#15547 — See prices and legal terms on the website** |
+>
+> All 7 test cases in the plan are linked to a user story.
 
 Every test case is linked to a story: #15585, #15586 and #15587 to story 15546 (home page and Product page), #15588 to #15591 to story 15547 (prices and legal terms). The overview in step 1 also showed the suites with no test cases yet: the plan's root suite and **Pricing**. Pricing is the next gap to fill.
 

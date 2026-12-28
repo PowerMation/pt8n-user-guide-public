@@ -24,7 +24,7 @@ AI agents can perform your test cases in a real browser, step by step, like a te
 4. Paste the command in a terminal on the machine, in PowerShell on Windows, and run it.
 5. Back in the hub, choose **Refresh**. The new runner appears in the list.
 
-![The Runners hub: three runners, one of them paused, and the licence line](img/s13-runners.png)
+![The Runners hub: the licence line (4 of 10 runner slots used) and three runners, Rana, Mars and Montuno, with Mars paused](img/g04-runners.jpg)
 
 **Good to know**
 - **The command holds a one-time enrollment code.** It's valid for a short time and only once. If it runs out, the dialog gives you a new one. Don't share the command.
@@ -59,9 +59,7 @@ Open **Power Testmation** > **Custom agents**. The **Computer Use Agents** tab l
    - **Tools:** the actions the agent may use: click an element, type text, wait for an element to disappear, and save the chat turns.
 3. Choose **Save**.
 
-![The Custom agents hub, with agent names blurred](img/s15-custom-agents.png)
-
-![Editing an agent: name, system instructions, instructions and runtime mode](img/s15b-agent-edit.png)
+![Editing the agent Website tester: its name, its system instructions, its instructions and the runtime mode Adaptive Execution, over the Custom agents hub](img/g04-agent-edit.jpg)
 
 > **Shortcut:** if the project has no agent yet, a test case's **⋯** menu offers **New computer use agent**. It creates one with the default setup.
 
@@ -74,9 +72,9 @@ Before you start:
 **Steps**
 1. In **Active work**, on the test case's row, open the **⋯** menu.
 2. Choose the agent's name, then **Run in [Env: Staging]** (or another environment).
-3. The run appears in the **live run dock**.
 
-![A test case's ⋯ menu: the agent Checkout explorer, with Run in [Env: Staging]](img/s16-agent-menu.jpg)
+   ![In the test case's ⋯ menu, point to the agent, here Website tester, and click Run in [Env: Website]](img/g04-run-menu.png)
+3. The run appears in the **live run dock**.
 
 > **No agents in the menu?** If the plan has no environment yet, the menu shows **Select test environment** instead. Choose it, tick the environments the plan uses, and choose **Ok**.
 
@@ -89,9 +87,7 @@ The dock lists your runs, newest first, and follows each one live:
 - **Running:** which runner took it ("Running on Mars"), with the test case, environment and agent, and each step as the agent takes it.
 - **Done:** the verdict (**PASSED** or **FAILED**), the agent's own sentence about what happened, and its steps. The row is tinted by the outcome. **View results** opens the full result (4.4), and **Dismiss** removes the row.
 
-![The live run dock while an agent runs test case 15586 on the runner Mars](img/s16-run-dock.jpg)
-
-![The same run, done: the verdict, the agent's sentence and its steps](img/s16a-run-done.jpg)
+![The live run dock after an agent ran test case 15586 on the runner Mars: Verdict PASSED, the agent's sentence, its last steps, Dismiss and View results; the test case's row shows Passed](img/g04-run-dock.jpg)
 
 You can collapse a row, collapse the dock, and drag it out of the way. It remembers where you put it, and it comes back after a page reload.
 
@@ -109,9 +105,7 @@ When a run ends, choose **View results** on its row in the dock. You see:
 - the **run evidence**: the run's ids, its outcome and the last phase it reached, for support;
 - a **screenshot** of the page as the run ended.
 
-![Test execution results: the outcome, the times, the agent's sentence and the steps](img/s16b-run-results.jpg)
-
-![Further down: the run evidence and the final screenshot](img/s16c-run-evidence.jpg)
+![Test execution results of run 15608: PASSED, the total time (43.69 s) next to the execution time (33.90 s), the environment and the agent's sentence, with the steps below](img/g04-run-results.jpg)
 
 The result is saved with the test case, like any other run. **View runs history** on the test case lists it (2.6), and you can report a bug from it.
 
@@ -127,9 +121,23 @@ In a supervised session, you tell an agent in plain words what to do, watch it w
 5. When the agent waits for you, type what to do next and choose **Send**. **Interrupt** stops the turn in progress.
 6. When you're done, choose **Save** to keep it as a test case, or **End** to close it without saving. **End** asks you to confirm, because it can't be undone.
 
-![Starting a supervised session: environment and the instruction for the agent](img/s17-session-start.jpg)
+![Starting a supervised session: the environment Website and the instruction for the agent, then Start session](img/g04-session-start.jpg)
 
-![A session with two turns: the agent finds the price, then the tester asks a precise question and it answers](img/s17a-session-turns.jpg)
+A session with two turns: the agent finds the price, then the tester asks a precise question and it answers.
+
+> **Recorded session** · supervised session on the runner Mars, 18 Dec 2026
+>
+> **Turn 1** · Turn completed
+>
+> **You:** Open https://powert8n.com and find where the price of Power Testmation is shown. Tell me the price you see.
+>
+> **Agent:** Opened powert8n.com and inspected the page content. Located the “Simple, Transparent Pricing” section for Power Testmation, where the Starter plan shows $45 crossed out and a special-offer price of $0 per user/month. The requested price was successfully identified.
+>
+> **Turn 2** · Turn completed
+>
+> **You:** You are on the Product page. Read the price shown in the Starter plan card and tell me the old price and the current price per user per month.
+>
+> **Agent:** The Product page was reviewed and the Starter plan card’s pricing was identified: the old price is $45 per user/month, and the current special-offer price is $0 per user/month. The requested task was completed successfully.
 
 **Saving**
 
@@ -138,7 +146,7 @@ In a supervised session, you tell an agent in plain words what to do, watch it w
 | **A new test case** | Pick a plan and a static suite. The test case is created with the steps the agent wrote, and its replay. |
 | **An existing test case** | Pick the test case. Its replay is added. Its steps are kept, unless you choose to replace them. |
 
-![The Save the session dialog](img/s17b-session-save.jpg)
+![The Save the session dialog: save as a new test case in the plan PT8N website, static suite Pricing](img/g04-session-save.jpg)
 
 **Good to know**
 - **Don't type passwords** or other secrets in the prompt. What you type can end up in the saved steps.

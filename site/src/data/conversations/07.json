@@ -1,0 +1,173 @@
+{
+ "about": "The recorded Alicia conversation of example 07, word for word, as the chat showed it. This is the earlier run the README describes (project PT8N Test, test cases 15500 to 15505, user story 15446), not the 18 Dec re-run. No raw capture of this run exists: read from the four published 800x546 window captures examples/07-change-many-test-cases/img/07a to 07d (read by eye at 3x and checked with macOS Vision OCR). Date: not shown in the chat; 13 Dec 2026 is the day those images were committed (9e48426, 18:17 UTC), 24 seconds after the last time the chat shows (1:16:42 PM, UTC-5 as in every other recording). The messages we typed in steps 2 and 3 appear in no capture, so they are not here; the README keeps them as the instructions. A '✨ Thinking...' line at the top of a message card is the product's thinking indicator, not text, so it is left out, as are the thinking rows (03.json). scripts/check-captures.mjs compares every recorded-session block of the page with this file.",
+ "page": "examples/07-change-many-test-cases",
+ "session": {
+  "date": "2026-12-13",
+  "organization": "tfslaboratory",
+  "project": "PT8N Test",
+  "plan": "PT8N extension (15464)"
+ },
+ "sources": [
+  "examples/07-change-many-test-cases/img/07a-tags-and-priority-not-supported.jpg",
+  "examples/07-change-many-test-cases/img/07b-impact-analysis.jpg",
+  "examples/07-change-many-test-cases/img/07c-knowledge-check-on-edit.jpg",
+  "examples/07-change-many-test-cases/img/07d-updates-applied.jpg"
+ ],
+ "messages": [
+  {
+   "id": "tags",
+   "kind": "user",
+   "time": "1:14:38 PM",
+   "text": "Add the tag smoke and set priority 1 on every test case in the PT8N website plan, and on test case 15505."
+  },
+  {
+   "id": "no-tags",
+   "kind": "alicia",
+   "time": "1:14:40 PM",
+   "markdown": [
+    "I can't perform this update with the available tools: test case editing currently supports only **title, description, steps, and assignee**, not tags or priority.",
+    "",
+    "Please update the **`smoke` tag** and **priority 1** manually in PowerTestmation for the PT8N website plan and **#15505**."
+   ]
+  },
+  {
+   "id": "change",
+   "kind": "user",
+   "time": null,
+   "text": "{{not captured}}",
+   "gaps": ["The request of step 2 appears in no capture: neither its words as sent nor its time."]
+  },
+  {
+   "id": "think1",
+   "kind": "thinking",
+   "time": "1:15:26 PM"
+  },
+  {
+   "id": "st1",
+   "kind": "status",
+   "time": "1:15:27 PM",
+   "text": "👓 Reading plan tree [15464] (--full)..."
+  },
+  {
+   "id": "st2",
+   "kind": "status",
+   "time": "1:15:30 PM",
+   "text": "🔍 Searching 2 work items..."
+  },
+  {
+   "id": "impact",
+   "kind": "alicia",
+   "time": "1:15:35 PM",
+   "markdown": [
+    "## Impact analysis",
+    "",
+    "I searched **9 synced test cases across 4 plans**. In the **Environments** suite, the linked cases whose first step does not open a page are:",
+    "",
+    "- **#15500** Resolve an environment variable in a test step",
+    "- **#15501** Assign a variable value to an environment",
+    "- **#15502** `[15505 duplicate] Create a variable with one or more values`",
+    "- **#15503** Prevent assignment without a selected variable value",
+    "- **#15505** Create Browser variable with Chrome and Edge values",
+    "",
+    "I propose prepending this step to each:",
+    "",
+    "```",
+    "Open ${environment.BaseUrl}/_apps/hub/hu-it.pt8n.testEnvs",
+    "```",
+    "",
+    "The search covered the synced cases in 4 plans; other cases added since the last knowledge sync may not be included. Shall I apply these edits?"
+   ]
+  },
+  {
+   "id": "apply",
+   "kind": "user",
+   "time": null,
+   "text": "{{not captured}}",
+   "gaps": ["\"Yes, apply them.\" (README step 3) appears in no capture."]
+  },
+  {
+   "id": "think2",
+   "kind": "thinking",
+   "time": "1:15:54 PM"
+  },
+  {
+   "id": "st3",
+   "kind": "status",
+   "time": "1:15:57 PM",
+   "text": "📚 Reading knowledge...",
+   "repeat": 5
+  },
+  {
+   "id": "knowledge-check",
+   "kind": "alicia",
+   "time": "1:16:08 PM",
+   "markdown": [
+    "The knowledge check found related existing cases:",
+    "",
+    "- **#15501 Assign a variable value to an environment** — similar environment navigation steps.",
+    "- **#15503 Prevent assignment without a selected variable value** — same environment-entry flow.",
+    "- **#15500 Resolve an environment variable in a test step** — uses `${environment.BaseUrl}`.",
+    "",
+    "These are the existing cases you asked to update, not new cases. Please confirm: **update the existing cases anyway**?"
+   ]
+  },
+  {
+   "id": "anyway",
+   "kind": "user",
+   "time": null,
+   "text": "{{not captured}}",
+   "gaps": ["\"Yes, update the existing cases anyway.\" (README step 3) appears in no capture: the top of 07d cuts through the last user bubble."]
+  },
+  {
+   "id": "think3",
+   "kind": "thinking",
+   "time": "1:16:25 PM"
+  },
+  {
+   "id": "st4",
+   "kind": "status",
+   "time": "1:16:26 PM",
+   "text": "✏️ Editing 1 test cases..."
+  },
+  {
+   "id": "st5",
+   "kind": "status",
+   "time": "1:16:30 PM",
+   "text": "✏️ Editing 1 test cases..."
+  },
+  {
+   "id": "st6",
+   "kind": "status",
+   "time": "1:16:33 PM",
+   "text": "✏️ Editing 1 test cases..."
+  },
+  {
+   "id": "st7",
+   "kind": "status",
+   "time": "1:16:37 PM",
+   "text": "✏️ Editing 1 test cases..."
+  },
+  {
+   "id": "st8",
+   "kind": "status",
+   "time": "1:16:40 PM",
+   "text": "✏️ Editing 1 test cases..."
+  },
+  {
+   "id": "applied",
+   "kind": "alicia",
+   "time": "1:16:42 PM",
+   "markdown": [
+    "## Updates applied",
+    "",
+    "Added the new first step to all five existing test cases:",
+    "",
+    "```",
+    "Open ${environment.BaseUrl}/_apps/hub/hu-it.pt8n.testEnvs",
+    "```",
+    "",
+    "Updated: **#15500, #15501, #15502, #15503, and #15505**."
+   ]
+  }
+ ]
+}

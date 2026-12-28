@@ -18,17 +18,17 @@ Follow the test case's steps yourself. For #15599 we opened the Environments hub
 
 The first time, **Manual run** on a test case row showed no environments: the plan had none selected yet. On the same **⋯** menu, choose **Select test environment**, tick the environment the plan's tests run in, and choose **Ok**. We ticked **Azure DevOps**, because these test cases test the extension in this project.
 
-![Select test environments: Azure DevOps ticked](img/08b-select-environment.jpg)
+![The end of the list in Select test environments: Staging, QA and Website cleared, Azure DevOps ticked](img/08b-select-environment.png)
 
 ### 3. Report the result
 
 On the row of #15599, open **⋯** > **Manual run** > **Env: Azure DevOps**, and pick the outcome:
 
-![Manual run > Env: Azure DevOps > Report as Passed, Failed, Paused, Blocked or NA](img/08c-manual-run-menu.jpg)
+![Manual run > Env: Azure DevOps > Report as Passed, Failed, Paused, Blocked or NA, on #15599](img/08c-manual-run-menu.png)
 
 We chose **Report as Passed**. The row shows **Passed** and **Azure DevOps**, and the suite's report counts the manual run:
 
-![Outcome Passed, Environment Azure DevOps, on #15599](img/08d-passed.jpg)
+![Outcome Passed and Environment Azure DevOps on #15599 and on #15593; Total by run type counts two manual runs](img/08d-passed.jpg)
 
 (The report counts two passed runs: we had first reported #15593 by mistake, the row above. Check the row before you pick the outcome.)
 
@@ -38,7 +38,7 @@ With several environments, **Env: For all below** reports one outcome for all of
 
 **⋯** > **View runs history** lists every run of the test case:
 
-![Test runs history: run 15606, Passed: Manual, Azure DevOps](img/08f-runs-history.jpg)
+![Test runs history of #15599: run 15606, Passed: Manual, Azure DevOps](img/08f-runs-history.jpg)
 
 The **Bugs** tab lists the bugs reported from those runs.
 
@@ -49,7 +49,7 @@ Our run passed, so we didn't file a bug. When a run fails:
 1. Report the run as **Failed** (step 3).
 2. On the same row, open **⋯** > **Bugs** > **Report bug for run [id]**. The menu names the run, so the bug is linked to it.
 
-   ![Bugs > View associated bugs, Report bug for run 15606](img/08e-bugs-menu.jpg)
+   ![Bugs > View associated bugs, Report bug for run [15606]](img/08e-bugs-menu.png)
 
 3. A new Azure DevOps bug opens. Its system info already says which environment the test ran in. Add what you expected, what happened, and a screenshot, then save.
 4. **Bugs** > **View associated bugs**, or the **Bugs** tab of the runs history, shows it from then on.

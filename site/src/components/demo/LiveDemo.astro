@@ -1,0 +1,203 @@
+---
+// The /demo/ page (T15, S16): one live PT8N window the visitor plays with, no screenshots. Beside it, the four tasks
+// (src/data/demo.mjs), each a conversation with Alicia the visitor drives one message at a time; the test plan on the
+// right reacts (new rows, a selection, runs in the live run dock, a renamed duplicate, the exported project).
+//
+// The window copies the product as the captures of examples 03, 04, 06 and 09 show it (read in T15): the Azure DevOps
+// bar, the left pane with the Plan suites and Alicia tabs (the landing's real-panel chat: alicia-chat.css and
+// alicia-render.mjs), the suite's Test Execution Report with its count cards, the two charts and the Test Cases table,
+// and the floating live run dock. Product UI stays in the product's own light theme and blue; the brand's purple and
+// amber only frame it (the stage, the task rail, the final action).
+//
+// Without JavaScript the window is hidden and the four conversations are written out in full, each with its result
+// and its guide section (data-dm-static). Behaviour: demo.ts. Checks: scripts/check-demo.mjs.
+import { icons } from '../landing/alicia-icons.mjs';
+import { message, turnHtml } from '../landing/alicia-render.mjs';
+import { turns, welcome } from '../../data/alicia-demo.mjs';
+import { tasks, rows, project, note, finalAction, projectTree } from '../../data/demo.mjs';
+import { statsHtml, pieHtml, barsHtml, rowHtml, svg, treeHtml } from './demo-render.mjs';
+import '../landing/alicia-chat.css';
+import './demo.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (p: string) => `${base}${p}`;
+const icon = (name: keyof typeof icons, cls = '') => {
+  const { em, d } = icons[name];
+  return `<svg class="ac-ico ${cls}" viewBox="0 0 ${em} ${em}" aria-hidden="true" focusable="false"><path transform="matrix(1 0 0 -1 0 ${em})" d="${d}"/></svg>`;
+};
+const first = tasks[0];
+// the no-JS conversations: every turn of a task, finished; the suite holds its six test cases
+const fill = (t: any) => JSON.parse(JSON.stringify(t).replaceAll('{suiteCount}', String(rows.length)));
+const staticConv = (path: string[]) => path.map((id) => turnHtml(fill(turns[id]))).join('');
+const staticTree = treeHtml(projectTree('checkout-tests', rows.map((r) => r.id), false));
+// the data the script needs, in one JSON island
+const boot = JSON.stringify({ guides: Object.fromEntries(tasks.map((t) => [t.id, [t.guide[0], href(t.guide[1])]])) });
+---
+
+<div class="dm not-content" data-dm>
+  <script is:inline>document.documentElement.classList.add('dm-js');</script>
+  <div class="dm-live">
+    <p class="dm-lead">Pick a task, send the message waiting in the box, and watch the test plan change.</p>
+    <div class="dm-rail">
+      <div class="dm-tasks" role="group" aria-label="Tasks to try">
+        {
+          tasks.map((t, i) => (
+            <button type="button" class:list={['dm-task', i === 0 && 'is-cur']} data-dm-task={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="dm-task-mark" aria-hidden="true" />
+              <span class="dm-task-title">{t.title}</span>
+              <span class="dm-task-benefit">{t.benefit}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="dm-coach">
+        <div class="dm-progress">
+          <span class="dm-step" data-dm-step>Step 1 of {first.path.length}</span>
+          <span class="dm-dots" data-dm-dots aria-hidden="true">{first.path.map((_, i) => <i class={i === 0 ? 'is-now' : ''} />)}</span>
+        </div>
+        <p class="dm-caption" data-dm-caption>{first.arrive}</p>
+        <div class="dm-final" data-dm-final hidden>
+          <a class="dm-cta" href={finalAction.href}>{finalAction.label}</a>
+          <a class="dm-guide-link" data-dm-guide href={href(first.guide[1])}>{first.guide[0]}<span aria-hidden="true">&nbsp;→</span></a>
+        </div>
+        <div class="dm-ctrl">
+          <button type="button" class="dm-ghost" data-dm-restart>Start over</button>
+          <button type="button" class="dm-ghost" data-dm-another>Try another task</button>
+        </div>
+      </div>
+    </div>
+
+    {/* phones: the chat is the main view; the test plan is a second view with a badge when it changes */}
+    <div class="dm-views" role="group" aria-label="Show">
+      <button type="button" class="dm-view is-cur" data-dm-view="chat" aria-pressed="true">Alicia</button>
+      <button type="button" class="dm-view" data-dm-view="plan" aria-pressed="false">
+        Test plan<span class="dm-badge" data-dm-badge hidden><span class="dm-sr">, changed</span></span>
+      </button>
+    </div>
+
+    <div class="dm-win" data-dm-win data-view="chat">
+      <div class="dm-ado" aria-hidden="true">
+        <span class="dm-ado-name">Azure DevOps</span>
+        <span class="dm-crumbs"><span>{project.org}</span><i>/</i><span>{project.name}</span><i>/</i><span>Power Testmation</span><i>/</i><span>Active work</span></span>
+        <span class="dm-ado-search"><Fragment set:html={svg.search} />Search</span>
+      </div>
+      <div class="dm-body">
+        <section class="dm-left ac" aria-label="PT8N side panel">
+          <div class="ac-win dm-acwin">
+            <div class="ac-tabs" role="tablist" aria-label="PT8N">
+              <button type="button" role="tab" class="ac-tab" id="dm-tab-suites" data-dm-tab="suites" aria-selected="false" aria-controls="dm-p-suites" tabindex="-1">
+                <span><Fragment set:html={icon('Org')} /><span class="ac-tab-text" data-content="Plan suites">Plan suites</span></span>
+              </button>
+              <button type="button" role="tab" class="ac-tab is-sel" id="dm-tab-alicia" data-dm-tab="alicia" aria-selected="true" aria-controls="dm-p-alicia">
+                <span><Fragment set:html={icon('Insights', 'ac-ico-alicia')} /><span class="ac-tab-text" data-content="Alicia">Alicia</span></span>
+              </button>
+            </div>
+            <div class="dm-suites" id="dm-p-suites" role="tabpanel" aria-labelledby="dm-tab-suites" hidden>
+              <p class="dm-tree-plan"><Fragment set:html={svg.chevron} />{project.plan}</p>
+              <p class="dm-tree-suite is-sel"><span class="dm-tree-dot" aria-hidden="true"></span>{project.suite}<Fragment set:html={svg.dots} /></p>
+            </div>
+            <div class="dm-chat" id="dm-p-alicia" role="tabpanel" aria-labelledby="dm-tab-alicia">
+              <div class="ac-hist" role="log" aria-live="off" aria-label="Conversation with Alicia (sample data)" tabindex="0" data-dm-log>
+                <Fragment set:html={message('alicia', welcome)} />
+              </div>
+              <div class="ac-input">
+                <div class="ac-field is-focus" data-dm-field>
+                  <textarea class="ac-ta" rows="3" readonly data-dm-ta aria-label="Your next message to Alicia (press Enter to send)" placeholder="Send with (Ctrl+Enter)">{turns[first.path[0]].ask}</textarea>
+                </div>
+                <div class="ac-bar">
+                  <span aria-hidden="true"><Fragment set:html={icon('ChatInviteFriend', 'ac-pad')} /></span>
+                  <div class="ac-bar-r">
+                    <span class="ac-effort" aria-hidden="true"><span>Low</span><Fragment set:html={icon('ChevronDownMed')} /></span>
+                    <span aria-hidden="true"><Fragment set:html={icon('Attach', 'ac-pad')} /></span>
+                    <span class="dm-tip" data-dm-tip aria-hidden="true">Send</span>
+                    <button type="button" class="dm-send is-ready" data-dm-send aria-label="Send">
+                      <svg class="ac-ico ac-pad" data-dm-send-icon viewBox={`0 0 ${icons.Send.em} ${icons.Send.em}`} aria-hidden="true" focusable="false"><path transform={`matrix(1 0 0 -1 0 ${icons.Send.em})`} d={icons.Send.d} /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dm-right" aria-label={`Test Execution Report of the ${project.suite} suite`}>
+          <div class="dm-scroll" data-dm-scroll tabindex="0" aria-label={`${project.suite} suite: report and test cases`}>
+            <div class="dm-toolbar" aria-hidden="true">
+              <span class="dm-btn dm-btn-primary"><Fragment set:html={svg.plus} />New test case</span>
+              <span class="dm-btn"><Fragment set:html={svg.plus} />Add existing test case</span>
+            </div>
+            <div class="dm-report-h">
+              <p class="dm-report-t">Test Execution Report</p>
+              <p class="dm-report-s">[Static] {project.suiteId}-{project.suite}</p>
+            </div>
+            <div class="dm-stats" data-dm-stats><Fragment set:html={statsHtml(rows)} /></div>
+            <div class="dm-charts" aria-hidden="true">
+              <div class="dm-card dm-chart"><p class="dm-card-t">Test Results Summary</p><div class="dm-pie-wrap" data-dm-pie><Fragment set:html={pieHtml(rows)} /></div></div>
+              <div class="dm-card dm-chart dm-chart-bars"><p class="dm-card-t">Total by run type</p><div data-dm-bars><Fragment set:html={barsHtml(rows)} /></div></div>
+            </div>
+            <div class="dm-card dm-cases">
+              <p class="dm-card-t">Test Cases</p>
+              <table class="dm-table" data-dm-table>
+                <thead><tr><th class="dm-c-id">Id</th><th class="dm-c-name">Test case name</th><th class="dm-c-state">State</th><th class="dm-c-out">Outcome</th><th class="dm-c-env">Environment</th></tr></thead>
+                <tbody data-dm-rows><Fragment set:html={rows.map((r) => rowHtml(r)).join('')} /></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dm-dock" data-dm-dock hidden>
+            <div class="dm-dock-h">
+              <p class="dm-dock-t" data-dm-dock-t>Live runs (0) · connected</p>
+              <button type="button" class="dm-btn dm-btn-primary dm-dock-close" data-dm-dock-close hidden>Close finished</button>
+              <button type="button" class="dm-dock-fold" data-dm-dock-fold aria-expanded="true" aria-label="Collapse the live run dock"><Fragment set:html={svg.up} /></button>
+            </div>
+            <ul class="dm-runs" data-dm-runs></ul>
+          </div>
+          <div class="dm-xp" data-dm-xp hidden>
+            <div class="dm-xp-h">
+              <p class="dm-xp-t"><span data-dm-xp-name>playwright-project</span>.zip</p>
+              <span class="dm-xp-sample">sample: no file</span>
+              <button type="button" class="dm-xp-x" data-dm-xp-close aria-label="Close the project's files">×</button>
+            </div>
+            <ul class="dm-tree" data-dm-tree></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  {/* without JavaScript: the four conversations, written out, each with its result */}
+  <div class="dm-static" data-dm-static-all>
+    <p class="dm-lead">Four things to ask Alicia, written out in full. Each ends with what changed in the test plan.</p>
+    {
+      tasks.map((t) => (
+        <section class="dm-static-task" data-dm-static={t.id} aria-labelledby={`dm-s-${t.id}`}>
+          <h2 id={`dm-s-${t.id}`}>{t.title}</h2>
+          <p class="dm-static-benefit">{t.benefit}</p>
+          <div class="ac ac--snippet">
+            <div class="ac-win ac-win--snippet">
+              <div class="ac-hist ac-hist--snippet">
+                <Fragment set:html={staticConv(t.path)} />
+              </div>
+            </div>
+          </div>
+          <p class="dm-result" data-dm-result>
+            <strong>Result:</strong> {t.result}
+          </p>
+          {t.id === 'export' && <ul class="dm-tree dm-tree--static" aria-label="Files in checkout-tests"><Fragment set:html={staticTree} /></ul>}
+          <p class="dm-static-guide">
+            <a href={href(t.guide[1])}>{t.guide[0]}</a>
+          </p>
+        </section>
+      ))
+    }
+    <p class="dm-static-final"><a class="dm-cta" href={finalAction.href}>{finalAction.label}</a></p>
+  </div>
+
+  <p class="dm-note">{note}</p>
+  <p class="dm-sr" aria-live="polite" data-dm-say></p>
+  <script type="application/json" data-dm-boot set:html={boot} />
+</div>
+
+<script>
+  import { start } from './demo';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-dm]')) start(root);
+</script>

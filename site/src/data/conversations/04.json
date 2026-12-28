@@ -1,0 +1,283 @@
+{
+ "about": "The recorded Alicia conversations of example 04, word for word, as the chat showed them, at the times it showed. Two chats: the Product page suite of PT8N website (12:36 to 12:39 PM; raw captures examples-run/raw/04/k10-request.png, k11-answer.png, 04d-drafts-repeat-home-cases.png, k12-create.png, k13-reading-knowledge.png, 04e-knowledge-finds-existing-case.png, 04f-created-only-new-case.png) and the Knowledge plan (12:46 to 12:47 PM; k20-question.png, k21-reading-knowledge.png, 04i-regression-answer.png, 04j-follow-up-answer.png). The chats of step 3 (Legal pages, Environments) were not captured. Read with macOS Vision OCR on the 2x captures and checked by eye at full size (apostrophes included: Alicia's ’, our '); emoji compared with Apple Color Emoji, status rows with the templates of AliciaWebClient.ts. Whether 'No matching Environments hub test case was found in the searched knowledge.' and 'Consider Sync knowledge…' are one paragraph or two can't be told from the capture (the second starts a new line where the first fills it); they are kept as one. scripts/check-captures.mjs compares every recorded-session block of the page with it. Thinking rows carry no text.",
+ "page": "examples/04-first-knowledge-sync",
+ "session": {
+  "date": "2026-12-18",
+  "extension": "1.0.0.389",
+  "organization": "tfslaboratory",
+  "project": "MyFirstProject",
+  "chats": [
+   {
+    "plan": "PT8N website",
+    "suite": "Product page",
+    "id": 15562
+   },
+   {
+    "chat": "regression",
+    "plan": "Knowledge",
+    "id": 15560
+   }
+  ]
+ },
+ "messages": [
+  {
+   "id": "welcome1",
+   "kind": "welcome",
+   "time": "12:36:04 PM"
+  },
+  {
+   "id": "ask",
+   "kind": "user",
+   "time": "12:36:26 PM",
+   "text": "Write test cases for user story 15546 in this suite. Use ${environment.BaseUrl} for the address."
+  },
+  {
+   "id": "thinking1",
+   "kind": "thinking",
+   "time": "12:36:30 PM"
+  },
+  {
+   "id": "status1",
+   "kind": "status",
+   "time": "12:36:31 PM",
+   "text": "👓 Reading plan tree [15554] (--standard)..."
+  },
+  {
+   "id": "status2",
+   "kind": "status",
+   "time": "12:36:31 PM",
+   "text": "🔍 Searching 1 work items..."
+  },
+  {
+   "id": "status3",
+   "kind": "status",
+   "time": "12:36:34 PM",
+   "text": "📚 Reading knowledge..."
+  },
+  {
+   "id": "status4",
+   "kind": "status",
+   "time": "12:36:39 PM",
+   "text": "👓 Reading test cases (--full) in suite [15562]..."
+  },
+  {
+   "id": "scope",
+   "kind": "alicia",
+   "time": "12:36:41 PM",
+   "markdown": [
+    "## Phase 1: Scope and gap analysis",
+    "",
+    "The user story **#15546** fits the **Product page** suite. The suite currently has no reported test cases; other plans and suites were not read.",
+    "",
+    "| parameter | features |",
+    "|---|---|",
+    "| Base URL | `${environment.BaseUrl}` |",
+    "| Home page content | Product purpose is clearly stated; main navigation is visible |",
+    "| Navigation links | Each main link opens its target page without errors |",
+    "| Product page content | Alicia is explained; AI agent runs are explained; Knowledge is explained |",
+    "| Navigation outcomes | Valid links load successfully; invalid or broken navigation is not expected |",
+    "",
+    "**EP/BVA assessment:** No numeric or length-constrained inputs are defined, so BVA is not applicable. Valid and invalid navigation destinations will provide the relevant equivalence classes.",
+    "",
+    "Do you approve this parameter, feature, EP, and BVA gap analysis to proceed with drafting the new test cases?"
+   ]
+  },
+  {
+   "id": "approve",
+   "kind": "user",
+   "time": "12:37:21 PM",
+   "text": "Yes, I approve. Draft the test cases."
+  },
+  {
+   "id": "drafts",
+   "kind": "alicia",
+   "time": "12:37:23 PM",
+   "markdown": [
+    "## Drafted test cases",
+    "",
+    "| **Test (1): Verify the home page explains PT8N and displays main navigation** |",
+    "|---|",
+    "| **Description:** Validate that visitors can understand the product purpose and access the main navigation from the home page. |",
+    "| **Preconditions:** The application is available at `${environment.BaseUrl}`. |",
+    "| **Steps** |",
+    "| **1)** Open `${environment.BaseUrl}`. |",
+    "| **2)** Verify that the home page explains what Power Testmation does. **ER:** The product purpose is clearly stated. |",
+    "| **3)** Verify that the main navigation is visible. **ER:** The main navigation is displayed and usable. |",
+    "",
+    "---",
+    "",
+    "| **Test (2): Verify navigation links and Product page information** |",
+    "|---|",
+    "| **Description:** Validate that the main navigation links open successfully and that the Product page explains Alicia, AI agent runs, and Knowledge. |",
+    "| **Preconditions:** The application is available at `${environment.BaseUrl}`. |",
+    "| **Steps** |",
+    "| **1)** Open `${environment.BaseUrl}`. |",
+    "| **2)** Select each main navigation link one at a time. **ER:** Each link opens its intended page without errors. |",
+    "| **3)** Open the Product page. |",
+    "| **4)** Verify that the Product page explains Alicia, AI agent runs, and Knowledge. **ER:** Information about all three features is present and understandable. |",
+    "",
+    "These drafts cover **#15546** without duplicating the suite’s existing coverage. Shall I create these two test cases in the **Product page** suite?"
+   ]
+  },
+  {
+   "id": "create",
+   "kind": "user",
+   "time": "12:38:05 PM",
+   "text": "Create both."
+  },
+  {
+   "id": "thinking2",
+   "kind": "thinking",
+   "time": "12:38:07 PM"
+  },
+  {
+   "id": "check",
+   "kind": "status",
+   "time": "12:38:08 PM",
+   "text": "📚 Reading knowledge..."
+  },
+  {
+   "id": "duplicates",
+   "kind": "alicia",
+   "time": "12:38:13 PM",
+   "markdown": [
+    "## Possible duplicates found",
+    "",
+    "- **#15585 Verify the home page explains PT8N and displays the main navigation** — strong match; it covers the same requirement and steps in another suite.",
+    "- **#15586 Verify that the Home, Product, and Contact navigation links open successfully** — possible overlap with navigation validation.",
+    "",
+    "Would you like me to **update the existing cases** or **create both new cases anyway** in the **Product page** suite?"
+   ]
+  },
+  {
+   "id": "only-one",
+   "kind": "user",
+   "time": "12:38:53 PM",
+   "text": "Good catch. Keep both existing cases, and create only one new test case: the Product page part of test 2, which opens the Product page and checks that it explains Alicia, AI agent runs, and Knowledge."
+  },
+  {
+   "id": "thinking3",
+   "kind": "thinking",
+   "time": "12:38:55 PM"
+  },
+  {
+   "id": "status6",
+   "kind": "status",
+   "time": "12:38:56 PM",
+   "text": "📚 Reading knowledge..."
+  },
+  {
+   "id": "thinking4",
+   "kind": "thinking",
+   "time": "12:39:01 PM"
+  },
+  {
+   "id": "status7",
+   "kind": "status",
+   "time": "12:39:03 PM",
+   "text": "📄 Creating 1 test cases..."
+  },
+  {
+   "id": "status8",
+   "kind": "status",
+   "time": "12:39:08 PM",
+   "text": "🔗 Creating 1 'Tests' relations..."
+  },
+  {
+   "id": "created",
+   "kind": "alicia",
+   "time": "12:39:10 PM",
+   "markdown": [
+    "## Completed",
+    "",
+    "- Created one new test case in **Product page**: **#15587**",
+    "- Linked it to user story **#15546**",
+    "- Kept existing cases **#15585** and **#15586** unchanged."
+   ]
+  },
+  {
+   "id": "welcome2",
+   "kind": "welcome",
+   "time": "12:46:39 PM",
+   "chat": "regression"
+  },
+  {
+   "id": "regression",
+   "kind": "user",
+   "time": "12:46:56 PM",
+   "text": "We changed the website's page footer and the Environments hub in the extension. Which test cases should we run?",
+   "chat": "regression"
+  },
+  {
+   "id": "thinking5",
+   "kind": "thinking",
+   "time": "12:46:59 PM",
+   "chat": "regression"
+  },
+  {
+   "id": "status9",
+   "kind": "status",
+   "time": "12:47:00 PM",
+   "text": "📚 Reading knowledge...",
+   "chat": "regression"
+  },
+  {
+   "id": "recommended",
+   "kind": "alicia",
+   "time": "12:47:03 PM",
+   "markdown": [
+    "## Recommended test cases",
+    "",
+    "I searched **26 synced test cases across 8 plans**. The most relevant cases are:",
+    "",
+    "- **#15591 — Verify legal-page footer links are valid and navigable**\\",
+    "  Covers footer presence and link navigation on Legal and Privacy pages.",
+    "- **#15589 — Verify the footer displays the company name on the website**\\",
+    "  Covers the footer across the home, Legal, and Privacy pages.",
+    "",
+    "The search also returned broader website cases, but they are not directly related to the footer or Environments hub changes. No matching Environments hub test case was found in the searched knowledge. Consider **Sync knowledge** if additional cases were recently added."
+   ],
+   "chat": "regression"
+  },
+  {
+   "id": "follow-up",
+   "kind": "user",
+   "time": "12:47:46 PM",
+   "text": "The PT8N extension plan has an Environments suite with test cases for user story 15536. Should any of those run?",
+   "chat": "regression"
+  },
+  {
+   "id": "thinking6",
+   "kind": "thinking",
+   "time": "12:47:47 PM",
+   "chat": "regression"
+  },
+  {
+   "id": "status10",
+   "kind": "status",
+   "time": "12:47:49 PM",
+   "text": "📚 Reading knowledge...",
+   "chat": "regression"
+  },
+  {
+   "id": "environments",
+   "kind": "alicia",
+   "time": "12:47:54 PM",
+   "markdown": [
+    "## Yes—run these Environments cases",
+    "",
+    "I searched **26 synced test cases across 8 plans**. For the Environments hub change, run all seven cases in the **PT8N extension → Environments** suite:",
+    "",
+    "- **#15592** — Link environments to a test plan",
+    "- **#15593** — Create a variable with multiple values",
+    "- **#15594** — Create an environment and assign variable values",
+    "- **#15595** — Resolve an environment variable in a test address",
+    "- **#15596** — Validate required names and duplicate prevention",
+    "- **#15597** — Handle an undefined or unassigned environment variable",
+    "",
+    "These cases are associated with user story **#15536**. They cover the hub’s core workflows, validation, variable resolution, and error handling."
+   ],
+   "chat": "regression"
+  }
+ ]
+}

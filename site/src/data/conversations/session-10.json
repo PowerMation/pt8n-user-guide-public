@@ -1,0 +1,19 @@
+{
+ "about": "The supervised session of example 10 (runner Mars, environment Website, 18 Dec 2026), as the Supervised session screen showed it. Read from the raw capture examples-run/raw/10/10c-turn2-answer.png (3360 px wide) with macOS Vision OCR and checked by eye at full size, quotes and apostrophes included. Only what each turn says is kept: the agent's steps and screenshots are not part of this text. scripts/check-captures.mjs compares the recorded-session block of guide section 4.5, and those of example 10 step 2 (the same session, the one saved as test case 15615), with it. The screen shows no times; the earlier image of example 10 came from a later session with the same messages (recapture/10b, 10c), which is not this text.",
+ "pages": ["guide/04-running-tests", "examples/10-supervised-session"],
+ "source": "guide-shots/examples-run/raw/10/10c-turn2-answer.png",
+ "turns": [
+  {
+   "turn": 1,
+   "status": "Turn completed",
+   "you": "Open https://powert8n.com and find where the price of Power Testmation is shown. Tell me the price you see.",
+   "agent": "Opened powert8n.com and inspected the page content. Located the “Simple, Transparent Pricing” section for Power Testmation, where the Starter plan shows $45 crossed out and a special-offer price of $0 per user/month. The requested price was successfully identified."
+  },
+  {
+   "turn": 2,
+   "status": "Turn completed",
+   "you": "You are on the Product page. Read the price shown in the Starter plan card and tell me the old price and the current price per user per month.",
+   "agent": "The Product page was reviewed and the Starter plan card’s pricing was identified: the old price is $45 per user/month, and the current special-offer price is $0 per user/month. The requested task was completed successfully."
+  }
+ ]
+}

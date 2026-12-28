@@ -53,7 +53,7 @@ export default defineConfig({
       // the site title (PT8N) follows the mark, so the mark itself is decorative
       logo: { src: identity.logo, alt: '' },
       favicon: identity.favicon,
-      customCss: ['@fontsource-variable/inter', '@fontsource-variable/figtree/wght.css', './src/styles/brand.css', './src/styles/captures.css'],
+      customCss: ['@fontsource-variable/inter', '@fontsource-variable/figtree/wght.css', './src/styles/brand.css', './src/styles/captures.css', './src/styles/conversation.css'],
       // The home page hero (only index.mdx has `hero` front matter); other pages fall back to Starlight's.
       // Head adds the Figtree preload on the home page only (default identity).
       // PageFrame adds the landing footer outside <main> on the home page.

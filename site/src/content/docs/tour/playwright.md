@@ -9,8 +9,6 @@ When your test cases are ready to automate, Alicia turns them into a Playwright 
 
 "Export the whole plan to Playwright." "Export the priority 1 test cases tagged regression, in all plans." Alicia works out which test cases you mean, says in one line what she will export, and posts a download link. One export holds up to 500 test cases.
 
-![Alicia states the scope in one line, then posts the project's download message](../guide/img/s20a-export-summary.jpg)
-
 ## What you get
 
 | Part | What it is |

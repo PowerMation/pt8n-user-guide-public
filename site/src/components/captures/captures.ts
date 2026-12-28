@@ -1,8 +1,9 @@
-// "Show full capture": opens a framed capture (a.pt-cap, see frame.mjs) in the page's viewer dialog, at its real size,
-// scrolled to the part the frame showed. The dialog is modal: Escape, the Close button or a click beside the image close
-// it, and focus goes back to the frame. Without JavaScript the frame stays a plain link to the image.
+// The viewer for screens (a.pt-shot, see frame.mjs): a click opens the whole screen large in the page's dialog, as
+// large as the window allows on a desktop, at its size on screen on a phone (to pan and pinch). The dialog is modal:
+// Escape, the Close button or a click beside the image close it, and focus goes back to the screen. Without
+// JavaScript the screen stays a plain link to the image.
 
-function openCapture(link: HTMLAnchorElement, dialog: HTMLDialogElement) {
+function openScreen(link: HTMLAnchorElement, dialog: HTMLDialogElement) {
   const source = link.querySelector('img');
   const view = dialog.querySelector<HTMLImageElement>('.pt-capview-img');
   const scroller = dialog.querySelector<HTMLElement>('.pt-capview-scroll');
@@ -11,21 +12,20 @@ function openCapture(link: HTMLAnchorElement, dialog: HTMLDialogElement) {
 
   const w = Number(source.getAttribute('width')) || source.naturalWidth;
   const h = Number(source.getAttribute('height')) || source.naturalHeight;
-  const y = Number(link.style.getPropertyValue('--cap-y')) || 0;
   const alt = source.getAttribute('alt') ?? '';
 
   dialog.style.setProperty('--cap-w', String(w));
+  dialog.style.setProperty('--cap-h', String(h));
   view.width = w;
   view.height = h;
   view.alt = alt;
   view.src = link.href;
   if (title) title.textContent = alt;
-  dialog.setAttribute('aria-label', alt ? `Full capture: ${alt}` : 'Full capture');
+  dialog.setAttribute('aria-label', alt ? `Screen: ${alt}` : 'Screen');
 
   opener = link;
   dialog.showModal();
-  // Start where the frame was: the same part of the capture at the top of the viewer.
-  scroller.scrollTop = Math.max(0, y * (view.clientWidth / w) - 16);
+  scroller.scrollTop = 0;
   scroller.scrollLeft = 0;
   scroller.focus({ preventScroll: true });
   return true;
@@ -45,8 +45,8 @@ document.addEventListener('click', (event) => {
   }
 
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = target.closest<HTMLAnchorElement>('a[data-pt-cap]');
-  if (link && openCapture(link, dialog)) event.preventDefault();
+  const link = target.closest<HTMLAnchorElement>('a[data-pt-shot]');
+  if (link && openScreen(link, dialog)) event.preventDefault();
 });
 
 document.addEventListener(

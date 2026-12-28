@@ -12,11 +12,50 @@
 
 Open the plan **PT8N website**, open the **Alicia** tab and ask:
 
+> **Recorded session** · 18 Dec 2026
+>
+> **You** · 1:41:59 PM
+>
 > Export the whole PT8N website plan as a Playwright project called pt8n-website-tests.
 
 Alicia resolves which test cases that means ("Resolving the test case scope…"), builds the project, and then posts **Your Playwright project is ready to download**. (In earlier releases she first said in one line what she would export, for example "I'll export 6 test cases from 1 plan in 5 folders"; this time she went straight to the result.)
 
-![Alicia's export message: 8 test skeletons, 5 suites, azure-pipelines.yml, first steps and the download link](img/11a-export-ready.jpg)
+> **Recorded session** · 18 Dec 2026
+>
+> **Alicia** · 1:42:04 PM · progress
+>
+> 🧭 Resolving the test case scope\.\.\.
+>
+> **Alicia** · 1:42:11 PM · progress
+>
+> 📦 Receiving test scaffolding project\.\.\.
+>
+> **Alicia** · 1:42:11 PM
+>
+> 📦 **Your Playwright project is ready to download**
+>
+> **pt8n-website-tests** holds 8 test skeletons, one per exported test case, from the test plan \"PT8N website\", 5 suites. They are placeholders, not automated tests yet: you or your coding agent write each one.
+>
+> Azure DevOps pipeline: `azure-pipelines.yml` is included.
+>
+> ---
+>
+> **First steps** (Node.js 20 or later):
+>
+> Extract the .zip, open a terminal in its folder and run:
+>
+> `npm install`\
+> `npx playwright install chromium`
+>
+> In `.env`, set `BASE_URL` and the credentials of the application under test. `AGENT_AZDO_ORG` and `AGENT_AZDO_PROJECT` are preset from your session; add your own **PAT** as `AGENT_AZDO_PAT` (Azure DevOps → User settings → Personal access tokens). The README\'s \"Azure DevOps access\" section lists the scopes it needs.
+>
+> Then choose your coding agent (Claude, Cursor, Codex, etc.):
+>
+> `npm run agent`
+>
+> 👉 Click here to download pt8n-website-tests.zip
+>
+> The project includes a knowledge skill: to feed it, press \"Sync knowledge\" in the plan and then run `npm run knowledge -- pull` in the project.
 
 The message says what's in the project and what to do next:
 
@@ -29,7 +68,7 @@ The message says what's in the project and what to do next:
 
 Choose **Click here to download pt8n-website-tests.zip**. In the dialog, leave **Include a 1-hour session token** cleared, and choose **Download**.
 
-![Download pt8n-website-tests.zip, with the 1-hour session token cleared](img/11b-download-dialog.jpg)
+![The Download pt8n-website-tests.zip dialog, with Include a 1-hour session token cleared](img/11b-download-dialog.png)
 
 Without the token, the zip holds no credentials, so it's safe to keep or share. You add your own personal access token in `.env` (guide 6.3).
 

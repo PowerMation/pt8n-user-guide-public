@@ -36,7 +36,7 @@ In **Power Testmation** > **Environments** > **Variables**, we added one variabl
 - `https://powert8n.com`
 - `https://dev.azure.com/tfslaboratory/MyFirstProject`
 
-![The BaseUrl variable with its two values, at the end of the project's list](img/01c-variables.jpg)
+![The BaseUrl variable with its two values, near the end of the project's Variables list](img/01c-variables.jpg)
 
 > **Good to know:** an environment can only pick from the values you add here. Type them on the Variables tab first.
 
@@ -44,9 +44,7 @@ In **Power Testmation** > **Environments** > **Variables**, we added one variabl
 
 On the **Environments** tab we added **Website** and **Azure DevOps**. On each one, **+** (**Add variable**) opens a panel: pick `BaseUrl` (in a long list, type to filter it), tick its value, and choose **Ok**.
 
-![Adding BaseUrl to the Website environment: the values come from the Variables tab](img/01e-add-variable-to-env.jpg)
-
-![Both environments, each with its BaseUrl, at the end of the list](img/01d-environments.jpg)
+![The Add variable panel of the environment QA: BaseUrl picked, and its two values offered from the Variables tab](img/01e-add-variable-to-env.jpg)
 
 Test steps then use `${environment.BaseUrl}`, so the same test case opens the website in **Website** and the project in **Azure DevOps**.
 
@@ -54,13 +52,11 @@ Test steps then use `${environment.BaseUrl}`, so the same test case opens the we
 
 In **Custom agents** we typed **Website tester** and chose **Add agent**. It starts with the default setup (Adaptive Execution), which is fine for a public website.
 
-![The Website tester agent](img/01g-agent.jpg)
+![The Website tester agent with the default setup, Adaptive Execution](img/01g-agent.jpg)
 
 ### 5. Runner
 
 **Runners** belong to the project, so a new project starts with none. Our project already had three from earlier work; one of them, **Mars**, is connected. The licence line shows the organization's slots: here, 4 of 10 used.
-
-![The Runners hub: Mars connected, two inactive runners, and the licence line](img/01f-no-runners.jpg)
 
 Example 09 runs its tests on Mars (guide 4.1 shows how to start a runner).
 

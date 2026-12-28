@@ -459,9 +459,10 @@ if (BRAND === 't8n') {
   const noscript = demo.match(/<noscript>([\s\S]*?)<\/noscript>/i)?.[1] ?? '';
   const nsLink = [...noscript.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].find((m) => text(m[2]) === 'Open the step-by-step demo');
   if (!nsLink || nsLink[1] !== `${base}demo/`) fail(`#alicia: no <noscript> link "Open the step-by-step demo" to ${base}demo/`);
-  const walk = [...demo.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].find((m) => text(m[2]).startsWith('See the full walkthrough with real screenshots'));
-  const walk2 = [...aliciaSec.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].find((m) => text(m[2]).startsWith('See the full walkthrough with real screenshots'));
-  if (!walk2 || walk2[1] !== `${base}demo/`) fail(`#alicia: no link "See the full walkthrough with real screenshots" to ${base}demo/`);
+  // T15: the demo is a live window now, no screenshots; the link names what it is
+  const walk = [...demo.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].find((m) => text(m[2]).startsWith('Try four tasks in the interactive demo'));
+  const walk2 = [...aliciaSec.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].find((m) => text(m[2]).startsWith('Try four tasks in the interactive demo'));
+  if (!walk2 || walk2[1] !== `${base}demo/`) fail(`#alicia: no link "Try four tasks in the interactive demo" to ${base}demo/`);
   void walk;
   // v14: the finished conversation is in the HTML (no JavaScript, reduced motion); the arrival hides the later turns
   // only with JavaScript and motion allowed (a CSS rule inside prefers-reduced-motion: no-preference)
@@ -979,12 +980,14 @@ const onScreenOnly = (media) => media.some((m) => /(^|[\s(,])screen\b/.test(m) &
   for (const [where, t] of [['home page', text(body)], ['dist/index.md', md]]) if (/The trial starts when your team first opens it/.test(t)) fail(`${where} (T12 fix 13): still says "The trial starts when your team first opens it"`);
 }
 
-// --- 21d. T12 fix 18: the demo page names user story 15546, as its captures and example 03 do (never 15456) ------
+// --- 21d. T12 fix 18: the demo page never says 15456. T15: the demo no longer shows example 03's captures (user story
+//          15546); it plays the landing's sample project, so it names user story #1048 instead (scripts/check-demo.mjs
+//          checks the rest of the page) ---------------------------------------------------------------------------
 {
   const demoFile = join(DIST, 'demo', 'index.html');
   const demo = existsSync(demoFile) ? readFileSync(demoFile, 'utf8').replace(/<script\b[\s\S]*?<\/script>/gi, '') : '';
-  if (/15456/.test(demo)) fail(`demo page (T12 fix 18): says 15456 (${(demo.match(/15456/g) ?? []).length} times); the capture and example 03 say 15546`);
-  if ((text(demo).match(/\b15546\b/g) ?? []).length < 3) fail('demo page (T12 fix 18): does not name user story 15546 in its text');
+  if (/15456/.test(demo)) fail(`demo page (T12 fix 18): says 15456 (${(demo.match(/15456/g) ?? []).length} times)`);
+  if ((text(demo).match(/#1048\b/g) ?? []).length < 3) fail('demo page (T15): does not name user story #1048 in its text');
 }
 
 // --- report --------------------------------------------------------------------------------------

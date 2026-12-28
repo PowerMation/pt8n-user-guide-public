@@ -1,0 +1,240 @@
+/* Recorded conversations (T17, S16): the real messages of a step, as text, in the look of the product's chat panel.
+   Markup from src/components/conversation/conversation.mjs; the message cards, bubbles, time lines and tables come
+   from the landing's copy of the product CSS (src/components/landing/alicia-chat.css, .ac …). This file only fits the
+   panel into the page: full text column, no fixed height, no scrolling inside, a quiet label, and a dark version
+   (Azure DevOps' own dark theme values) for the dark page. */
+
+.pt-convo {
+  margin: 1.5rem 0 1.75rem;
+  padding: 0;
+}
+.sl-markdown-content .pt-convo {
+  margin-block: 1.5rem 1.75rem;
+}
+/* the quiet label: what this is, and when it was recorded */
+.pt-convo-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  color: var(--pt-ink-2);
+  font-size: var(--sl-text-xs);
+  line-height: 1.4;
+}
+.pt-convo-label::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--pt-amber);
+}
+
+/* the panel: as tall as its messages, never a scroll box */
+.pt-convo .ac-win.pt-convo-win {
+  height: auto;
+  border: 1px solid #d0d4da;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 20px rgba(16, 24, 40, 0.08);
+  overflow: hidden;
+}
+.pt-convo .ac-hist.pt-convo-hist {
+  overflow: visible;
+  padding: 4px 12px 8px;
+}
+.pt-convo .ac-msg {
+  margin: 10px 0;
+}
+.pt-convo .ac-msg--user .ac-p {
+  margin: 0;
+}
+.pt-convo .ac-msg--tool .ac-p {
+  margin: 0;
+}
+.pt-convo .ac-body > :last-child {
+  margin-bottom: 0;
+}
+/* The product shows the time line at 10 px; the page's floor is 12 px (audit F12, as on the landing). */
+.pt-convo .ac-who {
+  margin-top: 6px;
+}
+.pt-convo .ac-h {
+  margin: 0.5em 0 0.6em;
+}
+.pt-convo .ac-p {
+  margin: 0 0 0.5rem;
+  line-height: 1.4;
+}
+.pt-convo .ac-code {
+  font-size: 0.8125em;
+}
+.pt-convo-ul,
+.pt-convo-ol {
+  margin: 0.25rem 0 0.5rem;
+  padding: 0 0 0 1.35rem;
+  line-height: 1.4;
+}
+.pt-convo-ul {
+  list-style: disc;
+}
+.pt-convo-ol {
+  list-style: decimal;
+}
+.pt-convo-ul > li,
+.pt-convo-ol > li {
+  margin: 0 0 0.25rem;
+  padding-left: 0.15rem;
+}
+.pt-convo .ac-table {
+  margin: 0.25rem 0 0.5rem;
+  line-height: 1.35;
+}
+/* a header row the recording never captured: an empty row says the title was there */
+.pt-convo .ac-table th:empty {
+  height: 0.75rem;
+  padding: 0;
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(0, 0, 0, 0.05) 6px 12px);
+}
+.pt-convo .ac .ac-table td:first-child {
+  white-space: normal;
+}
+/* long words (code, URLs) break rather than push the table past the column on a phone */
+.pt-convo .ac .ac-table td {
+  overflow-wrap: anywhere;
+}
+/* a header never breaks inside a word, so narrow columns keep a readable width */
+.pt-convo .ac .ac-table th {
+  overflow-wrap: normal;
+}
+/* Starlight's scroll shadows are drawn for the page's surface, not for the chat card */
+.pt-convo .ac .ac-table {
+  background-image: none;
+}
+
+/* "…": the blocks left out of a long message, where they were. A native <details>: it opens in place. */
+.pt-convo-more {
+  margin: 0.25rem 0 0.5rem;
+}
+.pt-convo-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 28px;
+  padding: 0 10px 0 6px;
+  border-radius: 999px;
+  color: var(--ac-text-2);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.pt-convo-more > summary::-webkit-details-marker {
+  display: none;
+}
+.pt-convo-more > summary:hover {
+  background: var(--ac-user-bg);
+  color: var(--ac-text);
+}
+.pt-convo-more > summary:focus-visible {
+  outline: 2px solid var(--ac-blue);
+  outline-offset: 1px;
+}
+.pt-convo-ell {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--ac-text);
+}
+.pt-convo-more[open] > summary .pt-convo-more-t {
+  font-size: 0;
+}
+.pt-convo-more[open] > summary .pt-convo-more-t::after {
+  content: 'Hide the part left out';
+  font-size: 13px;
+}
+.pt-convo-more[open] > summary {
+  margin-bottom: 0.5rem;
+}
+/* one plain line for what the recording never showed */
+.pt-convo-gap {
+  margin: 0 0 0.5rem;
+  color: var(--ac-text-2);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* ---- a supervised session, as its screen shows it: turns, "You:" and "Agent:" ---- */
+.pt-convo--session .ac-hist.pt-convo-hist {
+  padding: 2px 12px;
+}
+.pt-turn {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ac-rule);
+  border-radius: 4px;
+}
+.pt-turn p {
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+.pt-turn p:last-child {
+  margin-bottom: 0;
+}
+.pt-turn-h span {
+  margin-left: 0.5rem;
+  color: var(--ac-text-2);
+}
+.pt-turn-row strong {
+  font-weight: 700;
+}
+
+/* phones: the panel reflows; user bubbles may take more of the width */
+@media (max-width: 50rem) {
+  .pt-convo .ac-hist.pt-convo-hist {
+    padding: 2px 8px 6px;
+  }
+  .pt-convo .ac-msg--user {
+    max-width: 88%;
+  }
+  .pt-convo .ac-msg {
+    padding: 8px 10px;
+  }
+  .pt-convo .ac-table th,
+  .pt-convo .ac-table td {
+    padding: 6px;
+  }
+}
+
+/* ---- dark page: the product's dark theme (azure-devops-ui dark values) ---- */
+:root[data-theme='dark'] .pt-convo .ac-win.pt-convo-win {
+  --ac-text: rgba(255, 255, 255, 0.9);
+  --ac-text-2: rgba(255, 255, 255, 0.62);
+  --ac-user-bg: rgba(255, 255, 255, 0.1);
+  --ac-blue: rgb(40, 154, 240);
+  --ac-blue-dark: rgb(108, 184, 246);
+  --ac-rule: rgba(255, 255, 255, 0.2);
+  background: rgb(32, 31, 30);
+  color: var(--ac-text);
+  color-scheme: dark;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme='dark'] .pt-convo .ac-msg {
+  background: rgb(41, 40, 39);
+  color: var(--ac-text);
+  box-shadow: rgba(0, 0, 0, 0.4) 0 1px 3px;
+}
+:root[data-theme='dark'] .pt-convo .ac-msg--user {
+  background: rgba(255, 255, 255, 0.1);
+}
+:root[data-theme='dark'] .pt-convo .ac-msg--tool {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+:root[data-theme='dark'] .pt-convo .ac-table th,
+:root[data-theme='dark'] .pt-convo .ac-table td {
+  background: transparent;
+}
+:root[data-theme='dark'] .pt-convo .ac-table th:empty {
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(255, 255, 255, 0.07) 6px 12px);
+}

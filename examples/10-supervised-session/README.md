@@ -22,17 +22,23 @@ Choose **Start session**.
 
 This time the agent didn't get stuck. It opened the site, clicked **Product** (one wait timed out, and it carried on), found the "Simple, Transparent Pricing" section, and answered by itself: the **Starter** plan shows **$45** crossed out and a special-offer price of **$0** per user per month. The turn ends, and the agent waits for your next message:
 
-![Turn 1 completed after 7 steps; your turn](img/10b-interrupted.jpg)
-
-(The screenshots of turns 1 and 2 are from a later session with the same messages, which we ended without saving. In it, turn 1 took 7 steps and no wait timed out. The save in step 3 is from the first session.)
+> **Recorded session** · supervised session on the runner Mars, 18 Dec 2026
+>
+> **Turn 1** · Turn completed
+>
+> **Agent:** Opened powert8n.com and inspected the page content. Located the “Simple, Transparent Pricing” section for Power Testmation, where the Starter plan shows $45 crossed out and a special-offer price of $0 per user/month. The requested price was successfully identified.
 
 When an agent keeps working without answering, choose **Interrupt**: the turn stops and it waits for you. Then tell it exactly where to look. We sent the precise question anyway, so the saved test case reads both prices:
 
-> You are on the Product page. Read the price shown in the Starter plan card and tell me the old price and the current price per user per month.
+> **Recorded session** · supervised session on the runner Mars, 18 Dec 2026
+>
+> **Turn 2** · Turn completed
+>
+> **You:** You are on the Product page. Read the price shown in the Starter plan card and tell me the old price and the current price per user per month.
+>
+> **Agent:** The Product page was reviewed and the Starter plan card’s pricing was identified: the old price is $45 per user/month, and the current special-offer price is $0 per user/month. The requested task was completed successfully.
 
 It answered: old price **$45**, current price **$0** per user per month. That matches the site.
-
-![Turn 2: the agent's answer and the screenshot it ended on](img/10c-turn2-answer.jpg)
 
 ### 3. Save it as a test case
 
@@ -40,7 +46,7 @@ Choose **Save**. In **Save the session**, keep **A new test case**, pick the tes
 
 The agent writes the session up as a test case, and it is saved with its replay:
 
-![Saved as test case #15615 "Verify Power Testmation Starter pricing" in Pricing, with its steps](img/10d-saved.jpg)
+![Test case #15615 "Verify Power Testmation Starter pricing", with its four steps and their expected results; step 1 opens «BaseUrl»](img/10d-saved.jpg)
 
 Test case **#15615** has four steps, each with its expected result:
 

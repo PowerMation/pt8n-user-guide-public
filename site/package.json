@@ -10,6 +10,7 @@
     "check:landing": "node scripts/check-landing.mjs && node scripts/check-phone-width.mjs",
     "shoot:landing": "node scripts/shoot-landing.mjs",
     "check:captures": "node scripts/check-captures.mjs",
+    "check:demo": "node scripts/check-demo.mjs",
     "build:bolt": "node scripts/prepare-content.mjs && PT_BRAND=bolt astro build --outDir dist-bolt",
     "check:landing:bolt": "node scripts/check-landing.mjs --dist dist-bolt --brand bolt",
     "preview:bolt": "PT_BRAND=bolt astro preview --outDir dist-bolt",

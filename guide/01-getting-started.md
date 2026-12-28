@@ -87,7 +87,7 @@ If the browser can't reach Alicia, you see a message that asks you to "grant acc
 
 Open your project. All of PT8N is under **Power Testmation** in the left menu.
 
-![The Power Testmation group in the left menu, with its six hubs](img/s1-hub-menu.png)
+![The Power Testmation group in the left menu, with its six hubs, next to Active work with the plan PT8N website open](img/s1-hub-menu.jpg)
 
 | Hub | What you do there |
 |---|---|
@@ -101,10 +101,6 @@ Open your project. All of PT8N is under **Power Testmation** in the left menu.
 **Tips**
 - To maximize the Alicia chat, double-click the **Alicia** tab. Double-click it again to restore it.
 - **Active work** opens the plan you picked in **Test plans**. With no plan picked, it opens one of your plans.
-
-![Active work: the Plan suites tab with the Checkout suite selected, and its Test Execution Report](img/s2-active-work.png)
-
-![Active work: the Alicia tab, with the chat box, effort level, attach and send buttons](img/s3-alicia-tab.png)
 
 ## 1.7 Your first hour, by role
 

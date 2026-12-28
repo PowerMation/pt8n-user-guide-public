@@ -15,13 +15,13 @@ AI agents perform your test cases in a real browser, step by step, like a tester
 
 Start a run from a test case's menu, or ask Alicia: "Run this suite in Staging." The live run dock follows every run: waiting, which runner took it, each step as it happens, and the verdict with the agent's own sentence about what happened.
 
-![The live run dock while an agent runs a test case on a runner](../guide/img/s16-run-dock.jpg)
+![The live run dock after an agent ran a test case on the runner Mars: Verdict PASSED, the agent's sentence and its last steps](../guide/img/g04-run-dock.jpg)
 
 ## Results you can trust
 
 Each result keeps the outcome, every step, the total time next to the execution time, the run's ids for support, and a screenshot of the page as the run ended. It is saved with the test case like any other run, and you can report a bug from it.
 
-![Test execution results: the outcome, the times, the agent's sentence and the steps](../guide/img/s16b-run-results.jpg)
+![Test execution results: the outcome, the total and execution times, the environment and the agent's sentence](../guide/img/g04-run-results.jpg)
 
 ## Steer one yourself
 

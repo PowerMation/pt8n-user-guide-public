@@ -19,11 +19,11 @@ All of these are Azure DevOps work items tagged **PowerT8n**.
 2. Choose **New Test plan**.
 3. In **New Power test plan**, type a **Name** and choose **Create**.
 
-   ![The New Power test plan dialog](img/s5-new-plan-dialog.png)
+   ![The New Power test plan dialog: the Name box, then Create and Cancel](img/s5-new-plan-dialog.png)
 
 4. Choose the plan's name in the list. It opens in **Active work**.
 
-![The Power test plans list](img/s4-test-plans.png)
+![The Power test plans list](img/s4-test-plans.jpg)
 
 **Tips**
 - **Your first plan:** if the project has no PT8N plan yet, **Active work** asks you to create one when you open it.
@@ -35,12 +35,13 @@ All of these are Azure DevOps work items tagged **PowerT8n**.
 In **Active work**, the **Plan suites** tab shows the plan as a tree. The top row is the plan itself: **Power Test plan [id]**.
 
 1. Point at the plan row, or at a suite, and open its **⋯** menu.
+
+   ![The plan row's ⋯ menu: Select test environments, Delete, Edit, Select Pipeline for Automation, Copy from other suite..., New suite static, New suite by query](img/s5-plan-menu.png)
+
 2. Choose the kind of suite:
    - **New suite static:** type a name. You choose which test cases go in.
    - **New suite by query:** pick a saved Azure DevOps query and type a name. The suite always shows the test cases the query returns.
 3. The new suite appears in the tree under the row you picked.
-
-![The plan row's menu: Select test environments, Edit, Select Pipeline for Automation, Copy from other suite..., New suite static, New suite by query](img/s5-plan-menu.png)
 
 To rename or remove a suite later, use **Edit** or **Delete** in the same **⋯** menu.
 
@@ -55,7 +56,7 @@ Select a suite in the tree. Its test cases are listed on the right, with their *
 **In a query-based suite**
 - Instead of these two buttons, you have **Change the query**.
 
-![A test case in the standard Azure DevOps form, with its steps and expected results](img/s6-test-case.png)
+![A test case in the standard Azure DevOps form, with its steps and expected results](img/s6-test-case.jpg)
 
 **On each test case row**, the **⋯** menu has:
 - **Edit**, to open the test case. You can also double-click the row.
@@ -76,8 +77,6 @@ You can bring the test cases of an existing suite into a PT8N suite. The source 
    - **Test plan:** the plan list has two tabs, **Power Test Plans** and **Azure Test Plans**. Pick the tab, then the plan.
    - **Test suite to copy from:** the source suite.
 4. Choose **Copy**. When it's done, you see "We have merged *N* test cases from suite [...]".
-
-![Copy from another suite, with the Azure Test Plans tab open](img/s7-copy-from-suite.png)
 
 **Good to know**
 - **No duplicates are made:** the copy adds the **same test case work items** to your suite. If you edit a test case, the change shows in both places.
@@ -100,7 +99,7 @@ Environments are the places you test in, such as *Staging* or *Production*. Vari
 
 **Use a variable in a test case:** write `${environment.VariableName}` in a step. For example, `Open ${environment.BaseUrl}/checkout` opens the Staging address when the test runs in Staging, and the QA address when it runs in QA.
 
-![The Environments hub: a Staging environment with a Browser variable and its values, and a QA environment](img/s8-environments.png)
+![The end of the Environments list: Staging with a Browser variable and its values, then QA, Website and Azure DevOps](img/s8-environments.jpg)
 
 **3. Use the environments in your plan:**
 1. Go back to **Active work**.
@@ -114,10 +113,11 @@ A manual run records the result of a test you performed yourself.
 1. Perform the test case's steps in your app.
 2. On the test case row, open the **⋯** menu and choose **Manual run**.
 3. Pick the environment you tested in (**Env: Staging**, for example), then the outcome: **Report as Passed**, **Failed**, **Paused**, **Blocked** or **NA**.
+
+   ![The test case menu: Manual run > Env: Staging > Report as Passed, Failed, Paused, Blocked or NA](img/s9-manual-run.png)
+
    - **One outcome for all environments:** choose **Env: For all below** > **Report them all as ...**
 4. The row's **Outcome** and **Environment** columns update.
-
-![The test case menu: Manual run > Env: Staging > Report as Passed, Failed, Paused, Blocked or NA](img/s9-manual-run.png)
 
 > If **Manual run** shows no environments, the plan has none selected yet. See 2.5, step 3.
 
@@ -127,9 +127,9 @@ A manual run records the result of a test you performed yourself.
 3. Fill it in and save. The bug is linked to the run.
 
 **See the history**
-- **View runs history** lists every run of the test case: **Run name**, **Date**, **Environment**, **Duration** and **Run by**. A second tab lists the **Bugs**.
+- **View runs history** lists every run of the test case, with its **Run name**, **Environment** and **Date**. A second tab lists the **Bugs**.
 
-  ![Test runs history for one test case](img/s9b-runs-history.png)
+  ![Test runs history for test case 15405: two runs, Failed: Autonomous and Passed: Manual, both in Staging](img/s9b-runs-history.jpg)
 
 - **Bugs** > **View associated bugs** shows the bugs found in the test case's runs.
 

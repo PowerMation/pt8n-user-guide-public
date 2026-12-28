@@ -488,34 +488,6 @@ starlight-image-zoom-zoomable button.starlight-image-zoom-control:not(:focus):no
   overflow: visible;
 }
 
-/* Wide screenshots on phones (critique F7). scripts/prepare-content.mjs wraps every capture at least 840px wide in
-   .pt-wide with its pixel width as --pt-w. The captures are taken at 2x; fitted to a phone column they show Azure
-   DevOps text at 6-8px. Here they show at half their pixel width (the size they had on screen) in a frame that
-   scrolls sideways; tap-to-zoom still shows the whole capture. */
-.pt-wide {
-  display: block;
-}
-@media (max-width: 50rem) {
-  .pt-wide {
-    container-type: inline-size;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--pt-tint-line) transparent;
-    border-radius: 0.5rem;
-  }
-  .pt-wide starlight-image-zoom-zoomable {
-    width: max-content;
-    max-width: none;
-  }
-  .sl-markdown-content .pt-wide img {
-    /* never narrower than the column, never wider than the capture's own pixels */
-    width: min(calc(var(--pt-w) * 1px), max(100cqi, calc(var(--pt-w) * 0.5px)));
-    max-width: none;
-    height: auto;
-  }
-}
-
 /* ===================================================================================================
    v14: the guide, examples and other pages in the landing's family, calm for reading. The header is the landing's
    dark purple stage (both themes), headings take the display face, links carry an amber underline, callouts are
@@ -618,7 +590,7 @@ nav.sidebar [aria-current='page'],
 
 /* 23. prose at a reading measure (about 75 characters a line); captures, tables and the frames stay wider. Paragraphs
    avoid a one-word last line; headings balance (above). */
-.sl-markdown-content :is(p, ul, ol, dl, blockquote, .starlight-aside):not(:where(.not-content *)):not(:has(img, .pt-cap, table)) {
+.sl-markdown-content :is(p, ul, ol, dl, blockquote, .starlight-aside):not(:where(.not-content *)):not(:has(img, .pt-shot, table)) {
   max-inline-size: 38rem;
 }
 .sl-markdown-content :is(p, li, dd, blockquote):not(:where(.not-content *)) {
@@ -787,25 +759,26 @@ nav.sidebar [aria-current='page'],
 }
 .pt-exindex .pt-ex-thumb {
   grid-column: 2;
-  position: relative;
   display: block;
   width: min(100%, 15rem);
-  height: 8.5rem;
+  aspect-ratio: 480 / 272;
   margin-top: 0.5rem;
   overflow: hidden;
   border: 1px solid var(--sl-color-hairline);
   border-radius: 0.6rem;
   background: #fff;
 }
+/* T17: each example's own thumbnail file (src/data/examples-index.mjs), the same size and ratio as the box: nothing is
+   cropped by the page. */
 .sl-markdown-content .pt-exindex .pt-ex-thumb img {
-  position: absolute;
-  left: 0;
-  top: 0;
+  display: block;
+  width: 100%;
   max-width: none;
-  height: auto;
+  height: 100%;
+  margin: 0;
   border: 0;
   border-radius: 0;
-  transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
+  object-fit: cover;
 }
 @media (min-width: 50rem) {
   .pt-exindex .pt-ex--pic {
@@ -815,7 +788,6 @@ nav.sidebar [aria-current='page'],
     grid-column: 3;
     grid-row: 1;
     width: 13rem;
-    height: 7.5rem;
     margin-top: 0;
   }
 }

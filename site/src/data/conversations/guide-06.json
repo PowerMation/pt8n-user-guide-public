@@ -1,0 +1,68 @@
+{
+ "about": "The recorded Alicia conversation of guide section 6 (the export of the suite flights), word for word, as the chat showed it. Read from the raw 2x window capture live2/full/s20b-export-download-message.png (3360 px wide), round 2 of the live capture session on 18 Dec 2026 (report-live.md, message 9; the download dialog was closed with Cancel), by eye at full size and checked with macOS Vision OCR. The capture starts below the request and cuts the row above 'Receiving test scaffolding project...' (only its time, 11:52:14 AM, shows). The scope message of 6.1 (s20a) stays an image: it is another session (13 Dec 2026), no raw exists, and the published 800x594 capture does not show all its times legibly. Line breaks inside a paragraph are written as separate paragraphs; a code block is one unit, its lines in order; the download link is plain text here (it expired). scripts/check-captures.mjs compares every recorded-session block of the page with this file.",
+ "page": "guide/06-playwright-export",
+ "session": {
+  "date": "2026-12-18",
+  "organization": "tfslaboratory",
+  "project": "MyFirstProject",
+  "suite": { "id": 15386, "title": "flights", "plan": "15385" }
+ },
+ "sources": ["live2/full/s20b-export-download-message.png"],
+ "messages": [
+  {
+   "id": "export",
+   "kind": "user",
+   "time": null,
+   "text": "Export this suite as a Playwright project.",
+   "gaps": ["No capture shows this message; its words are from report-live.md (round 2, message 9), its time was never captured."]
+  },
+  {
+   "id": "st0",
+   "kind": "status",
+   "time": "11:52:14 AM",
+   "text": "{{not captured}}",
+   "gaps": ["Only the time line of this row shows at the top of the capture."]
+  },
+  {
+   "id": "st1",
+   "kind": "status",
+   "time": "11:52:22 AM",
+   "text": "📦 Receiving test scaffolding project..."
+  },
+  {
+   "id": "ready",
+   "kind": "alicia",
+   "time": "11:52:22 AM",
+   "markdown": [
+    "📦 **Your Playwright project is ready to download**",
+    "",
+    "**playwright-project** holds 2 test skeletons, one per exported test case, from the test plan \"flights\", suite \"flights\". They are placeholders, not automated tests yet: you or your coding agent write each one.",
+    "",
+    "Azure DevOps pipeline: `azure-pipelines.yml` is included.",
+    "",
+    "---",
+    "",
+    "**First steps** (Node.js 20 or later):",
+    "",
+    "Extract the .zip, open a terminal in its folder and run:",
+    "",
+    "```",
+    "npm install",
+    "npx playwright install chromium",
+    "```",
+    "",
+    "In `.env`, set `BASE_URL` and the credentials of the application under test. `AGENT_AZDO_ORG` and `AGENT_AZDO_PROJECT` are preset from your session; add your own **PAT** as `AGENT_AZDO_PAT` (Azure DevOps → User settings → Personal access tokens). The README's \"Azure DevOps access\" section lists the scopes it needs.",
+    "",
+    "Then choose your coding agent (Claude, Cursor, Codex, etc.):",
+    "",
+    "```",
+    "npm run agent",
+    "```",
+    "",
+    "👉 Click here to download playwright-project.zip",
+    "",
+    "The project includes a knowledge skill: to feed it, press \"Sync knowledge\" in the plan and then run `npm run knowledge -- pull` in the project."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "about": "The recorded Alicia conversation of example 09, step 5 (Alicia runs the Legal pages suite), word for word, as the chat showed it. Read from the raw 2x window capture examples-run/raw/09/09g-alicia-runs-suite.png (3360 px wide) by eye at full size and checked with macOS Vision OCR; the request is also in examples-run/messages.md (18:20:03 UTC = 1:20:03 PM). The capture ends at the first line of Alicia's answer 'Execution started': the rest of that message and its time were never captured (the later frames of that recording were lost when the disk filled, examples-run/report.md incident 2), so it is kept here without a time and is not shown on the page. Thinking rows carry no text. scripts/check-captures.mjs compares every recorded-session block of the page with this file.",
+ "page": "examples/09-agent-run-website",
+ "session": {
+  "date": "2026-12-18",
+  "extension": "1.0.0.389",
+  "organization": "tfslaboratory",
+  "project": "MyFirstProject",
+  "plan": "PT8N website (15554)"
+ },
+ "sources": ["examples-run/raw/09/09g-alicia-runs-suite.png"],
+ "messages": [
+  {
+   "id": "welcome",
+   "kind": "welcome",
+   "time": "1:19:49 PM"
+  },
+  {
+   "id": "run-suite",
+   "kind": "user",
+   "time": "1:20:03 PM",
+   "text": "Run the Legal pages suite in the Website environment with the Website tester agent."
+  },
+  {
+   "id": "think1",
+   "kind": "thinking",
+   "time": "1:20:08 PM"
+  },
+  {
+   "id": "st1",
+   "kind": "status",
+   "time": "1:20:09 PM",
+   "text": "👓 Reading plan tree [15554] (--standard)..."
+  },
+  {
+   "id": "st2",
+   "kind": "status",
+   "time": "1:20:09 PM",
+   "text": "👓 Reading test environments..."
+  },
+  {
+   "id": "st3",
+   "kind": "status",
+   "time": "1:20:09 PM",
+   "text": "👓 Reading custom computer use agents..."
+  },
+  {
+   "id": "think2",
+   "kind": "thinking",
+   "time": "1:20:11 PM"
+  },
+  {
+   "id": "st4",
+   "kind": "status",
+   "time": "1:20:13 PM",
+   "text": "👓 Reading test cases (--summary) in suite [15563]..."
+  },
+  {
+   "id": "think3",
+   "kind": "thinking",
+   "time": "1:20:15 PM"
+  },
+  {
+   "id": "st5",
+   "kind": "status",
+   "time": "1:20:16 PM",
+   "text": "🤖 Running custom computer use agent for 3 test case(s)..."
+  },
+  {
+   "id": "started",
+   "kind": "alicia",
+   "time": null,
+   "markdown": [
+    "## Execution started",
+    "",
+    "- **Suite:** Legal pages",
+    "",
+    "{{not captured}}"
+   ],
+   "gaps": ["Everything after the first list item 'Suite: Legal pages', and the message's time line: the capture ends there."]
+  }
+ ]
+}

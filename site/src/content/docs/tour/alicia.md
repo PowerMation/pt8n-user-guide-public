@@ -5,6 +5,8 @@ description: Alicia, the AI tester in PT8N, writes, changes, organizes and links
 
 Alicia is a chat next to your test plan in Azure DevOps. You tell her what you need in plain words, she proposes it, and nothing changes until you approve.
 
+![The bottom of the Alicia tab, next to the suite's test cases: the message box, then Start new chat, Reasoning effort (Low), Attach and Send](../guide/img/s3-alicia-tab.jpg)
+
 ## From a story, a document or a sentence
 
 Give Alicia a user story number, paste a requirement, attach a specification or a screenshot, or just describe what to test. She works in four steps:
@@ -14,8 +16,6 @@ Give Alicia a user story number, paste a requirement, attach a specification or 
 3. **Your review.** Ask for changes in plain words: "add a case for an expired card", "merge cases 2 and 3".
 4. **Create.** When you say yes, she creates them in your suite and links them to the story.
 
-![Alicia's scope and coverage analysis for a user story, with her question at the end](../guide/img/s10a-alicia-analysis.png)
-
 ## Keep the plan in shape
 
 - **Change test cases:** rename them, add steps, assign them. She says what she will change and waits for your OK.
@@ -23,8 +23,6 @@ Give Alicia a user story number, paste a requirement, attach a specification or 
 - **Link requirements:** add the Tests / Tested By links, so each user story shows what covers it.
 - **Find duplicates:** exact or semantic matches, with a recommendation of which test case to keep. Nothing is deleted.
 - **Work in bulk:** up to 500 test cases at once, by plan, suite, tags, priority, state or saved query.
-
-![Alicia's duplicate check: her three questions, then a pair of semantic duplicates and her recommendation](../guide/img/s12-alicia-duplicates.png)
 
 Alicia never deletes test cases. She can remove one from a suite when you ask, and it stays in the project.
 

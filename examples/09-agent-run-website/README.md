@@ -15,8 +15,6 @@
 
 **Power Testmation** > **Runners** shows Mars as **Connected**. The licence line counts the runner slots the organisation uses across all its projects.
 
-![Runners: Mars, Connected](img/09a-runner-connected.jpg)
-
 ### 2. Pick the plan's environment
 
 As in example 08, a plan needs an environment before you can run anything. On any test case's **⋯** menu in **PT8N website**, choose **Select test environment**, tick **Website**, and choose **Ok**.
@@ -25,39 +23,59 @@ As in example 08, a plan needs an environment before you can run anything. On an
 
 In **Home and navigation**, open **⋯** on #15586 *Verify that the Home, Product, and Contact navigation links open successfully*. The agent's name is now on the menu: **Website tester** > **Run in [Env: Website]**.
 
-![The test case menu: Website tester > Run in [Env: Website]](img/09b-agent-menu.jpg)
+![The ⋯ menu of #15586, before the run: Website tester > Run in [Env: Website]](img/09b-agent-menu.jpg)
 
 The **Live runs** dock opens. Mars takes the run, and each step appears as the agent takes it. When a step opens `${environment.BaseUrl}`, the dock shows the variable's name (`«BaseUrl»`), not its value.
 
-![Running on Mars: read the page, click the menu links](img/09c-running.jpg)
-
 When it ends, the verdict is in: **PASSED**, with the agent's own sentence, "Home, Product, and Contact main navigation links were opened successfully. The Contact destination rendered its intended page…". The suite's report counts it as an **Autonomous** run. A step can show a cross (here a "wait for element to disappear" that timed out) in a run that still passes: the verdict is the agent's judgement of the whole test.
 
-![Verdict PASSED, Ran on Mars](img/09d-passed.jpg)
+![The Live runs dock: Verdict PASSED, Ran on Mars, the agent's sentence and its last steps; the row of #15586 shows Passed](img/09d-passed.jpg)
 
 ### 4. Read the result
 
 **View results** opens the full result: run 15608, the total time (from submit to verdict) next to the time on the runner, the agent's sentence and its 12 steps.
 
-![Test execution results: run 15608, times, the agent's sentence and steps](img/09e-results.jpg)
+![Test execution results: run 15608, PASSED, the total and execution times, the environment and the agent's sentence, then Steps (12)](img/09e-results.jpg)
 
 Further down: the run evidence for support, and a screenshot of the page where the run ended (the Contact page, the last link in the menu).
-
-![Run evidence and the final screenshot](img/09f-evidence-screenshot.jpg)
 
 The run is saved with the test case. **View runs history** lists it, and you can report a bug from it (example 08).
 
 ### 5. Run a whole suite by asking Alicia
 
+> **Recorded session** · 18 Dec 2026
+>
+> **You** · 1:20:03 PM
+>
 > Run the Legal pages suite in the Website environment with the Website tester agent.
 
 Alicia reads the suite, the environments and the agents, and starts the runs. **Legal pages** has three test cases since example 05 moved the footer case out, so she launches three runs; the runner takes them one at a time, and the others wait.
 
-![Alicia reads the suite, the environments and the agents, then: Execution started, suite Legal pages](img/09g-alicia-runs-suite.jpg)
+> **Recorded session** · 18 Dec 2026
+>
+> **Alicia** · 1:20:09 PM · progress
+>
+> 👓 Reading plan tree [15554] (\-\-standard)\.\.\.
+>
+> **Alicia** · 1:20:09 PM · progress
+>
+> 👓 Reading test environments\.\.\.
+>
+> **Alicia** · 1:20:09 PM · progress
+>
+> 👓 Reading custom computer use agents\.\.\.
+>
+> **Alicia** · 1:20:13 PM · progress
+>
+> 👓 Reading test cases (\-\-summary) in suite [15563]\.\.\.
+>
+> **Alicia** · 1:20:16 PM · progress
+>
+> 🤖 Running custom computer use agent for 3 test case(s)\.\.\.
 
-For #15590 the agent clicked **Legal**, went back, and clicked **Privacy Policy**:
+Her answer starts with **Execution started** and **Suite:** Legal pages; the rest of it was not captured.
 
-![#15590 PASSED: the Legal and Privacy links in the footer go to their pages](img/09h-suite-run-passed.jpg)
+For #15590 the agent clicked **Legal**, went back, and clicked **Privacy Policy**.
 
 The other two, #15591 (footer links on the Legal and Privacy pages) and #15588 (the price), passed too.
 
