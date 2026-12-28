@@ -957,6 +957,75 @@ const onScreenOnly = (media) => media.some((m) => /(^|[\s(,])screen\b/.test(m) &
   for (const part of ['okf-board', 'okf-cap-1', 'okf-tree', 'okf-file', 'okf-req', 'okf-qa']) if (!new RegExp(`class="[^"]*\\b${part}\\b`).test(okfSec)) fail(`#okf (T12 fix 5): the stage has no .${part}`);
 }
 
+// --- 21e. v15 (S12, owner: "en el mobile la explicacion del knowleage se ve raro"): the Knowledge scene on phones.
+//          Below 64rem with JavaScript: a compact stepper (number, short label, the full name kept for screen readers,
+//          the full title shown under it), the three plans at once (no sideways scroll), the lines of cases/1101.md
+//          that matter each with its plain explanation (no letters to look up) and a line to requirements/1042.md, the
+//          whole file on demand, one stage height for the three moments, a swipe that never blocks vertical scroll.
+//          Reading text at least 14 px (0.875rem), small labels at least 12 px (0.75rem). -----------------------------
+{
+  const sec = body.match(/<section\b[^>]*\bid="okf"[^>]*>[\s\S]*?<\/section>/i)?.[0] ?? '';
+  const SHORT = ['Plans', 'Files', 'Answers'];
+  const STEPS = ['Your tests live in many plans', 'Sync knowledge turns them into files', 'Alicia reads all of it'];
+  const btns = [...sec.matchAll(/<button\b[^>]*\bdata-okf-go="(\d)"[^>]*>([\s\S]*?)<\/button>/gi)];
+  if (btns.length !== 3) fail(`#okf phones: ${btns.length} step buttons (3)`);
+  btns.forEach((m, i) => {
+    const s = m[2].match(/<span\b[^>]*class="okf-step-s"[^>]*>([\s\S]*?)<\/span>/i);
+    const t = m[2].match(/<span\b[^>]*class="okf-step-t"[^>]*>([\s\S]*?)<\/span>/i);
+    if (!s || text(s[1]) !== SHORT[i] || attr(s[0], 'aria-hidden') !== 'true') fail(`#okf phones: step ${i + 1} has no aria-hidden short label "${SHORT[i]}" (.okf-step-s)`);
+    if (!t || text(t[1]) !== STEPS[i]) fail(`#okf phones: step ${i + 1} does not keep its full name "${STEPS[i]}" (.okf-step-t)`);
+  });
+  if (!/<[a-z0-9]+\b[^>]*\bdata-okf-now\b[^>]*>Alicia reads all of it</i.test(sec)) fail('#okf phones: no full step title under the stepper ([data-okf-now])');
+  // the file, line by line: the real keys only, in their order, each of the first three explained right under it
+  const ph = sec.match(/<figure\b[^>]*class="okf-ph-file"[^>]*>[\s\S]*?<\/figure>/i)?.[0] ?? '';
+  if (attr(ph.match(/<figure\b[^>]*>/)?.[0] ?? '', 'data-k') !== 'cases/1101') fail('#okf phones: no .okf-ph-file keyed data-k="cases/1101" (the tile 1101 becomes it)');
+  if (!/<code\b[^>]*>cases\/1101\.md<\/code>/.test(ph)) fail('#okf phones: the file is not named cases/1101.md');
+  const lines = [...ph.matchAll(/<span class="okf-ph-cl"[^>]*>([\s\S]*?)<\/span>(?=<span class="okf-ph-cl"|<\/code>)/g)].map((m) => text(m[1]));
+  const WANT = ['type: "test-case"', 'title: "Checkout with saved card"', 'resource: "https://dev.azure.com/…"', 'pt8n_relations:', '- rel: "tests"', 'target: "requirements/1042"'];
+  if (JSON.stringify(lines) !== JSON.stringify(WANT)) fail(`#okf phones: the file's lines are not ${JSON.stringify(WANT)} (${JSON.stringify(lines)})`);
+  const items = [...ph.matchAll(/<li\b[^>]*class="okf-ph-line[^"]*"[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => m[1]);
+  const NOTES = [['type:', 'What it is:'], ['title:', 'Its title:'], ['resource:', 'Where it comes from:']];
+  NOTES.forEach(([key, h], i) => {
+    const it = items[i] ?? '';
+    const note = it.match(/<span class="okf-ph-note"[^>]*>([\s\S]*?)<\/span>\s*$/)?.[1];
+    if (!text(it).startsWith(key) || !note || !text(note).startsWith(h)) fail(`#okf phones: the line "${key}" is not followed by its explanation "${h} …"`);
+  });
+  if (/okf-pin|>[A-D]</.test(ph)) fail('#okf phones: the file still uses letters to look up');
+  const link = sec.match(/<p\b[^>]*class="okf-ph-link"[^>]*>([\s\S]*?)<\/p>/i);
+  if (!link || !/<span\b[^>]*class="okf-ph-wire"/.test(link[1]) || !text(link[1]).startsWith("What it's connected to: it tests user story #1042")) fail('#okf phones: no drawn line (.okf-ph-wire) with "What it\'s connected to: it tests user story #1042 …" from the relation to the requirement');
+  const req = sec.match(/<figure\b[^>]*class="okf-ph-req"[^>]*>[\s\S]*?<\/figure>/i)?.[0] ?? '';
+  if (attr(req.match(/<figure\b[^>]*>/)?.[0] ?? '', 'data-k') !== 'requirements/1042' || !text(req).includes('requirements/1042.md') || !text(req).includes('type: "requirement"')) fail('#okf phones: no small requirements/1042.md card keyed data-k="requirements/1042"');
+  const reqCode = text(req.match(/<code class="okf-ph-code"[^>]*>([\s\S]*?)<\/code>/i)?.[1] ?? '');
+  for (const k of [...[...lines, reqCode].join('\n').matchAll(/(?:^|\s)([a-z_0-9]+):\s/g)].map((m) => m[1])) if (!['type', 'title', 'resource', 'pt8n_relations', 'rel', 'target'].includes(k)) fail(`#okf phones: a key the format does not have: "${k}"`);
+  const full = sec.match(/<button\b[^>]*\bdata-okf-full\b[^>]*>/i)?.[0] ?? '';
+  const fullId = attr(full, 'aria-controls');
+  if (!full || attr(full, 'type') !== 'button' || attr(full, 'aria-expanded') !== 'false' || !fullId || !new RegExp(`<figure\\b[^>]*\\bid="${fullId}"[^>]*class="okf-file\\b`).test(sec)) fail('#okf phones: the whole file does not open on demand (button[data-okf-full] aria-expanded aria-controls → figure.okf-file)');
+  // the tiles that travel into the files
+  for (const k of ['cases/1101', 'requirements/1042']) if (!new RegExp(`class="[^"]*okf-tile[^"]*"[^>]*data-to="${k}"`).test(sec)) fail(`#okf phones: no tile with data-to="${k}" to travel into its file`);
+  // CSS below 64rem, with JavaScript, on a screen
+  const phoneM = (r) => r.media.some((q) => /(?:max-width:|width<=?)63\.99rem/.test(q.replace(/\s+/g, ''))) && onScreenOnly(r.media) && /^\.pt-js\b/.test(r.sel);
+  const ph64 = cssRules.filter(phoneM);
+  const has = (re, body) => ph64.some((r) => re.test(r.sel) && body.test(r.body));
+  if (!has(/\.okf-stage$/, /touch-action:pan-y/)) fail('#okf phones: the stage does not keep vertical scrolling for swipes (touch-action: pan-y)');
+  if (!has(/\.okf-stage$/, /min-height:var\(--okf-h/)) fail('#okf phones: the stage does not keep one height for the three moments (min-height: var(--okf-h))');
+  if (!has(/\.okf-board$/, /overflow:visible/) || !has(/\.okf-board$/, /display:grid/)) fail('#okf phones: the plans still scroll sideways (.okf-board needs display: grid; overflow: visible)');
+  if (!has(/\.okf-steps$/, /grid-template-columns:repeat\(3,/)) fail('#okf phones: the stepper is not one row of three equal segments');
+  if (!has(/\.okf-step-t$/, /position:absolute/) || !has(/\.okf-step-s$/, /display:inline/)) fail('#okf phones: the stepper does not show the short labels and keep the full names for screen readers');
+  const rem = (b) => Number(b.match(/(?:^|;)font-size:([\d.]+)rem/)?.[1] ?? NaN);
+  for (const r of ph64.filter((r) => /okf-/.test(r.sel) && !Number.isNaN(rem(r.body)))) {
+    const reading = /okf-(ph-note|ph-code|ph-sync|ph-link|okf|cap-1|lead|facts)\b/.test(r.sel);
+    if (rem(r.body) < (reading ? 0.875 : 0.75)) fail(`#okf phones: "${r.sel}" is ${rem(r.body)}rem (reading text at least 0.875rem, labels 0.75rem)`);
+  }
+  // the script: a passive swipe that never prevents scrolling, travel with the Web Animations API, reduced motion read
+  const okfJs = jsSources.find(([name, s]) => name !== 'index.html' && /data-okf-full|okf-fit/.test(s))?.[1] ?? '';
+  if (!okfJs) fail('#okf phones: no script for the phone stage');
+  else {
+    if (!/touchstart/.test(okfJs) || !/touchend/.test(okfJs) || !/passive:\s*(?:!0|true)/.test(okfJs)) fail('#okf phones: no passive swipe (touchstart / touchend)');
+    if (/preventDefault/.test(okfJs)) fail('#okf phones: the scene\'s script prevents a default (a swipe must never trap vertical scroll)');
+    if (!/\.animate\(/.test(okfJs) || !/prefers-reduced-motion/.test(okfJs)) fail('#okf phones: the objects do not travel (Web Animations) or reduced motion is not read');
+  }
+}
+
 // --- 21b. T12 fix 11: on phones the closing band's mark has its own space above the headline: in the flow (not
 //          absolutely placed over the copy), in every mode (no rule hides it without JavaScript or under reduced motion)
 {

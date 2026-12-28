@@ -171,6 +171,16 @@ const lock =
 const folder =
   '<svg class="okf-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.2c0-.7.5-1.2 1.2-1.2h3.4l1.5 1.6h5.7c.7 0 1.2.5 1.2 1.2v6.6c0 .7-.5 1.2-1.2 1.2H2.7c-.7 0-1.2-.5-1.2-1.2z"/></svg>';
 const steps = ['Your tests live in many plans', 'Sync knowledge turns them into files', 'Alicia reads all of it'];
+// phones (with JavaScript, below 64rem): the stepper's short labels; the buttons keep the full names (screen readers)
+const short = ['Plans', 'Files', 'Answers'];
+// phones: the lines of cases/1101.md that matter, each with its plain explanation under it (the same four notes, said
+// in full: no letters to look up). Shortened by omission and an ellipsis, never by adding keys.
+const phLines: { code: Line[]; h?: string; t?: string; rel?: boolean }[] = [
+  { code: [['type: "test-case"', 'kv']], h: 'What it is', t: 'this file is a test case.' },
+  { code: [['title: "Checkout with saved card"', 'kv']], h: 'Its title', t: 'the same title as in Azure DevOps.' },
+  { code: [['resource: "https://dev.azure.com/…"', 'kv']], h: 'Where it comes from', t: 'its work item in Azure DevOps.' },
+  { code: [['pt8n_relations:', 'kv'], ['  - rel: "tests"', 'kv'], ['    target: "requirements/1042"', 'kv']], rel: true },
+];
 ---
 
 <section id="okf" class="pt-section pt-okf" aria-labelledby="pt-okf-h">
@@ -189,10 +199,13 @@ const steps = ['Your tests live in many plans', 'Sync knowledge turns them into 
         steps.map((s, i) => (
           <button type="button" class="okf-step" data-okf-go={i + 1} aria-pressed={i === 2 ? 'true' : 'false'}>
             <span class="okf-step-n" aria-hidden="true">{i + 1}</span>
-            {s}
+            <span class="okf-step-s" aria-hidden="true">{short[i]}</span>
+            <span class="okf-step-t">{s}</span>
           </button>
         ))
       }
+      {/* phones: the full title of the step shown, as a heading under the three segments (okf.ts writes it) */}
+      <p class="okf-ph-now" aria-hidden="true" data-okf-now>{steps[2]}</p>
       <button type="button" class="okf-play" data-okf-play data-state="playing" hidden>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path class="i-pause" d="M4.5 3h2.2v10H4.5zM9.3 3h2.2v10H9.3z" />
@@ -282,7 +295,7 @@ const steps = ['Your tests live in many plans', 'Sync knowledge turns them into 
           }
         </ul>
       </div>
-      <figure class="okf-file okf-lit-box" data-okf-part="2" data-from="cases/1101">
+      <figure id="okf-file-full" class="okf-file okf-lit-box" data-okf-part="2" data-from="cases/1101">
         <figcaption class="okf-bar"><code>cases/1101.md</code></figcaption>
         <pre class="okf-code"><code>{file.map((l) => <span class:list={['okf-l', `okf-l--${l[1] ?? 'md'}`]} data-pin={l[2]}><Fragment set:html={paint(l)} />{l[2] && <i class="okf-pin" aria-hidden="true">{letter(l[2])}</i>}</span>)}</code></pre>
       </figure>
@@ -311,6 +324,42 @@ const steps = ['Your tests live in many plans', 'Sync knowledge turns them into 
         <figure class="okf-req okf-lit-box" data-from="requirements/1042">
           <figcaption class="okf-bar"><code>requirements/1042.md</code></figcaption>
           <pre class="okf-code"><code>{req.map((l) => <span class:list={['okf-l', `okf-l--${l[1] ?? 'md'}`]}><Fragment set:html={paint(l)} /></span>)}</code></pre>
+        </figure>
+      </div>
+
+      {/* ---- moment 2 on phones (with JavaScript, below 64rem): the tile 1101 becomes its file; only the lines that
+           matter, each explained under it; the relation's line leads to the requirement's file. The tree's OKF sentence
+           joins them (CSS), so OKF is written once. The whole file opens on demand (the figure above). ---- */}
+      <div class="okf-ph2" data-okf-part="2">
+        <p class="okf-ph-sync">
+          <span class="okf-sync">Sync knowledge</span>
+          Someone presses it, and your plans are written as files, in one commit.
+        </p>
+        <figure class="okf-ph-file" data-k="cases/1101">
+          <figcaption class="okf-bar">
+            <code>cases/1101.md</code>
+            <button type="button" class="okf-ph-more" data-okf-full aria-expanded="false" aria-controls="okf-file-full">
+              Whole file
+            </button>
+          </figcaption>
+          <ul class="okf-ph-lines">
+            {
+              phLines.map((l) => (
+                <li class:list={['okf-ph-line', { 'okf-ph-rel': l.rel }]}>
+                  <code class="okf-ph-code">{l.code.map((c) => <span class="okf-ph-cl"><Fragment set:html={paint(c)} /></span>)}</code>
+                  {l.h && <span class="okf-ph-note"><b>{l.h}:</b> {l.t}</span>}
+                </li>
+              ))
+            }
+          </ul>
+        </figure>
+        <p class="okf-ph-link">
+          <span class="okf-ph-wire" aria-hidden="true"></span>
+          <span><b>What it's connected to:</b> it tests user story #1042; the link leads to that file.</span>
+        </p>
+        <figure class="okf-ph-req" data-k="requirements/1042">
+          <figcaption class="okf-bar"><code>requirements/1042.md</code></figcaption>
+          <code class="okf-ph-code"><span class="okf-ph-cl"><Fragment set:html={paint(['type: "requirement"', 'kv'])} /></span></code>
         </figure>
       </div>
 

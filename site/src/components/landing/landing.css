@@ -4805,3 +4805,446 @@
 .pt-landing .okf-board {
   position: relative;
 }
+
+/* ======================================================================================
+   S12 on phones (v15, owner: "en el mobile la explicacion del knowleage se ve raro"). Below 64rem, with JavaScript, on a
+   screen: a compact stepper (three equal segments, number and short label, the full title under them as a heading) and
+   one stage that keeps the height of its tallest moment (okf.ts measures it into --okf-h), so the page never jumps.
+   1: the three plans at once, compact, their test cases as id tiles, Alicia's open suite outlined in amber.
+   2: the tile 1101 becomes its file: the lines that matter, each explained under it; the relation's line leads to the
+      requirement's file. The tree's OKF sentence joins them (display: contents), so OKF is written once.
+   3: the question, the repository's files lighting up (soft for all, amber for the ones that answer), her answer.
+   Objects travel between moments in okf.ts (FLIP, transform and opacity). From 64rem nothing here applies; without
+   JavaScript and in print the three moments stay stacked as before (the rules are .pt-js and @media screen).
+   ====================================================================================== */
+.pt-landing .okf-step-s,
+.pt-landing .okf-ph-now,
+.pt-landing .okf-ph2 {
+  display: none;
+}
+@media screen and (max-width: 63.99rem) {
+  .pt-js .pt-landing .okf-lead {
+    font-size: 1rem;
+  }
+  /* ---- the stepper ---- */
+  .pt-js .pt-landing .okf-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.375rem;
+    margin-top: 1.25rem;
+  }
+  .pt-js .pt-landing .okf-steps .okf-step {
+    width: auto;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0 0.4rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+  }
+  .pt-js .pt-landing .okf-step .okf-step-n {
+    width: 1.375rem;
+    height: 1.375rem;
+    font-size: 0.75rem;
+  }
+  .pt-js .pt-landing .okf-step .okf-step-s {
+    display: inline;
+    white-space: nowrap;
+  }
+  .pt-js .pt-landing .okf-step .okf-step-t,
+  .pt-js .pt-landing .okf-play [data-okf-play-label] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pt-js .pt-landing .okf-ph-now {
+    display: flex;
+    align-items: center;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 44px;
+    margin: 0.5rem 0 0;
+    padding-right: 3.25rem;
+    font-family: var(--pt-font-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--pt-ink);
+    text-wrap: balance;
+  }
+  .pt-js .pt-landing .okf-steps .okf-play {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    align-self: center;
+    width: 44px;
+    min-height: 44px;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* ---- the stage: every moment in one column, the tallest one's height for all three ---- */
+  .pt-js .pt-landing .okf-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.625rem;
+    min-height: var(--okf-h, 0);
+    margin-top: 0.75rem;
+    touch-action: pan-y;
+  }
+  .pt-js .pt-landing .okf-stage.okf-fit {
+    min-height: 0;
+  }
+  .pt-js .pt-landing .okf-stage > * {
+    animation: none;
+  }
+  .pt-js .pt-landing .okf-stage[data-step] .okf-cap-3 {
+    display: none;
+  }
+
+  /* ---- moment 1: the three plans, compact, nothing cut, no sideways scroll ---- */
+  .pt-js .pt-landing .okf-m1 {
+    gap: 0.75rem;
+  }
+  .pt-js .pt-landing .okf-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+    scroll-snap-type: none;
+    mask-image: none;
+  }
+  .pt-js .pt-landing .okf-board .okf-plan {
+    width: auto;
+    gap: 0.4rem;
+    padding: 0.55rem 0.65rem 0.65rem;
+  }
+  .pt-js .pt-landing .okf-plan::before {
+    border-radius: 12px;
+  }
+  .pt-js .pt-landing .okf-plan-h {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .pt-js .pt-landing .okf-plan-h span,
+  .pt-js .pt-landing .okf-suite-k {
+    font-size: 0.75rem;
+  }
+  .pt-js .pt-landing .okf-board .okf-plan-h b {
+    font-size: 1rem;
+  }
+  .pt-js .pt-landing .okf-board .okf-suite {
+    gap: 0.35rem;
+    padding: 0.4rem 0.45rem 0.45rem;
+  }
+  .pt-js .pt-landing .okf-suite::before {
+    border-radius: 9px;
+  }
+  .pt-js .pt-landing .okf-suite-h {
+    align-items: center;
+    gap: 0.2rem 0.45rem;
+  }
+  .pt-js .pt-landing .okf-board .okf-suite-h b {
+    font-size: 0.9375rem;
+  }
+  .pt-js .pt-landing .okf-open {
+    padding: 0.05rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  .pt-js .pt-landing .okf-cases,
+  .pt-js .pt-landing .okf-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .pt-js .pt-landing .okf-board .okf-tile,
+  .pt-js .pt-landing .okf-board .okf-tile--row {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.35rem;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.2rem 0.4rem;
+    border-radius: 7px;
+    font-size: 0.8125rem;
+  }
+  .pt-js .pt-landing .okf-board .okf-tile small {
+    font-size: 0.75rem;
+  }
+  .pt-js .pt-landing .okf-board .okf-tt {
+    display: none;
+  }
+  .pt-js .pt-landing .okf-cap-1 {
+    font-size: 1rem;
+  }
+
+  /* ---- moment 2: the file, explained line by line, and its link to the requirement ---- */
+  .pt-js .pt-landing .okf-stage[data-step='2'] .okf-ph2,
+  .pt-js .pt-landing .okf-stage[data-step='2'] .okf-tree {
+    display: contents;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='2'] :is(.okf-repo, .okf-ro, .okf-rows, .okf-file, .okf-cap-2, .okf-side) {
+    display: none;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='2'].okf-full .okf-file {
+    display: block;
+    order: 6;
+  }
+  /* the whole file on phones: its lines are explained above, so the letters of the wide picture's notes go */
+  .pt-js .pt-landing .okf-stage .okf-file .okf-pin {
+    display: none;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='2'] .okf-okf {
+    order: 2;
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .pt-js .pt-landing .okf-ph-sync {
+    order: 1;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--pt-ink-2);
+  }
+  .pt-js .pt-landing .okf-ph-sync .okf-sync {
+    margin-right: 0.35rem;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.875rem;
+  }
+  .pt-js .pt-landing .okf-ph-file,
+  .pt-js .pt-landing .okf-ph-req {
+    margin: 0;
+    border-radius: 14px;
+    border: 1.5px solid var(--okf-edge);
+    background: var(--pt-surface);
+    box-shadow: var(--pt-lift-small);
+  }
+  .pt-js .pt-landing .okf-ph-file {
+    order: 3;
+  }
+  .pt-js .pt-landing .okf-ph-file .okf-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0 0.25rem 0 0.8rem;
+  }
+  .pt-js .pt-landing .okf-ph-more {
+    min-height: 44px;
+    padding: 0 0.6rem;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--pt-purple-text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .pt-js .pt-landing .okf-ph-more:focus-visible {
+    outline: 2px solid var(--pt-focus);
+    outline-offset: -2px;
+  }
+  .pt-js .pt-landing .okf-ph-lines {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.45rem 0.8rem 0.6rem;
+    list-style: none;
+  }
+  .pt-js .pt-landing .okf-ph-line {
+    margin: 0;
+  }
+  .pt-js .pt-landing .okf-ph-code {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--pt-font-mono);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--pt-ink);
+  }
+  .pt-js .pt-landing .okf-ph-cl {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    /* a line too long for a narrow phone wraps hanging under its text, as an editor with word wrap shows it */
+    padding-left: 2ch;
+    text-indent: -2ch;
+  }
+  /* the relation's target: the amber of the link it starts */
+  .pt-js .pt-landing .okf-ph-rel .okf-ph-cl:last-child .okf-v,
+  .pt-js .pt-landing .okf-ph-req .okf-bar code {
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--pt-amber) 38%, transparent);
+    color: var(--pt-ink);
+  }
+  .pt-js .pt-landing .okf-ph-note {
+    position: relative;
+    display: block;
+    margin-top: 0.05rem;
+    padding-left: 1.1rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--pt-ink-2);
+  }
+  .pt-js .pt-landing .okf-ph-note::before,
+  .pt-js .pt-landing .okf-ph-link::before {
+    content: '';
+    position: absolute;
+    left: 0.3rem;
+    top: 0.1rem;
+    width: 0.45rem;
+    height: 0.55rem;
+    border-left: 2px solid var(--pt-amber);
+    border-bottom: 2px solid var(--pt-amber);
+    border-bottom-left-radius: 3px;
+  }
+  .pt-js .pt-landing .okf-ph-note b,
+  .pt-js .pt-landing .okf-ph-link b {
+    color: var(--pt-ink);
+  }
+  .pt-js .pt-landing .okf-ph-link {
+    order: 4;
+    position: relative;
+    margin: -0.3rem 0;
+    padding-left: calc(0.8rem + 4ch + 1.1rem);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--pt-ink-2);
+  }
+  .pt-js .pt-landing .okf-ph-link::before {
+    content: none;
+  }
+  /* the line from the relation's target down to the requirement's file */
+  .pt-js .pt-landing .okf-ph-wire {
+    position: absolute;
+    left: calc(0.8rem + 4ch * 0.875 + 0.6rem);
+    top: -1.15rem;
+    bottom: -0.85rem;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--pt-amber);
+  }
+  .pt-js .pt-landing .okf-ph-wire::after {
+    content: '';
+    position: absolute;
+    left: -4.5px;
+    bottom: -2px;
+    border: 6px solid transparent;
+    border-top: 8px solid var(--pt-amber);
+    border-bottom: 0;
+  }
+  .pt-js .pt-landing .okf-ph-req {
+    order: 5;
+    justify-self: start;
+    min-width: min(100%, 15rem);
+  }
+  .pt-js .pt-landing .okf-ph-req .okf-bar {
+    padding: 0.35rem 0.8rem;
+  }
+  .pt-js .pt-landing .okf-ph-req .okf-ph-code {
+    padding: 0.35rem 0.8rem 0.45rem;
+  }
+
+  /* ---- moment 3: the question, the files lighting up, her answer ---- */
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-qa {
+    display: contents;
+  }
+  .pt-js .pt-landing .okf-qa > .ac--snippet:first-child {
+    order: 1;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-tree {
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    padding: 0.6rem 0.7rem 0.7rem;
+  }
+  .pt-js .pt-landing .okf-qa > .ac--snippet:last-child {
+    order: 3;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-okf {
+    display: none;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-ro {
+    margin: 0;
+    font-size: 0.75rem;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-rows {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.75rem;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-row {
+    min-height: 1.5rem;
+    padding: 0 0.4rem;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-row.okf-dir {
+    padding: 0 0.1rem 0 0.35rem;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-fnote {
+    display: none;
+  }
+  .pt-js .pt-landing .okf-qa .ac.ac--snippet .ac-win--snippet {
+    box-shadow: none;
+  }
+
+  /* ---- the facts and the guide link stay below, compact ---- */
+  .pt-js .pt-landing .okf-facts {
+    gap: 0.2rem 1rem;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+  }
+  .pt-js .pt-landing .okf-next-row {
+    display: none;
+  }
+}
+/* wider phones and small tablets: the plans side by side */
+@media screen and (min-width: 40rem) and (max-width: 63.99rem) {
+  .pt-js .pt-landing .okf-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pt-js .pt-landing .okf-stage,
+  .pt-js .pt-landing .okf-steps {
+    max-width: 40rem;
+  }
+  .pt-js .pt-landing .okf-plan-h {
+    flex-wrap: wrap;
+    gap: 0 0.45rem;
+  }
+  .pt-js .pt-landing .okf-plan-h span {
+    white-space: nowrap;
+  }
+}
+/* moment 3 lights the files in two beats: every file she reads, then the ones that answer */
+@keyframes okf-light {
+  from {
+    opacity: 0;
+  }
+}
+@media screen and (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-row::before {
+    animation: okf-light 0.5s 0.6s both;
+  }
+  .pt-js .pt-landing .okf-stage[data-step='3'] .okf-row.okf-lit::before {
+    animation: okf-light 0.5s 0.95s both;
+  }
+}
