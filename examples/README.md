@@ -1,6 +1,6 @@
 # User examples
 
-Eleven worked examples, recorded in one Azure DevOps project (**PT8N Test**) that tests Power Testmation itself: the extension, Alicia, Knowledge and the public website at https://powert8n.com. They build on each other, so read them in order the first time.
+Eleven worked examples, recorded in one Azure DevOps project (**MyFirstProject**) that tests PT8N itself: the extension, Alicia, Knowledge and the public website at https://powert8n.com. They build on each other, so read them in order the first time.
 
 | # | Example | What it shows | Guide sections |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Eleven worked examples, recorded in one Azure DevOps project (**PT8N Test**) tha
 | 11 | [Export the website tests to Playwright](11-playwright-export/README.md) | Export, download and what's in the project | 6.1 to 6.4 |
 
 **Short paths**
-- New to Power Testmation: 01, 02, 03.
+- New to PT8N: 01, 02, 03.
 - Alicia: 03, 05, 06, 07.
 - Knowledge: 04, then 06.
 - Running tests: 08 (by hand), 09 (AI agent), 10 (supervised session).

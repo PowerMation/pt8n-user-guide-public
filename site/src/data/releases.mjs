@@ -23,7 +23,7 @@ export const releases = [
       },
       {
         title: 'More reliable loading',
-        text: "Azure DevOps sometimes loads extensions from a different Microsoft host. Power Testmation's services now accept both, so the hubs load either way.",
+        text: "Azure DevOps sometimes loads extensions from a different Microsoft host. PT8N's services now accept both, so the hubs load either way.",
       },
     ],
   },
@@ -34,7 +34,7 @@ export const releases = [
     items: [
       {
         title: 'Sync knowledge',
-        text: 'In Test Plan Details, press Sync knowledge. Power Testmation writes your test plans, suites, test cases with steps, recent test runs, environments and custom agents as Markdown files into the pt8n-alicia-knowledge repository of your own Azure DevOps project. The Sync line links to the commit, and a sync with nothing new says the plan is already up to date.',
+        text: 'In Test Plan Details, press Sync knowledge. PT8N writes your test plans, suites, test cases with steps, recent test runs, environments and custom agents as Markdown files into the pt8n-alicia-knowledge repository of your own Azure DevOps project. The Sync line links to the commit, and a sync with nothing new says the plan is already up to date.',
         link: '/tour/knowledge/',
       },
       {

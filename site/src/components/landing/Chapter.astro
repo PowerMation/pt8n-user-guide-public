@@ -1,0 +1,42 @@
+---
+// One topic of the home page's explorer (brief v12; the v11 chapter, now a panel of the explorer).
+//   The gain: his card title as the kicker (shown only without JavaScript: with it, the title is the topic's button in
+//   the explorer's list), his showcase title as the heading, at most two of his sentences (slot "text": plain text, the
+//   tour link ends its paragraph), and ONE closed disclosure "More detail" holding the hand-drawn diagram where one
+//   exists (slot "diagram") and his other sentences and facts (slot "detail": items marked class="pt-fact").
+//   The proof: one piece of real product media, the simulated chat or the exported project (slot "proof").
+// Every panel is in the markup, unhidden: without JavaScript all six read stacked. landing.ts opens one at a time.
+interface Props {
+  id: string;
+  kicker: string;
+  title: string;
+  /** his tour link: [label, path under the base] */
+  tour: [string, string];
+  /** open by default (Alicia) */
+  open?: boolean;
+}
+const { id, kicker, title, tour, open = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section id={id} class:list={['pt-ch', 'pt-x-panel', { 'is-open': open }]} data-pt-panel={id} aria-labelledby={`pt-ch-${id}-h`}>
+  <div class="pt-ch-grid">
+    <div class="pt-ch-gain">
+      <div class="pt-ch-head">
+        <p class="pt-kicker">{kicker}</p>
+        <h2 id={`pt-ch-${id}-h`} class="pt-display pt-ch-line">{title}</h2>
+      </div>
+      <div class="pt-ch-text">
+        <p class="pt-ch-sentences"><slot name="text" /> <a class="pt-more pt-ch-tour" href={`${base}${tour[1]}`}>{tour[0]}&nbsp;<span aria-hidden="true">→</span></a></p>
+      </div>
+      <details class="pt-ch-detail">
+        <summary>More detail</summary>
+        <div class="pt-ch-detail-body">
+          {Astro.slots.has('diagram') && <div class="pt-ch-diagram"><slot name="diagram" /></div>}
+          <slot name="detail" />
+        </div>
+      </details>
+    </div>
+    <div class="pt-ch-proof" data-pt-proof><slot name="proof" /></div>
+  </div>
+</section>

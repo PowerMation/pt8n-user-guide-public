@@ -1,0 +1,176 @@
+---
+// The explorer (brief v12, "sell first, depth on demand"): the six topics in ONE block. The list of their titles (his
+// card titles) is always visible; one topic is open, Alicia by default (the working chat), each with at most two of his
+// sentences, its proof and his tour link; his other sentences, the diagram and the facts sit in its closed "More detail".
+// Order: Alicia, agent runs, supervised sessions, Knowledge, Playwright, Azure DevOps.
+//   Markup: each topic's button, then its panel (Chapter.astro), in one grid. From 64rem the buttons line up as one row
+//   over a shared panel cell (every panel in that cell, so switching never changes the block's height); below 64rem the
+//   same markup is a list whose topic opens in place under its title. A disclosure-button pattern (aria-expanded,
+//   aria-controls); landing.ts opens one topic at a time, follows deep links (#knowledge …) and back/forward.
+//   Without JavaScript the buttons are not shown and every topic reads stacked.
+// Proofs (v14): #alicia the suite with her test cases in it (the chat itself is the hero); #knowledge's picture of the
+// files is the S12 section above (Okf.astro), so the topic keeps its text and its case, without a diagram;
+// Proofs (v13): #runs the step-run loop (real footage, T20); #sessions the recaptured guide still
+// of turn 2 (examples/10, 10c); #knowledge the duplicate case (owner); #playwright the exported project and its
+// agent harness (owner); #azure a real test case work item (ChapterAzure.astro).
+// Changed sentences of his (owner's corrections, v11 table): "…, in minutes" (no speed claims); "Nothing is saved
+// until you say so" (scoped to test cases); the export leads with the harness and names no single vendor. Moved into
+// "More detail" (v12, two sentences visible): supervised sessions, "If it gets stuck, interrupt it and point the way."
+import Chapter from './Chapter.astro';
+import ChatSnippet from './ChatSnippet.astro';
+import DiagramAlicia from './DiagramAlicia.astro';
+import DiagramPlaywright from './DiagramPlaywright.astro';
+import ExportProject from './ExportProject.astro';
+import MediaSlot from './MediaSlot.astro';
+import { slot } from './slots';
+import ChapterAzure from './ChapterAzure.astro';
+import { Image } from 'astro:assets';
+import Window from './Window.astro';
+import turn2 from '../../assets/landing/still-session-turn2.jpg';
+// T12 (fix 15): the suite view without the report's empty totals (that row of the frame taken out), drawn from its
+// 1360 px file at the 730 px it is shown (it was picked at 620 px and upscaled)
+import suite from '../../assets/landing/crop-step-plan.png';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// [id, his card title] in the explorer's order
+const topics: [string, string][] = [
+  ['alicia', 'Alicia, your AI tester'],
+  ['runs', 'AI agents that run your tests'],
+  ['sessions', 'Supervised sessions'],
+  ['knowledge', 'Knowledge'],
+  ['playwright', 'Playwright export'],
+  ['azure', 'Test management in Azure DevOps'],
+];
+const title = Object.fromEntries(topics);
+// the loop fills its window at every width (730 CSS px at most; the file is 1600 px wide, so it stays sharp)
+const run = slot('step-run', 730);
+---
+
+<div id="explore" class="pt-section pt-explorer pt-grain" role="region" aria-label="What PT8N does" data-pt-explorer>
+  <div class="pt-container pt-x-grid">
+    <button type="button" class="pt-x-tab" id="pt-x-tab-alicia" data-pt-topic="alicia" aria-expanded={'true'} aria-controls="alicia">{title.alicia}</button>
+    <Chapter id="alicia" open kicker="Alicia, your AI tester" title="Test cases from a user story" tour={['How Alicia writes test cases', '/tour/alicia/']}>
+      <Fragment slot="text">
+        Point Alicia at a user story and she analyses its scope, drafts test cases with steps and expected results, and
+        waits for your review. You change anything in plain words, and she creates them in the right suite, linked to the
+        story.
+      </Fragment>
+      <DiagramAlicia slot="diagram" />
+      {/* v14: the chat itself is the hero; here, where her test cases end up: the suite, with them in it */}
+      <div slot="proof" class="pt-ch-still">
+        <Window label="dev.azure.com">
+          <Image
+            src={suite}
+            alt="Plan suites in Azure DevOps: Sprint 24 Regression, suite 1002 Checkout, with its test cases 1101 Checkout with saved card and 1102 Saved card is expired"
+            widths={[730, 1360]}
+            sizes="(min-width: 64rem) 730px, 92vw"
+            loading="lazy"
+          />
+        </Window>
+      </div>
+      <Fragment slot="detail">
+        <ul class="pt-ch-facts">
+          <li class="pt-fact">A chat next to your test plan. Alicia writes test cases from a user story or a document, organizes suites, links requirements and finds duplicates.</li>
+          <li class="pt-fact">She shows you the test cases she drafted and waits for your approval before creating them.</li>
+          <li class="pt-fact">Before she changes a test case, she tells you what she will change and waits for your OK. She doesn't delete test cases.</li>
+        </ul>
+        <p class="pt-ch-links">
+          <a class="pt-more" href={`${base}/demo/`}>See the full walkthrough with real screenshots <span aria-hidden="true">→</span></a>
+        </p>
+      </Fragment>
+    </Chapter>
+    <button type="button" class="pt-x-tab" id="pt-x-tab-runs" data-pt-topic="runs" aria-expanded={'false'} aria-controls="runs">{title.runs}</button>
+    <Chapter id="runs" kicker="AI agents that run your tests" title="Watch an AI agent run your test" tour={['How AI agent runs work', '/tour/agents/']}>
+      <Fragment slot="text">
+        Run a test case, or ask Alicia to run a whole suite. The live dock shows every step as it happens, and the results
+        keep the verdict, the times, the steps and a screenshot of the final state.
+      </Fragment>
+      <div slot="proof" class="pt-ch-loop">
+        <MediaSlot slot={run} label="dev.azure.com" rate={1.35} />
+      </div>
+      <Fragment slot="detail">
+        <ul class="pt-ch-facts">
+          <li class="pt-fact">Agents run test cases on runners you host and report each step, the verdict, evidence and a screenshot.</li>
+          <li class="pt-fact">No script to write: the agent reads the test case's steps and does them in a real browser.</li>
+        </ul>
+      </Fragment>
+    </Chapter>
+    <button type="button" class="pt-x-tab" id="pt-x-tab-sessions" data-pt-topic="sessions" aria-expanded={'false'} aria-controls="sessions">{title.sessions}</button>
+    <Chapter id="sessions" kicker="Supervised sessions" title="Steer an agent, then save it as a test case" tour={['How supervised sessions work', '/tour/supervised/']}>
+      <Fragment slot="text">
+        Tell an agent what to check in plain words and watch it work in a real browser. When it got it right, save the
+        session as a new test case, ready for agents to run again.
+      </Fragment>
+      <div slot="proof" class="pt-ch-still pt-ch-still--session">
+        <Window label="dev.azure.com">
+          <Image
+            src={turn2}
+            alt="A supervised session, turn 2: the tester steers the agent to the Starter plan card; the agent answers with the old price ($45) and the current price, shows the screenshot it ended on, and the session can now be saved"
+            widths={[620, 1240, 1586]}
+            sizes="(min-width: 64rem) 620px, 92vw"
+            loading="lazy"
+          />
+        </Window>
+      </div>
+      <Fragment slot="detail">
+        <ul class="pt-ch-facts">
+          <li class="pt-fact">If it gets stuck, interrupt it and point the way. Tell an agent in plain words what to test, watch it work and steer it turn by turn.</li>
+          <li class="pt-fact">The new test case keeps the session's steps, and its replay is recorded with it, under the environment you ran it in.</li>
+          <li class="pt-fact">On the trial, a supervised session closes after 5 minutes.</li>
+        </ul>
+      </Fragment>
+    </Chapter>
+    <button type="button" class="pt-x-tab" id="pt-x-tab-knowledge" data-pt-topic="knowledge" aria-expanded={'false'} aria-controls="knowledge">{title.knowledge}</button>
+    <Chapter id="knowledge" kicker="Knowledge" title="“Which tests should we run for this change?”" tour={['How Knowledge works', '/tour/knowledge/']}>
+      <Fragment slot="text">
+        With Knowledge synced, Alicia searches every plan in the project before she answers. Ask which test cases cover a
+        change and she names them, with the plan and suite each one lives in.
+      </Fragment>
+      <figure slot="proof" class="pt-case">
+        {/* his card's "She spots tests that already exist", shown by the flagship case */}
+        <figcaption class="pt-case-title">She spots tests that already exist.</figcaption>
+        <ChatSnippet
+          label="Sample conversation: an existing test case may already cover a new one, and the tester's choice"
+          messages={[
+            ['user', 'Write a test case: an expired saved card is refused'],
+            ['tool', '📚 Reading knowledge...'],
+            ['alicia', [{ p: '**#1102 Saved card is expired** may already cover this: it pays with an expired saved card and expects the payment to be refused. Update the existing case, or create the new one anyway?' }]],
+            ['user', 'Update the existing case'],
+          ]}
+        />
+      </figure>
+      <Fragment slot="detail">
+        <ul class="pt-ch-facts">
+          <li class="pt-fact">Sync Knowledge and Alicia sees every synced test plan in the project.</li>
+          <li class="pt-fact">An organization admin authorizes the Code permission once; a project admin creates the empty repository; then anyone the lead picks presses Sync knowledge.</li>
+          <li class="pt-fact">If she can't read Knowledge, she says so and carries on with your request.</li>
+        </ul>
+        <p class="pt-ch-links">
+          <a class="pt-more" href="#okf">See the files Alicia reads <span aria-hidden="true">↑</span></a>
+        </p>
+      </Fragment>
+    </Chapter>
+    <button type="button" class="pt-x-tab" id="pt-x-tab-playwright" data-pt-topic="playwright" aria-expanded={'false'} aria-controls="playwright">{title.playwright}</button>
+    <Chapter id="playwright" kicker="Playwright export" title="From test plan to Playwright project" tour={['How the export works', '/tour/playwright/']}>
+      <Fragment slot="text">
+        Ask Alicia to export a plan. You get a Playwright project with a specialised agent harness that your coding agent
+        (Claude, Cursor, Codex, etc.) follows to write each test, with one test file per test case and an Azure Pipelines
+        file.
+      </Fragment>
+      <DiagramPlaywright slot="diagram" />
+      <div slot="proof" class="pt-ch-export">
+        <ExportProject />
+      </div>
+      <Fragment slot="detail">
+        <ul class="pt-ch-facts">
+          <li class="pt-fact">It comes with coding agents that read each test case from Azure DevOps and pull Knowledge into the project, so they plan and write each test with what already exists in view.</li>
+          <li class="pt-fact">Use them in any IDE with the coding agent you choose (Claude, Cursor, Codex, etc.).</li>
+          <li class="pt-fact">Until a test is written, <code>npm test</code> reports it as skipped, never as passed.</li>
+          <li class="pt-fact">The Azure Pipelines file runs the tests and publishes the results, without a personal access token.</li>
+        </ul>
+      </Fragment>
+    </Chapter>
+    <button type="button" class="pt-x-tab" id="pt-x-tab-azure" data-pt-topic="azure" aria-expanded={'false'} aria-controls="azure">{title.azure}</button>
+    <ChapterAzure />
+  </div>
+</div>

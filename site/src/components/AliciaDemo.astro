@@ -1,7 +1,15 @@
 ---
 // A click-through demo of example 03: Alicia turns a user story into test cases.
-// Each step shows a real screenshot, what happened, and a hotspot on where you act next.
-import { getImage } from 'astro:assets';
+// Each step shows a real screenshot, what happened, and a pulsing dot (Next) beside it.
+// v14 (S8, no tall images on this page): each capture sits in the guide's
+// compact frame (captures.css), at two thirds of its pixel width for the 2x chat captures, about 480 px high at most,
+// opened on the part the step talks about (src/data/captures.mjs, the same starts as example 03), with "Show full
+// capture" opening the same full-size viewer as the guide (captures/captures.ts). Every step fits one screen at
+// 1440x900 and 390x844; the text and buttons sit centred beside the capture.
+// T12 (fix 19): every capture shows at the same text scale (two thirds of its 2x pixels: the page capture of step 6 is
+// shown at that scale too, on its test cases, instead of fitted to the column), and the pulsing dot sits in the frame's
+// margin, at the end of its "Show full capture" row, never over the capture's text.
+import { captureName, captureStart } from '../data/captures.mjs';
 import a from '../content/docs/examples/03-test-cases-from-a-user-story/img/03a-scope-analysis.jpg';
 import b from '../content/docs/examples/03-test-cases-from-a-user-story/img/03b-drafts.jpg';
 import c from '../content/docs/examples/03-test-cases-from-a-user-story/img/03c-draft-updated.jpg';
@@ -10,14 +18,22 @@ import e from '../content/docs/examples/03-test-cases-from-a-user-story/img/03e-
 import f from '../content/docs/examples/03-test-cases-from-a-user-story/img/03f-suite-with-test-cases.jpg';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// On the home page the demo sits under its own section heading, so its headings move one level down.
+interface Props {
+  headingLevel?: 2 | 3;
+  /** Hide the "Interactive demo · 6 steps" kicker when the page section already says it (home page). */
+  hideKicker?: boolean;
+}
+const { headingLevel = 2, hideKicker = false } = Astro.props;
+const H = `h${headingLevel}`;
+const H2 = `h${headingLevel + 1}`;
 const raw = [
   {
     img: a,
-    alt: "Alicia's scope and coverage analysis for user story 15456",
+    alt: "Alicia's scope and coverage analysis for user story 15546",
     title: 'Alicia proposes the scope',
-    text: 'She read user story 15456 and the suite, and lists what to test, one row per acceptance criterion. Nothing is written yet: she asks for your approval first.',
+    text: 'She read user story 15546 and the suite, and lists what to test: the inputs and their valid, invalid and boundary values. Nothing is written yet: she asks for your approval first.',
     next: 'Yes, I approve. Draft the test cases.',
-    spot: [50, 88],
   },
   {
     img: b,
@@ -25,7 +41,6 @@ const raw = [
     title: 'Three drafts to review',
     text: 'Each draft has a description, preconditions, steps and expected results. Test 3 checks the Product page, which has its own suite.',
     next: 'Two changes: leave test 3 out, because it belongs in the Product page suite. In test 2, open each main navigation link in its own step.',
-    spot: [50, 88],
   },
   {
     img: c,
@@ -33,64 +48,73 @@ const raw = [
     title: 'Changed in plain words',
     text: 'Test 3 is out and test 2 now has one step per link. Before approving, check the details.',
     next: 'Show me test 2 as it is now.',
-    spot: [50, 88],
   },
   {
     img: d,
     alt: 'Test 2 with steps for Home, Product, Pricing and Legal',
     title: 'Catch what she guessed',
     text: "Alicia hasn't seen the site, so she guessed the menu: Pricing and Legal aren't in it. This is why you review drafts. Give her the facts and approve in one message.",
-    next: 'The main navigation has Home, Product and Contact. Fix test 2, then create both test cases and link them to user story 15456.',
-    spot: [50, 88],
+    next: 'The main navigation has Home, Product and Contact. Fix test 2, then create both test cases and link them to user story 15546.',
   },
   {
     img: e,
-    alt: 'Alicia reports both test cases created and linked to 15456',
+    alt: 'Alicia reports both test cases created and linked to 15546',
     title: 'Created and linked',
     text: 'Alicia created both test cases in the suite and linked them to the user story, so the story shows which tests cover it.',
     next: 'Open Plan suites to see them.',
-    spot: [9, 9],
   },
   {
     img: f,
     alt: 'The Home and navigation suite with its two new test cases',
     title: 'Ready to run',
-    text: 'The suite has its two new test cases, ready to run by hand or with an AI agent. In our example it took about two minutes from the first message, and nobody typed a single step.',
+    text: 'The suite has its two new test cases, ready to run by hand or with an AI agent. You corrected her in plain words; Alicia wrote the steps.',
     next: null,
-    spot: [37, 91],
   },
 ];
-const steps = await Promise.all(
-  raw.map(async (s) => ({ ...s, src: (await getImage({ src: s.img, format: 'webp', width: 800 })).src }))
-);
+const CHAT = 600; // narrower: a 2x capture of the chat panel, shown at two thirds
+// the page capture's part shown here, in its pixels (the demo's own start: the two new test cases in the table)
+const PAGE_START: Record<string, { x: number; y: number }> = { '03f-suite-with-test-cases': { x: 450, y: 940 } };
+const steps = raw.map((s) => {
+  const { width: w, height: h, src } = s.img;
+  const name = captureName(src);
+  const at = PAGE_START[name] ?? { x: 0, y: captureStart(name, 'examples/03-test-cases-from-a-user-story').y };
+  return { ...s, src, w, h, x: at.x, y: Math.max(0, Math.min(at.y, h)), chat: w < CHAT };
+});
+const frame = (s: (typeof steps)[number], eager = false) =>
+  `<a class="pt-cap ${s.chat ? 'pt-cap--chat' : 'pt-cap--chat pt-cap--page'}" href="${s.src}" data-pt-cap data-fade="${s.y > 0 ? 'top ' : ''}bottom" style="--cap-w:${s.w};--cap-h:${s.h};--cap-y:${s.y};--cap-x:${s.x}">` +
+  `<span class="pt-cap-view"><img src="${s.src}" alt="${s.alt.replace(/"/g, '&quot;')}" width="${s.w}" height="${s.h}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></span>` +
+  `<span class="pt-cap-more" data-pagefind-ignore><svg class="pt-cap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>Show full capture</span></a>`;
 ---
 
 <div class="pt-demo not-content" data-step="0">
   <div class="pt-demo-intro">
-    <p class="pt-demo-kicker">Interactive demo · 6 steps</p>
-    <h2>Turn a user story into test cases</h2>
-    <p>
-      In the Alicia tab next to your test plan, a tester asks:
-      <q>Write test cases for user story 15456 in this suite.</q> Click through what happens next, using real screens from
-      our <a href={`${base}/examples/03-test-cases-from-a-user-story/`}>example project</a>.
-    </p>
-    <button class="pt-demo-start" type="button">Start the demo</button>
+    <div class="pt-demo-intro-text">
+      {!hideKicker && <p class="pt-demo-kicker">Interactive demo · 6 steps</p>}
+      <H class="pt-demo-h">Turn a user story into test cases</H>
+      <p>
+        In the Alicia tab next to your test plan, a tester asks:{' '}
+        <q>Write test cases for user story 15546 in this suite.</q> Click through what happens next, using real screens from
+        our <a href={`${base}/examples/03-test-cases-from-a-user-story/`}>example project</a>.
+      </p>
+      <button class="pt-demo-start" type="button">Start the demo</button>
+    </div>
+    {/* A glimpse of the first screen, in the same compact frame */}
+    <div class="pt-demo-frame" set:html={frame(steps[0], true)} />
   </div>
   {
     steps.map((s, i) => (
-      <figure class="pt-demo-step" data-index={i + 1} hidden>
+      <figure class:list={['pt-demo-step', { 'pt-demo-step--wide': !s.chat }]} data-index={i + 1} hidden>
         <div class="pt-demo-frame">
-          <img src={s.src} alt={s.alt} width="800" height="546" loading="lazy" decoding="async" />
+          <Fragment set:html={frame(s)} />
           <button
             class="pt-demo-spot"
             type="button"
-            style={`left:${s.spot[0]}%;top:${s.spot[1]}%`}
             aria-label={s.next ? `Next: ${s.next}` : 'Finish the demo'}
           />
         </div>
         <figcaption>
           <p class="pt-demo-count">Step {i + 1} of {steps.length}</p>
-          <h3>{s.title}</h3>
+          <H2 class="pt-demo-sh">{s.title}</H2>
           <p>{s.text}</p>
           {s.next && (
             <p class="pt-demo-next">
@@ -106,7 +130,7 @@ const steps = await Promise.all(
     ))
   }
   <div class="pt-demo-end" hidden>
-    <h2>That's Alicia</h2>
+    <H class="pt-demo-h">That's Alicia</H>
     <p>She asked twice before writing anything, took changes in plain words, and created linked test cases in your suite.</p>
     <div class="pt-demo-nav">
       <a class="pt-demo-cta" href="https://marketplace.visualstudio.com/items?itemName=hu-it.pt8n">Try it free for 30 days</a>
@@ -116,7 +140,24 @@ const steps = await Promise.all(
   </div>
 </div>
 
+{/* the guide's full-size viewer (captures/captures.ts): "Show full capture" opens the whole capture at its size */}
+<dialog class="pt-capview" aria-label="Full capture" data-pagefind-ignore>
+  <div class="pt-capview-bar">
+    <p class="pt-capview-title"></p>
+    <button type="button" class="pt-capview-close" data-pt-capview-close>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+      Close
+    </button>
+  </div>
+  <div class="pt-capview-scroll" tabindex="0">
+    <img class="pt-capview-img" alt="" decoding="async" />
+  </div>
+</dialog>
+
 <script>
+  import './captures/captures.ts';
   for (const root of document.querySelectorAll<HTMLElement>('.pt-demo')) {
     const steps = [...root.querySelectorAll<HTMLElement>('.pt-demo-step')];
     const intro = root.querySelector<HTMLElement>('.pt-demo-intro')!;
@@ -126,7 +167,11 @@ const steps = await Promise.all(
       end.hidden = n !== steps.length + 1;
       steps.forEach((s, i) => (s.hidden = i + 1 !== n));
       root.dataset.step = String(n);
-      if (n > 0) root.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      // the step's top under the header, so the whole step is in view (one screen at 1440x900 and 390x844)
+      if (n > 0) {
+        const r = root.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) root.scrollIntoView({ block: 'start' });
+      }
     };
     const at = () => Number(root.dataset.step);
     root.querySelector('.pt-demo-start')!.addEventListener('click', () => show(1));
@@ -143,77 +188,152 @@ const steps = await Promise.all(
 
 <style>
   .pt-demo {
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: var(--pt-radius, 0.75rem);
-    padding: 1.5rem;
-    background: var(--sl-color-bg-nav);
+    border: 1px solid var(--pt-line);
+    border-radius: 16px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--pt-surface);
+    color: var(--pt-ink);
   }
-  .pt-demo h2 {
+  .pt-demo .pt-demo-h {
+    font-family: var(--pt-font-display);
     font-size: var(--sl-text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--pt-ink);
     margin: 0.25rem 0 0.75rem;
   }
-  .pt-demo h3 {
+  .pt-demo .pt-demo-sh {
+    font-family: var(--pt-font-display);
     font-size: var(--sl-text-xl);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: var(--pt-ink);
     margin: 0.25rem 0 0.5rem;
   }
   .pt-demo p {
     margin: 0 0 0.75rem;
+    color: var(--pt-ink-2);
+  }
+  .pt-demo a {
+    color: var(--pt-purple-text);
   }
   .pt-demo-kicker,
   .pt-demo-count {
     font-size: var(--sl-text-sm);
-    font-weight: 600;
-    color: var(--sl-color-text-accent);
+    font-weight: 650;
+    letter-spacing: 0.04em;
+  }
+  .pt-demo .pt-demo-kicker,
+  .pt-demo .pt-demo-count {
+    color: var(--pt-purple-text);
+  }
+  .pt-demo-intro:not([hidden]) {
+    display: grid;
+    gap: 1.75rem;
+    align-items: start;
+  }
+  /* the capture: the guide's compact frame (captures.css), at most about 480 px high and always inside one screen */
+  .pt-demo :global(.pt-cap) {
+    --cap-box: min(30rem, calc(100svh - 17rem));
   }
   .pt-demo-step:not([hidden]) {
     display: grid;
     gap: 1.25rem;
     margin: 0;
   }
+  @media (min-width: 56rem) {
+    .pt-demo-intro:not([hidden]) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+      gap: 2.5rem;
+      align-items: center;
+    }
+    /* the capture at its reading size beside the text; the text and buttons centred against it */
+    .pt-demo-step:not([hidden]) {
+      grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+    /* a wide (page) capture gets the wider column */
+    .pt-demo-step--wide:not([hidden]) {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 55.99rem) {
+    .pt-demo :global(.pt-cap) {
+      --cap-box: min(15rem, calc(100svh - 37rem));
+    }
+    /* phones: a whole step fits under the header and the page's "On this page" bar */
+    .pt-demo {
+      padding: 0.85rem;
+    }
+    .pt-demo-step:not([hidden]) {
+      gap: 0.85rem;
+    }
+    .pt-demo p {
+      font-size: 0.9375rem;
+      margin-bottom: 0.6rem;
+    }
+    .pt-demo-nav {
+      margin-top: 0.6rem;
+    }
+  }
   .pt-demo-frame {
     position: relative;
   }
-  .pt-demo-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0.5rem;
-    border: 1px solid var(--sl-color-gray-5);
+
+  /* a page capture at the chat captures' scale (two thirds of its pixels), from its part's left edge, fading out at the
+     right where it goes on */
+  .pt-demo :global(.pt-cap--page img) {
+    --iw: calc(var(--cap-w) * 0.66px);
+    margin-left: calc(-1 * var(--cap-x) * 0.66px);
   }
-  .pt-demo-spot {
+  .pt-demo :global(.pt-cap--page .pt-cap-view) {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  /* Hotspot: purple with an amber ring. It pulses three times, then holds. At the end of the frame's "Show full capture"
+     row, in its margin (T12, fix 19): never over the capture's text. */
+  .pt-demo .pt-demo-spot {
     position: absolute;
+    right: 0.5rem;
+    bottom: 0.15rem;
     width: 2.25rem;
     height: 2.25rem;
-    margin: -1.125rem 0 0 -1.125rem;
+    padding: 0;
     border-radius: 50%;
-    border: 3px solid #fff;
-    background: var(--pt-primary, #304fe8);
-    box-shadow: 0 0 0 0 hsl(230 80% 55% / 0.6);
+    border: 3px solid var(--pt-amber);
+    background: var(--pt-purple);
+    box-shadow: 0 0 0 0 var(--pt-amber-ring);
     cursor: pointer;
-    animation: pt-pulse 1.6s infinite;
+    animation: pt-pulse 1.6s 3;
   }
   @keyframes pt-pulse {
     to {
-      box-shadow: 0 0 0 1.25rem hsl(230 80% 55% / 0);
+      box-shadow: 0 0 0 1.1rem var(--pt-amber-ring-0);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .pt-demo-spot {
+    .pt-demo .pt-demo-spot {
       animation: none;
     }
   }
-  .pt-demo-next {
-    border-left: 3px solid var(--pt-primary, #304fe8);
-    padding: 0.5rem 0.75rem;
-    background: var(--sl-color-gray-6);
-    border-radius: 0 0.5rem 0.5rem 0;
+
+  .pt-demo .pt-demo-next {
+    padding: 0.6rem 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--pt-amber) 60%, transparent);
+    background: color-mix(in srgb, var(--pt-amber) 10%, var(--pt-surface));
+    border-radius: 0.6rem;
+    color: var(--pt-ink);
   }
   .pt-demo-next span {
     display: block;
     font-size: var(--sl-text-xs);
-    font-weight: 600;
+    font-weight: 650;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--sl-color-gray-3);
+    color: var(--pt-ink-2);
   }
   .pt-demo-nav {
     display: flex;
@@ -225,24 +345,25 @@ const steps = await Promise.all(
   .pt-demo button,
   .pt-demo-cta {
     font: inherit;
-    padding: 0.5rem 1.1rem;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
     border-radius: 999px;
-    border: 1px solid var(--sl-color-gray-4);
+    border: 1px solid var(--pt-line);
     background: transparent;
-    color: var(--sl-color-white);
+    color: var(--pt-ink);
     cursor: pointer;
     text-decoration: none;
+    transition: transform 80ms ease-out;
+  }
+  .pt-demo button:active,
+  .pt-demo-cta:active {
+    transform: scale(0.97);
   }
   .pt-demo .pt-demo-start,
   .pt-demo .pt-demo-forward,
-  .pt-demo-cta {
-    background: var(--pt-gradient, #304fe8);
-    border-color: transparent;
-    color: #fff;
-  }
-  .pt-demo .pt-demo-spot {
-    padding: 0;
-    border: 3px solid #fff;
-    background: var(--pt-primary, #304fe8);
+  .pt-demo .pt-demo-cta {
+    background: var(--pt-btn-bg);
+    border-color: var(--pt-btn-border);
+    color: var(--pt-btn-fg);
   }
 </style>

@@ -16,18 +16,18 @@ We created four plans:
 
 | Plan | Id | Root suite |
 |---|---|---|
-| PT8N website | 15464 | 15465 |
-| PT8N extension | 15466 | 15467 |
-| Alicia | 15468 | 15469 |
-| Knowledge | 15470 | 15471 |
+| PT8N website | 15554 | 15555 |
+| PT8N extension | 15556 | 15557 |
+| Alicia | 15558 | 15559 |
+| Knowledge | 15560 | 15561 |
 
-![The four plans](img/02b-four-plans.jpg)
+![The four new plans below the project's older ones](img/02b-four-plans.jpg)
 
 Each plan gets a root suite with the same name.
 
 ### 2. Open a plan in Active work
 
-The first time you open Alicia in a plan, she says what she can work from: a user story or requirement id, a PDF, or a plain-text scenario.
+When you open a plan in **Active work**, Alicia's welcome says what she can work from: a user story or requirement id, a PDF, or a plain-text scenario. Choose **OK** to close it.
 
 ![Alicia's welcome](img/02c-alicia-welcome.jpg)
 
@@ -37,13 +37,15 @@ For each plan, one message in the **Alicia** tab. For example, in **PT8N website
 
 > This plan tests our public website, https://powert8n.com. Create four static suites directly under the plan: Home and navigation, Product page, Pricing, and Legal pages.
 
-Alicia reads the plan, shows the structure she proposes, and asks before she creates anything:
+Alicia reads the plan first. If you ask her only to propose suites, she lists them with a description for each and waits for your approval (this screenshot is from a later chat in the **Alicia** plan, where we declined):
 
-![Alicia proposes the four suites and asks for approval](img/02d-alicia-proposes-suites.jpg)
+![Alicia reads the plan tree, proposes a description for each suite and asks for approval](img/02d-alicia-proposes-suites.jpg)
 
-We answered "Yes, create them." She creates the suites and lists them:
+This time she created the four suites straight away, because the message named them exactly, and listed them:
 
-![Suites created](img/02e-suites-created.jpg)
+![Suites created under PT8N website (#15554)](img/02e-suites-created.jpg)
+
+She doesn't always go straight ahead. In **PT8N extension** and **Alicia** she first showed the structure she proposed, with a description for each suite, and asked for approval. We answered "Yes, create them." In **Knowledge** she created them straight away again.
 
 The prompts for the other plans:
 
@@ -53,20 +55,22 @@ The prompts for the other plans:
 
 Tip: double-click the **Alicia** tab to give the chat the whole page, and again to restore it.
 
+Tip: the chat starts over when you open another plan or reload the page. Answer her question before you leave, or ask again.
+
 ## Result
 
-23 suites in four plans, each made with one request and one "yes". The **Plan suites** tab lists them alphabetically:
+23 suites in four plans, each made with one request (and a "yes" where she asked). The **Plan suites** tab lists them in the order of their ids, under the plan's root suite:
 
 ![The PT8N website plan's suites](img/02f-website-suite-tree.jpg)
 
 | Plan | Suites (id) |
 |---|---|
-| PT8N website | Legal pages 15472, Home and navigation 15473, Pricing 15474, Product page 15475 |
-| PT8N extension | Environments 15476, Test cases 15477, Test plans and suites 15478, Manual runs and bugs 15479, Supervised sessions 15480, Custom agents 15481, Runners 15482 |
-| Alicia | Writing test cases 15483 to Playwright export 15489, in the order asked |
-| Knowledge | Setup and permissions 15490, Sync 15491, Regression questions 15492, Project-wide duplicates 15493, Licence and trial 15494 |
+| PT8N website | Product page 15562, Legal pages 15563, Pricing 15564, Home and navigation 15565 |
+| PT8N extension | Test plans and suites 15571, Test cases 15572, Environments 15573, Manual runs and bugs 15574, Supervised sessions 15575, Custom agents 15576, Runners 15577 |
+| Alicia | Writing test cases 15578, Running tests from the chat 15579, Links and duplicates 15580, Many test cases at once 15581, Playwright export 15582, Organizing suites and plans 15583, Changing test cases 15584 |
+| Knowledge | Sync 15566, Setup and permissions 15567, Project-wide duplicates 15568, Licence and trial 15569, Regression questions 15570 |
 
-> **Known issue (1.0.0.388):** in the "Suites created" summary, Alicia can pair the wrong id with a suite name when she creates several at once (for example, she listed Home and navigation as 15472; it is 15473). The suites themselves are right. The ids in the table above come from Azure DevOps.
+> **Known issue (1.0.0.389):** in the "Suites created" summary, Alicia can pair the wrong id with a suite name when she creates several at once (for example, she listed Home and navigation as 15562; it is 15565). The suites themselves are right. The ids in the table above come from Azure DevOps.
 
 ---
 

@@ -5,12 +5,13 @@ interface Props {
   length: string;
 }
 const { file, title, length } = Astro.props;
+// id={file}: the home page's video rail links here (videos/#<file>) when JavaScript is off.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const src = `${base}/videos/${file}.mp4`;
 const poster = `${base}/videos/${file}.jpg`;
 ---
 
-<figure class="pt-video not-content">
+<figure class="pt-video not-content" id={file}>
   <video controls preload="none" playsinline poster={poster} width="1920" height="1080">
     <source src={src} type="video/mp4" />
     <a href={src}>Download the video</a>
@@ -27,7 +28,7 @@ const poster = `${base}/videos/${file}.jpg`;
     height: auto;
     border-radius: var(--pt-radius, 0.75rem);
     border: 1px solid var(--sl-color-gray-5);
-    background: #000;
+    background: var(--pt-media-bg);
   }
   figcaption {
     margin-top: 0.5rem;

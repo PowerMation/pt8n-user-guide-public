@@ -7,7 +7,7 @@ This section shows how to do everything by hand. Section 3 shows how Alicia can 
 **How it fits together**
 - A **test plan** holds **suites**.
 - A suite holds **test cases**.
-- Each time you run a test case, Power Testmation records a **run** with its outcome and the **environment** you ran it in.
+- Each time you run a test case, PT8N records a **run** with its outcome and the **environment** you ran it in.
 
 All of these are Azure DevOps work items tagged **PowerT8n**.
 
@@ -26,7 +26,7 @@ All of these are Azure DevOps work items tagged **PowerT8n**.
 ![The Power test plans list](img/s4-test-plans.png)
 
 **Tips**
-- **Your first plan:** if the project has no Power Testmation plan yet, **Active work** asks you to create one when you open it.
+- **Your first plan:** if the project has no PT8N plan yet, **Active work** asks you to create one when you open it.
 - **Favourites:** choose the star next to a plan's name to mark it as a favourite.
 - **Other actions:** the **⋯** menu on a plan's row has **Edit** (opens the plan's work item) and **Remove**.
 
@@ -67,7 +67,7 @@ Select a suite in the tree. Its test cases are listed on the right, with their *
 
 ## 2.4 Bring in suites from Azure Test Plans
 
-You can bring the test cases of an existing suite into a Power Testmation suite. The source can be an Azure Test Plans suite or another Power Testmation suite, in this project or another one.
+You can bring the test cases of an existing suite into a PT8N suite. The source can be an Azure Test Plans suite or another PT8N suite, in this project or another one.
 
 1. Create or select the static suite that should receive the test cases.
 2. Open its **⋯** menu and choose **Copy from other suite...**
@@ -81,7 +81,7 @@ You can bring the test cases of an existing suite into a Power Testmation suite.
 
 **Good to know**
 - **No duplicates are made:** the copy adds the **same test case work items** to your suite. If you edit a test case, the change shows in both places.
-- **Query-based suites:** if the receiving suite is query-based, **Copy from other suite...** copies the query of another Power Testmation query-based suite instead.
+- **Query-based suites:** if the receiving suite is query-based, **Copy from other suite...** copies the query of another PT8N query-based suite instead.
 
 ## 2.5 Set up environments
 
@@ -135,7 +135,7 @@ A manual run records the result of a test you performed yourself.
 
 ## 2.7 Run automated tests through a pipeline
 
-If your team has an Azure Pipelines pipeline that runs your automated tests (for example the Playwright project from section 6), Power Testmation can start it for a test case or a whole suite.
+If your team has an Azure Pipelines pipeline that runs your automated tests (for example the Playwright project from section 6), PT8N can start it for a test case or a whole suite.
 
 **1. Link the pipeline to the plan** (once per plan):
 1. In **Active work**, open the **⋯** menu of the plan row.
@@ -145,11 +145,11 @@ If your team has an Azure Pipelines pipeline that runs your automated tests (for
 - **One test case:** on its row, choose **⋯** > **Automated run** > **Run in [Env: Staging]** (or another of the plan's environments).
 - **A whole suite:** on the suite, choose **⋯** > **Run automated test suite**. It runs the suite's test cases in the plan's first environment.
 
-Power Testmation queues the pipeline with the test cases and the environment. Follow the run in **Pipelines**.
+PT8N queues the pipeline with the test cases and the environment. Follow the run in **Pipelines**.
 
 **Good to know**
 - **Environments first:** the plan needs at least one environment (2.5, step 3), or you see **No Environments**.
-- **"Automated run not queued":** Power Testmation found that the pipeline is missing a setting it needs. The message says what to fix. The pipeline's owner can fix it, or choose **Queue anyway** if they know the pipeline doesn't need it.
+- **"Automated run not queued":** PT8N found that the pipeline is missing a setting it needs. The message says what to fix. The pipeline's owner can fix it, or choose **Queue anyway** if they know the pipeline doesn't need it.
 
 ## 2.8 Follow progress
 

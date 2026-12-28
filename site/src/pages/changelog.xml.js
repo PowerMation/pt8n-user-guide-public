@@ -5,12 +5,12 @@ export function GET(context) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const page = `${base}/whats-new/`;
   return rss({
-    title: 'Power Testmation changelog',
-    description: 'Every Power Testmation release and what changed, newest first.',
+    title: 'PT8N changelog',
+    description: 'Every PT8N release and what changed, newest first.',
     site: new URL(`${base}/`, context.site).href,
     trailingSlash: false,
     items: releases.map((r) => ({
-      title: `Power Testmation ${r.version}`,
+      title: `PT8N ${r.version}`,
       pubDate: new Date(`${r.date.length === 7 ? `${r.date}-01` : r.date}T12:00:00Z`),
       description: r.summary,
       link: `${page}#v${r.version.replaceAll('.', '-')}`,

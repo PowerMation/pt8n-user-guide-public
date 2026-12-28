@@ -1,6 +1,6 @@
 ---
 title: Alicia writes your test cases
-description: Alicia, the AI tester in Power Testmation, writes, changes, organizes and links test cases in Azure DevOps from plain words, user stories and documents.
+description: Alicia, the AI tester in PT8N, writes, changes, organizes and links test cases in Azure DevOps from plain words, user stories and documents.
 ---
 
 Alicia is a chat next to your test plan in Azure DevOps. You tell her what you need in plain words, she proposes it, and nothing changes until you approve.

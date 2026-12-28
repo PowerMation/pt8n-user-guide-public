@@ -1,0 +1,206 @@
+/* Tall captures (critique S8). src/components/captures/frame.mjs puts every tall capture of a Markdown page in a
+   compact frame: a tinted window, the capture centred in it, showing the part the text talks about (its start comes
+   from src/data/captures.mjs as --cap-y, in the capture's pixels), and "Show full capture" below. The frame is one link:
+   it never scrolls vertically, so the wheel and a swipe over it keep scrolling the page. Tokens only (brand.css). */
+
+.pt-cap {
+  --cap-pad: 0.75rem;
+  /* the window: 400px, and never more than about 60% of a short screen with the label */
+  --cap-box: min(25rem, calc(60svh - 3.5rem));
+  container-type: inline-size;
+  display: block;
+  padding: var(--cap-pad) var(--cap-pad) 0;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: var(--pt-tint);
+  cursor: zoom-in;
+  transition: border-color 0.2s var(--pt-ease);
+}
+.sl-markdown-content a.pt-cap {
+  color: var(--pt-purple-text);
+  text-decoration: none;
+}
+.pt-cap:hover {
+  border-color: var(--pt-tint-line);
+}
+.pt-cap:focus-visible {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 3px;
+}
+
+.pt-cap-view {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+/* The capture at the column's width (never wider than its own pixels), cropped to the window from --cap-y. 100cqi is
+   the frame's content box (its padding already left out). */
+.sl-markdown-content .pt-cap img {
+  --iw: min(calc(var(--cap-w) * 1px), 100cqi);
+  --ih: calc(var(--iw) * var(--cap-h) / var(--cap-w));
+  display: block;
+  width: var(--iw);
+  max-width: none;
+  height: min(var(--ih), var(--cap-box));
+  margin: 0 auto;
+  object-fit: cover;
+  object-position: 50% calc(-1 * clamp(0px, var(--cap-y) * var(--iw) / var(--cap-w), var(--ih) - var(--cap-box)));
+  border-radius: 0.5rem;
+}
+/* Narrow chat captures are 2x: at full pixel width their text is far bigger than the page's. Two thirds reads like the
+   page and shows more of the conversation. */
+.sl-markdown-content .pt-cap--chat img {
+  --iw: min(calc(var(--cap-w) * 0.66px), 100cqi);
+}
+/* The capture goes on: it dissolves into the frame where it is cut. */
+.pt-cap[data-fade='top'] img {
+  mask-image: linear-gradient(to bottom, transparent, #000 1.5rem);
+}
+.pt-cap[data-fade='bottom'] img {
+  mask-image: linear-gradient(to top, transparent, #000 2.25rem);
+}
+.pt-cap[data-fade='top bottom'] img {
+  mask-image: linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 2.25rem), transparent);
+}
+
+.pt-cap-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pt-cap:hover .pt-cap-more {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pt-cap-icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+}
+
+/* Phones: every capture, wide ones included (T12, fix 20), fits the column in the same frame, opened on the part the
+   text talks about; "Show full capture" shows it readable in the viewer (sideways there when it is wider than the screen). */
+@media (max-width: 50rem) {
+  .pt-cap {
+    --cap-pad: 0.5rem;
+  }
+}
+
+/* ---- The viewer: the whole capture at its real size, scrolling vertically (and sideways when wider than the
+   screen). A modal dialog, as wide as the capture, over the page. ---- */
+.pt-capview {
+  width: min(100vw, max(calc(var(--cap-w, 800) * 1px + 3rem), 36rem));
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--pt-paper);
+  color: var(--pt-ink);
+  box-shadow: var(--pt-lift-dialog);
+}
+.pt-capview[open] {
+  display: flex;
+  flex-direction: column;
+  animation: pt-capview-in 0.32s var(--pt-ease);
+}
+.pt-capview::backdrop {
+  background: var(--pt-backdrop);
+}
+html:has(.pt-capview[open]) {
+  overflow: hidden;
+}
+@keyframes pt-capview-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.pt-capview-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--pt-line);
+  background: var(--pt-surface);
+}
+.pt-capview-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--pt-ink-2);
+  font-size: var(--sl-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pt-capview-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--pt-btn-border);
+  border-radius: 999px;
+  background: var(--pt-btn-bg);
+  color: var(--pt-btn-fg);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.pt-capview-close:hover {
+  background: var(--pt-btn-bg-hover);
+}
+.pt-capview-close svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.pt-capview-close:focus-visible,
+.pt-capview-scroll:focus-visible {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 2px;
+}
+.pt-capview-scroll:focus-visible {
+  outline-offset: -2px;
+}
+.pt-capview-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem;
+  cursor: zoom-out;
+  scrollbar-color: var(--pt-tint-line) transparent;
+}
+.pt-capview-img {
+  display: block;
+  /* real size: its pixels, or half of them for a 2x capture on a narrow screen (its size on screen) */
+  width: min(calc(var(--cap-w, 800) * 1px), max(100%, calc(var(--cap-w, 800) * 0.5px)));
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.5rem;
+  box-shadow: var(--pt-lift-small);
+  cursor: default;
+}
+@media (max-width: 50rem) {
+  .pt-capview-scroll {
+    padding: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-capview[open] {
+    animation: none;
+  }
+  .pt-cap {
+    transition: none;
+  }
+}

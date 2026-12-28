@@ -17,7 +17,7 @@ Knowledge works on Azure DevOps Services (`dev.azure.com`) only.
 
 ## 5.2 Licence
 
-Knowledge is an **add-on** to Alicia, with **its own licence**. The Power Testmation licence doesn't include it, and it must be valid too (1.4).
+Knowledge is an **add-on** to Alicia, with **its own licence**. The PT8N licence doesn't include it, and it must be valid too (1.4).
 
 - **Free 30-day trial.** It starts by itself with your organization's first **Sync knowledge**. You don't need to request anything.
 - **Days left:** while the trial runs, the **Sync knowledge** row shows `Knowledge trial: 12 days left`.
@@ -32,13 +32,13 @@ Knowledge needs the **Code (read and write)** permission, so the sync can write 
 
 1. Open **Organization settings** > **Extensions**.
 2. Under **Action required**, select **Power Testmation** and authorize its updated permissions.
-3. Reload the Power Testmation page.
+3. Reload the PT8N page.
 
 ## 5.4 Create the Knowledge repository
 
 > **Who does this:** a project admin, once in each project that uses Alicia.
 
-Power Testmation doesn't create this repository for you. On purpose, it has no permission to create repositories.
+PT8N doesn't create this repository for you. On purpose, it has no permission to create repositories.
 
 1. Open the project, then **Repos**.
 2. Open the repository list at the top of the page and choose **New repository**.

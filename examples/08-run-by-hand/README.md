@@ -4,15 +4,15 @@
 
 **Guide sections:** 2.5 (step 3), 2.6
 
-**Before you start:** test case #15505 *Create Browser variable with Chrome and Edge values* (examples 06 and 07) is in **PT8N extension > Environments**.
+**Before you start:** test case #15599 *[15599 base] Add Browser (guide) variable with Chrome and Edge values* (examples 06 and 07) is in **PT8N extension > Environments**.
 
 ## Steps
 
 ### 1. Do the test
 
-Follow the test case's steps yourself. For #15505 we opened the Environments hub of PT8N Test, went to **Variables**, added a variable **Browser**, and added the values **Chrome** and **Edge**. Both values are listed under it, so the test passes:
+Follow the test case's steps yourself. For #15599 we opened the Environments hub of MyFirstProject, went to **Variables**, added a variable **Browser (guide)**, and added the values **Chrome** and **Edge**. Both values are listed under it, so the test passes:
 
-![The Variables tab: Browser with Chrome and Edge](img/08a-browser-variable-done.jpg)
+![Browser (guide) with Chrome and Edge, at the end of the Variables list](img/08a-browser-variable-done.jpg)
 
 ### 2. Pick the plan's environment (once per plan)
 
@@ -22,13 +22,15 @@ The first time, **Manual run** on a test case row showed no environments: the pl
 
 ### 3. Report the result
 
-On the row of #15505, open **⋯** > **Manual run** > **Env: Azure DevOps**, and pick the outcome:
+On the row of #15599, open **⋯** > **Manual run** > **Env: Azure DevOps**, and pick the outcome:
 
 ![Manual run > Env: Azure DevOps > Report as Passed, Failed, Paused, Blocked or NA](img/08c-manual-run-menu.jpg)
 
-We chose **Report as Passed**. The row shows **Passed** and **Azure DevOps**, and the suite's report counts one manual run:
+We chose **Report as Passed**. The row shows **Passed** and **Azure DevOps**, and the suite's report counts the manual run:
 
-![Outcome Passed, Environment Azure DevOps; 1 passed, 100%](img/08d-passed.jpg)
+![Outcome Passed, Environment Azure DevOps, on #15599](img/08d-passed.jpg)
+
+(The report counts two passed runs: we had first reported #15593 by mistake, the row above. Check the row before you pick the outcome.)
 
 With several environments, **Env: For all below** reports one outcome for all of them.
 
@@ -36,7 +38,7 @@ With several environments, **Env: For all below** reports one outcome for all of
 
 **⋯** > **View runs history** lists every run of the test case:
 
-![Test runs history: run 15510, Passed: Manual, Azure DevOps](img/08f-runs-history.jpg)
+![Test runs history: run 15606, Passed: Manual, Azure DevOps](img/08f-runs-history.jpg)
 
 The **Bugs** tab lists the bugs reported from those runs.
 
@@ -47,7 +49,7 @@ Our run passed, so we didn't file a bug. When a run fails:
 1. Report the run as **Failed** (step 3).
 2. On the same row, open **⋯** > **Bugs** > **Report bug for run [id]**. The menu names the run, so the bug is linked to it.
 
-   ![Bugs > View associated bugs, Report bug for run 15510](img/08e-bugs-menu.jpg)
+   ![Bugs > View associated bugs, Report bug for run 15606](img/08e-bugs-menu.jpg)
 
 3. A new Azure DevOps bug opens. Its system info already says which environment the test ran in. Add what you expected, what happened, and a screenshot, then save.
 4. **Bugs** > **View associated bugs**, or the **Bugs** tab of the runs history, shows it from then on.
@@ -59,8 +61,8 @@ The **Bugs** menu appears once the test case has at least one run.
 | Item | Result |
 |---|---|
 | Plan environment | Azure DevOps, selected for PT8N extension |
-| Run | 15510, #15505, Passed (manual), Azure DevOps |
-| Project change from the test | Variable **Browser** with **Chrome** and **Edge** |
+| Run | 15606, #15599, Passed (manual), Azure DevOps |
+| Project change from the test | Variable **Browser (guide)** with **Chrome** and **Edge** |
 
 ## Tips
 

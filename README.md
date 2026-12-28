@@ -1,6 +1,6 @@
-# Power Testmation Quick Help Guide
+# PT8N Quick Help Guide
 
-The onboarding guide for Power Testmation (PT8N) and Alicia, the AI tester in Azure DevOps.
+The onboarding guide for PT8N (Power Testmation) and Alicia, the AI tester in Azure DevOps.
 
 ## What's here
 
@@ -48,6 +48,10 @@ npm ci
 npm run dev      # http://localhost:4321/pt8n-user-guide-public/
 npm run build    # site/dist/
 ```
+
+The site has two visual identities. The default follows the product mark and the videos (purple, paper, amber, Anton headings), with the pt8ⁿ mark as header logo and favicon (`src/assets/logo-pt8n.svg`, `public/favicon.svg`, `favicon-32.png`, `favicon-180.png`) and `public/og.jpg` as the social card. `npm run build:bolt` (or `PT_BRAND=bolt`) builds the same site into `site/dist-bolt/` in the blue-violet identity of powert8n.com, with the bolt logo, favicon and card (`src/assets/logo.png`, `public/favicon.png`, `public/og-bolt.jpg`). Only the design tokens in `src/styles/brand.css` and those file references in `astro.config.mjs` differ.
+
+`npm run check:landing` (and `check:landing:bolt`) checks the built home page: one `<h1>`, anchors, links, image sizes, the price outside a collapsed question, and copy that must not come back. `npm run shoot:landing` takes the review screenshots and runs the browser checks; it needs Playwright (`npx -p playwright@latest -c "npm run shoot:landing"`).
 
 It is published from the public repository by `.github/workflows/deploy-site.yml` on every push to `main`. It lives at https://docs.powert8n.com/ (a DNS CNAME record `docs` points to the GitHub organization's `github.io` address; the custom domain is set in the public repository's Settings > Pages). Local builds keep the `/pt8n-user-guide-public/` path unless you set `SITE_URL` and `SITE_BASE`.
 

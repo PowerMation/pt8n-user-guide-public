@@ -1,0 +1,366 @@
+---
+// v14, S12 (owner): Knowledge and OKF as one
+// continuous scene in three moments, where the same objects travel from one to the next (okf.ts; landing.css "S12").
+//   1 Your tests live in many plans: three plans with their test cases (tiles with ids), a requirement, runs and a
+//     defect; Alicia's open suite is one corner of it.
+//   2 Sync knowledge turns them into files: the tiles fly into the pt8n-alicia-knowledge tree, and one file opens
+//     large: cases/1101.md in the real OKF shape (the keys and sections of t8n-knowledge's golden fixtures, shortened
+//     by omitting lines, never by adding keys), with four plain-language notes and its link drawn to the requirement's
+//     file.
+//   3 Alicia reads all of it: the question goes in, the files that answer light up along their links, the rest dims,
+//     and her answer comes out (the regression turn of src/data/alicia-demo.mjs).
+// The HTML is the complete last moment (data-step="3"). Without JavaScript and in print the three moments are stacked,
+// all of them shown (T12, fix 5). With JavaScript, from 72rem on a screen, one grid holds the three moments in the same
+// cells: with motion it starts at moment 1 and plays once when it comes into view (pause / replay); under reduced
+// motion it shows moment 3 and the steps switch at once. Below 72rem with JavaScript the steps are tabs: one moment at
+// a time, moment 1 first, nothing plays by itself, a Next button under the scene (T12, fix 4: the page stays short).
+// The callouts on the file are letters (A-D), so they never read as the step numbers (fix 3). Sample data: Contoso Shop, plan
+// Sprint 24 Regression (1001), suite Checkout (1002), cases 1101-1106, user story #1042; the other plans' ids are
+// sample ids (1043 and the suites Payments and Sign-in are sample names too). Facts: guide 5.1 (what Sync knowledge reads and writes, Alicia only reads, an ordinary Git repository in
+// your organization, as fresh as the last sync), 5.2 (own licence, 30-day trial), 5.6 (someone presses Sync knowledge;
+// one commit), 5.7-5.8 (Reading knowledge; every synced plan; the plan each case is in).
+import ChatSnippet from './ChatSnippet.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const alt = 'pt-okf-alt';
+
+// ---- moment 1: the plans and their tiles. `to` is the tree row each object travels to in moment 2 -------------------
+type Tile = { label: string; kind: 'case' | 'req' | 'run' | 'bug'; to: string; sub?: string; title?: string };
+// the suites' test cases with their titles (T12, fix 1: fuller plans; 1101-1105 as in the scene's answer and the line,
+// the rest sample titles)
+const cases = (to: (id: string) => string, list: [string, string][]): Tile[] => list.map(([label, title]) => ({ label, title, kind: 'case', to: to(label) }));
+const plans: { name: string; to: string; suite?: { name: string; to: string; open?: boolean; tiles: Tile[] }; tiles: Tile[] }[] = [
+  {
+    name: 'Sprint 24 Regression',
+    to: 'plans/1001',
+    suite: {
+      name: 'Checkout',
+      to: 'suites/1002',
+      open: true,
+      tiles: cases((id) => `cases/${id}`, [
+        ['1101', 'Checkout with saved card'],
+        ['1102', 'Saved card is expired'],
+        ['1103', 'Order total matches cart'],
+        ['1104', 'Remove saved card'],
+        ['1105', 'Checkout as guest with a new card'],
+        ['1106', 'Guest checkout with a new card'],
+      ]),
+    },
+    tiles: [
+      { label: '#1042', sub: 'User story', kind: 'req', to: 'requirements/1042' },
+      { label: 'Run', sub: 'Passed', kind: 'run', to: 'runs' },
+    ],
+  },
+  {
+    name: 'Checkout Smoke',
+    to: 'plans/more',
+    suite: {
+      name: 'Payments',
+      to: 'suites/more',
+      tiles: cases(() => 'cases/more', [
+        ['1201', 'Pay by card'],
+        ['1202', 'Card is declined'],
+        ['1203', 'Apply a discount code'],
+        ['1204', 'Refund an order'],
+      ]),
+    },
+    tiles: [
+      { label: '#1043', sub: 'User story', kind: 'req', to: 'requirements/more' },
+      { label: 'Run', sub: 'Passed', kind: 'run', to: 'runs' },
+    ],
+  },
+  {
+    name: 'Mobile App Release',
+    to: 'plans/more',
+    suite: {
+      name: 'Sign-in',
+      to: 'suites/more',
+      tiles: cases(() => 'cases/more', [
+        ['1301', 'Sign in with email'],
+        ['1302', 'Wrong password is refused'],
+        ['1303', 'Reset the password'],
+        ['1304', 'Sign out'],
+      ]),
+    },
+    tiles: [
+      { label: 'Defect', sub: 'New', kind: 'bug', to: 'bugs' },
+      { label: 'Run', sub: 'Failed', kind: 'run', to: 'runs' },
+    ],
+  },
+];
+
+// ---- moment 2: the repository tree. In moment 3 every file she reads takes a soft light; the files that answer
+// (marked `lit`) take the strong amber (T12, fix 2) ----------------------------------------------------------------------
+type Row = { dir?: string; row?: string; name?: string; note?: string; lit?: boolean; more?: boolean };
+const tree: Row[] = [
+  { dir: 'plans/' },
+  { row: 'plans/1001', name: '1001.md', note: 'Sprint 24 Regression', lit: true },
+  { row: 'plans/more', more: true },
+  { dir: 'suites/' },
+  { row: 'suites/1002', name: '1002.md', note: 'Checkout', lit: true },
+  { row: 'suites/more', more: true },
+  { dir: 'cases/' },
+  ...['1101', '1102', '1103', '1104', '1105', '1106'].map((id) => ({ row: `cases/${id}`, name: `${id}.md`, lit: ['1101', '1103', '1105'].includes(id) })),
+  { row: 'cases/more', more: true },
+  { dir: 'requirements/' },
+  { row: 'requirements/1042', name: '1042.md', note: 'User story', lit: true },
+  { row: 'requirements/more', more: true },
+  { dir: 'runs/', row: 'runs', more: true },
+  { dir: 'bugs/', row: 'bugs', more: true },
+];
+
+// ---- the file: cases/1101.md, the real OKF shape. Each line: [text, kind, pin]; kinds colour the YAML ------------------
+// (resource and the Markdown link are soft-wrapped for the picture, as an editor with word wrap shows them, so that
+// every visual line fits 36 characters: the file reads at 14 px on a phone)
+type Line = [string, string?, number?];
+const file: Line[] = [
+  ['---', 'fence'],
+  ['type: "test-case"', 'kv', 1],
+  ['title: "Checkout with saved card"', 'kv', 2],
+  ['description: "Pays with a saved card at checkout."', 'kv'],
+  ['resource: "https://dev.azure.com/', 'kv', 3],
+  ['  contoso/Contoso%20Shop/', 'wrap'],
+  ['  _workitems/edit/1101"', 'wrap'],
+  ['tags:', 'kv'],
+  ['  - "checkout"', 'kv'],
+  ['status: "stable"', 'kv'],
+  ['pt8n_relations:', 'kv'],
+  ['  - rel: "tests"', 'kv'],
+  ['    target: "requirements/1042"', 'kv', 4],
+  ['---', 'fence'],
+  ['# Checkout with saved card', 'h'],
+  ['## Steps', 'h'],
+  ['1. Open the cart and choose Checkout', 'md'],
+  ['   - Expected: The saved card is selected', 'md'],
+  ['2. Pay with the saved card', 'md'],
+  ['   - Expected: The order confirmation is shown', 'md'],
+  ['## Relations', 'h'],
+  ['- Tests: [Checkout with saved card]', 'md', 5],
+  ['  (/requirements/1042.md)', 'wrap'],
+];
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const paint = ([t, kind]: Line) => {
+  if (kind === 'kv') {
+    const m = t.match(/^(\s*(?:- )?)([\w]+)(:)(.*)$/);
+    if (m) return `${esc(m[1])}<span class="okf-k">${m[2]}</span>${m[3]}<span class="okf-v">${esc(m[4])}</span>`;
+    return `<span class="okf-v">${esc(t)}</span>`;
+  }
+  if (kind === 'wrap') return `<span class="okf-v">${esc(t)}</span>`;
+  return esc(t);
+};
+// the four notes, on the lines they point at (pins 1-4; pin 5 is the Markdown link, drawn with pin 4's line). Shown as
+// the letters A-D (T12, fix 3: numbers read as the three steps).
+const letter = (pin: number) => 'ABCD'[Math.min(pin, 4) - 1];
+const notes = [
+  { pin: 1, h: 'What it is', t: 'type: this file is a test case.' },
+  { pin: 2, h: 'Its title', t: 'the same title as in Azure DevOps.' },
+  { pin: 3, h: 'Where it comes from', t: 'resource links to its work item in Azure DevOps.' },
+  { pin: 4, h: "What it's connected to", t: 'it tests user story #1042; the link leads to that file.' },
+];
+const req: Line[] = [
+  ['---', 'fence'],
+  ['type: "requirement"', 'kv'],
+  ['title: "Checkout with saved card"', 'kv'],
+  ['---', 'fence'],
+  ['# Checkout with saved card', 'h'],
+  ['## Tested by', 'h'],
+  ['- Checkout with saved card (case 1101)', 'md'],
+];
+const lock =
+  '<svg class="okf-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" fill="none"/></svg>';
+const folder =
+  '<svg class="okf-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.2c0-.7.5-1.2 1.2-1.2h3.4l1.5 1.6h5.7c.7 0 1.2.5 1.2 1.2v6.6c0 .7-.5 1.2-1.2 1.2H2.7c-.7 0-1.2-.5-1.2-1.2z"/></svg>';
+const steps = ['Your tests live in many plans', 'Sync knowledge turns them into files', 'Alicia reads all of it'];
+---
+
+<section id="okf" class="pt-section pt-okf" aria-labelledby="pt-okf-h">
+  <div class="pt-container">
+    <div class="okf-head">
+      <h2 id="pt-okf-h" class="pt-display pt-strip-title">Alicia sees your whole project</h2>
+      <p class="okf-lead">
+        Knowledge writes your test plans as plain files in a repository of your own project. Alicia reads all of them,
+        not only the suite you have open.
+      </p>
+    </div>
+
+    {/* the stepper: real buttons (with JavaScript); the pause / replay control plays the scene once more */}
+    <div class="okf-steps" role="group" aria-label="Knowledge in three steps" data-okf-steps>
+      {
+        steps.map((s, i) => (
+          <button type="button" class="okf-step" data-okf-go={i + 1} aria-pressed={i === 2 ? 'true' : 'false'}>
+            <span class="okf-step-n" aria-hidden="true">{i + 1}</span>
+            {s}
+          </button>
+        ))
+      }
+      <button type="button" class="okf-play" data-okf-play data-state="playing" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path class="i-pause" d="M4.5 3h2.2v10H4.5zM9.3 3h2.2v10H9.3z" />
+          <path class="i-play" d="M5 2.8v10.4a.6.6 0 0 0 .9.5l8-5.2a.6.6 0 0 0 0-1l-8-5.2a.6.6 0 0 0-.9.5z" />
+          <path class="i-replay" d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7l1.5.5A3.9 3.9 0 1 0 8 4.1V6L4.8 3.3 8 .6z" />
+        </svg>
+        <span data-okf-play-label>Pause</span>
+      </button>
+    </div>
+
+    <ol id={alt} class="pt-sr">
+      <li>Your tests live in many plans: Sprint 24 Regression, Checkout Smoke and Mobile App Release, each with its test cases, plus the requirements they test, their runs and defects. The suite Alicia has open, Checkout, is only one corner of it.</li>
+      <li>Someone presses Sync knowledge. It reads the plans, suites, test cases, the requirements linked to them, their runs and defects, and writes them as files, in one commit, into the pt8n-alicia-knowledge repository: folders plans, suites, cases, requirements, runs and bugs.</li>
+      <li>Each file is OKF (Open Knowledge Format): plain Markdown, readable by people and by any tool you choose. The file cases/1101.md says what it is (type: test-case), its title (Checkout with saved card), where it comes from (resource: the link to work item 1101 in Azure DevOps), and what it is connected to (pt8n_relations: it tests requirements/1042). Its Relations section links to the requirement's file, requirements/1042.md, which lists the cases that test it.</li>
+      <li>Alicia reads all of it, read-only. Asked "Which tests should we run for the checkout change?", she reads knowledge and answers from every synced plan: run #1101 Checkout with saved card, #1103 Order total matches cart and #1105 Checkout as guest with a new card, all in Sprint 24 Regression, Checkout. She searched 3 synced plans.</li>
+    </ol>
+
+    <div class="okf-stage" data-okf data-step="3" role="img" aria-labelledby={alt}>
+      {/* ---- moment 1: the plans, the caption directly under them ---- */}
+      <div class="okf-m1" data-okf-part="1">
+      <div class="okf-board">
+        {
+          plans.map((p, pi) => (
+            <div class="okf-plan" style={`--p:${pi}`}>
+              <p class="okf-plan-h">
+                <span class="okf-fade">Test plan</span>
+                <b data-to={p.to}>{p.name}</b>
+              </p>
+              {p.suite && (
+                <div class:list={['okf-suite', { 'okf-suite--open': p.suite.open }]}>
+                  <p class="okf-suite-h">
+                    <span class="okf-fade okf-suite-k">Suite</span>
+                    <b data-to={p.suite.to}>{p.suite.name}</b>
+                    {p.suite.open && <span class="okf-open okf-fade">Alicia's open suite</span>}
+                  </p>
+                  <div class="okf-cases">
+                    {p.suite.tiles.map((t) => (
+                      <span class:list={['okf-tile', `okf-tile--${t.kind}`, 'okf-tile--row']} data-to={t.to}>
+                        <span class="okf-id">{t.label}</span>
+                        <span class="okf-tt">{t.title}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div class="okf-tiles">
+                {p.tiles.map((t) => (
+                  <span class:list={['okf-tile', `okf-tile--${t.kind}`]} data-to={t.to}>
+                    {t.label}
+                    {t.sub && <small>{t.sub}</small>}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="okf-cap okf-cap-1"><b>Alicia's open suite</b> is only one corner of it.</p>
+      </div>
+
+      {/* ---- moment 2: the repository, one file open, its notes, the requirement's file ---- */}
+      <p class="okf-cap okf-cap-2" data-okf-part="2">
+        <span class="okf-sync">Sync knowledge</span>
+        Someone presses it. It reads the plans, suites, test cases, the requirements linked to them, their runs and
+        defects, and writes them as files, in one commit.
+      </p>
+      <div class="okf-tree" data-okf-part="2">
+        <p class="okf-repo">
+          <Fragment set:html={folder} />
+          <code>pt8n-alicia-knowledge</code>
+        </p>
+        <p class="okf-okf"><b>OKF (Open Knowledge Format):</b> plain Markdown files, readable by people and by any tool you choose.</p>
+        <p class="okf-ro" data-okf-part="3"><Fragment set:html={lock} /> Alicia: read-only</p>
+        <ul class="okf-rows">
+          {
+            tree.map((r) => (
+              <li
+                class:list={['okf-row', { 'okf-dir': r.dir, 'okf-lit': r.lit, 'okf-more': r.more }]}
+                data-row={r.row}
+              >
+                {r.dir && <span class="okf-dname">{r.dir}</span>}
+                {r.name && <span class="okf-fname">{r.name}</span>}
+                {r.note && <span class="okf-fnote">{r.note}</span>}
+                {r.more && <span class="okf-dots" aria-hidden="true">…</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figure class="okf-file okf-lit-box" data-okf-part="2" data-from="cases/1101">
+        <figcaption class="okf-bar"><code>cases/1101.md</code></figcaption>
+        <pre class="okf-code"><code>{file.map((l) => <span class:list={['okf-l', `okf-l--${l[1] ?? 'md'}`]} data-pin={l[2]}><Fragment set:html={paint(l)} />{l[2] && <i class="okf-pin" aria-hidden="true">{letter(l[2])}</i>}</span>)}</code></pre>
+      </figure>
+      <div class="okf-side" data-okf-part="2">
+        <svg class="okf-leads" viewBox="0 0 76 560" preserveAspectRatio="none" aria-hidden="true">
+          <path class="okf-lead-l" d="M0 88 L76 51" />
+          <path class="okf-lead-l" d="M0 108 L76 111" />
+          <path class="okf-lead-l" d="M0 148 L76 177" />
+          <path class="okf-lead-l" d="M30 308 L76 251" />
+          <path class="okf-rel" d="M0 308 H40 Q52 308 52 320 V388 Q52 400 64 400 H76" />
+          <path class="okf-rel" d="M0 488 H40 Q52 488 52 476 V412 Q52 400 64 400 H76" />
+          <path class="okf-rel okf-rel-lit" d="M0 308 H40 Q52 308 52 320 V388 Q52 400 64 400 H76" />
+          <path class="okf-rel okf-rel-lit" d="M0 488 H40 Q52 488 52 476 V412 Q52 400 64 400 H76" />
+        </svg>
+        <ol class="okf-notes">
+          {
+            notes.map((n) => (
+              <li class={`okf-note okf-note-${n.pin}`}>
+                <i class="okf-pin" aria-hidden="true">{letter(n.pin)}</i>
+                <b>{n.h}</b>
+                <span>{n.t}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <figure class="okf-req okf-lit-box" data-from="requirements/1042">
+          <figcaption class="okf-bar"><code>requirements/1042.md</code></figcaption>
+          <pre class="okf-code"><code>{req.map((l) => <span class:list={['okf-l', `okf-l--${l[1] ?? 'md'}`]}><Fragment set:html={paint(l)} /></span>)}</code></pre>
+        </figure>
+      </div>
+
+      {/* ---- moment 3: the question, Alicia reads, her answer (on phones a caption says it above the lit tree) ---- */}
+      <p class="okf-cap okf-cap-3" data-okf-part="3">
+        <b>Alicia reads all of it.</b> Every file she reads lights up; the files that answer the question light up most.
+      </p>
+      <div class="okf-qa" data-okf-part="3">
+        <ChatSnippet
+          label="Sample conversation: which tests to run for the checkout change"
+          messages={[
+            ['user', 'Which tests should we run for the checkout change?'],
+            ['tool', '📚 Reading knowledge...'],
+          ]}
+        />
+        <span class="okf-arrow" aria-hidden="true"></span>
+        <ChatSnippet
+          label="Alicia's answer, from every synced plan"
+          messages={[
+            [
+              'alicia',
+              [
+                { p: 'I searched **3 synced plans**. Run these, all in *Sprint 24 Regression → Checkout*:' },
+                { ul: ['**#1101** Checkout with saved card', '**#1103** Order total matches cart', '**#1105** Checkout as guest with a new card'] },
+              ],
+            ],
+          ]}
+        />
+      </div>
+    </div>
+
+    {/* phones with JavaScript: the steps are tabs; this button goes to the next one (okf.ts writes its label) */}
+    <p class="okf-next-row" data-okf-next-row hidden>
+      <button type="button" class="okf-next" data-okf-next>
+        <span data-okf-next-label>Next: Sync knowledge turns them into files</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </p>
+
+    <p class="okf-facts">
+      <span>Alicia only reads it.</span>
+      <span>It stays in your Azure DevOps organization, as an ordinary Git repository.</span>
+      <span>As fresh as your last sync.</span>
+      <span>Knowledge has its own licence, with a free 30-day trial.</span>
+      <a class="pt-more" href={`${base}/guide/05-knowledge/`}>Knowledge in the guide <span aria-hidden="true">→</span></a>
+    </p>
+  </div>
+</section>
+
+<script>
+  import { initOkf } from './okf';
+  initOkf();
+</script>

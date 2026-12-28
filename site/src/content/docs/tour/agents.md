@@ -1,6 +1,6 @@
 ---
 title: AI agents run your tests
-description: AI agents perform your Power Testmation test cases in a real browser on runners you host, and report every step, the verdict and a screenshot.
+description: AI agents perform your PT8N test cases in a real browser on runners you host, and report every step, the verdict and a screenshot.
 ---
 
 AI agents perform your test cases in a real browser, step by step, like a tester would. You don't write a script: the agent reads the test case's steps and does them.

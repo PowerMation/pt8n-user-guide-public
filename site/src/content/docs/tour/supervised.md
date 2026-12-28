@@ -1,6 +1,6 @@
 ---
 title: Supervised sessions
-description: Tell a Power Testmation AI agent in plain words what to do, steer it turn by turn, and save the session as a new test case.
+description: Tell a PT8N AI agent in plain words what to do, steer it turn by turn, and save the session as a new test case.
 ---
 
 A supervised session is a conversation with an AI agent while it works. You tell it in plain words what to do, watch it in a real browser, and steer it turn by turn. When it got it right, you save the session as a test case.

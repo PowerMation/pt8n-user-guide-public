@@ -5,7 +5,7 @@
 **Guide sections:** 3.7, 4.1, 4.3, 4.4
 
 **Before you start:**
-- A runner is connected to **PT8N Test**. Ours is called **Inquill**.
+- A runner is connected to **MyFirstProject**. Ours is called **Mars**.
 - The agent **Website tester** exists (example 01).
 - The test cases use `${environment.BaseUrl}` (examples 03 and 04), and the **Website** environment sets it to `https://powert8n.com`.
 
@@ -13,9 +13,9 @@
 
 ### 1. Check the runner
 
-**Power Testmation** > **Runners** shows Inquill as **Connected**. The licence line counts the runner slots the organisation uses across all its projects.
+**Power Testmation** > **Runners** shows Mars as **Connected**. The licence line counts the runner slots the organisation uses across all its projects.
 
-![Runners: Inquill, Connected](img/09a-runner-connected.jpg)
+![Runners: Mars, Connected](img/09a-runner-connected.jpg)
 
 ### 2. Pick the plan's environment
 
@@ -23,23 +23,23 @@ As in example 08, a plan needs an environment before you can run anything. On an
 
 ### 3. Run one test case
 
-In **Home and navigation**, open **⋯** on #15495 *Verify main navigation links open successfully*. The agent's name is now on the menu: **Website tester** > **Run in [Env: Website]**.
+In **Home and navigation**, open **⋯** on #15586 *Verify that the Home, Product, and Contact navigation links open successfully*. The agent's name is now on the menu: **Website tester** > **Run in [Env: Website]**.
 
 ![The test case menu: Website tester > Run in [Env: Website]](img/09b-agent-menu.jpg)
 
-The **Live runs** dock opens. Inquill takes the run, and each step appears as the agent takes it. Step 1 opens `${environment.BaseUrl}`; the dock shows the variable's name, not its value.
+The **Live runs** dock opens. Mars takes the run, and each step appears as the agent takes it. When a step opens `${environment.BaseUrl}`, the dock shows the variable's name (`«BaseUrl»`), not its value.
 
-![Running on Inquill: goto BaseUrl, read the page, click](img/09c-running.jpg)
+![Running on Mars: read the page, click the menu links](img/09c-running.jpg)
 
-About a minute later the verdict is in: **PASSED**, with the agent's own sentence, "Successfully navigated to the Home, Product, and Contact pages using the main navigation links." The suite's report counts it as an **Autonomous** run.
+When it ends, the verdict is in: **PASSED**, with the agent's own sentence, "Home, Product, and Contact main navigation links were opened successfully. The Contact destination rendered its intended page…". The suite's report counts it as an **Autonomous** run. A step can show a cross (here a "wait for element to disappear" that timed out) in a run that still passes: the verdict is the agent's judgement of the whole test.
 
-![Verdict PASSED, Ran on Inquill](img/09d-passed.jpg)
+![Verdict PASSED, Ran on Mars](img/09d-passed.jpg)
 
 ### 4. Read the result
 
-**View results** opens the full result: run 15515, the total time (58.9 s, from submit to verdict) next to the time on the runner (38.8 s), the agent's sentence and its 9 steps.
+**View results** opens the full result: run 15608, the total time (from submit to verdict) next to the time on the runner, the agent's sentence and its 12 steps.
 
-![Test execution results: run 15515, times, the agent's sentence and steps](img/09e-results.jpg)
+![Test execution results: run 15608, times, the agent's sentence and steps](img/09e-results.jpg)
 
 Further down: the run evidence for support, and a screenshot of the page where the run ended (the Contact page, the last link in the menu).
 
@@ -51,20 +51,24 @@ The run is saved with the test case. **View runs history** lists it, and you can
 
 > Run the Legal pages suite in the Website environment with the Website tester agent.
 
-Alicia reads the suite, the environments and the agents, and starts the run. **Legal pages** has one test case since example 05 moved the footer case out.
+Alicia reads the suite, the environments and the agents, and starts the runs. **Legal pages** has three test cases since example 05 moved the footer case out, so she launches three runs; the runner takes them one at a time, and the others wait.
 
-![Alicia: Execution started, suite Legal pages, environment Website; the dock follows the run](img/09g-alicia-runs-suite.jpg)
+![Alicia reads the suite, the environments and the agents, then: Execution started, suite Legal pages](img/09g-alicia-runs-suite.jpg)
 
-The agent opened the site, clicked **Legal**, went back, and clicked **Privacy Policy**:
+For #15590 the agent clicked **Legal**, went back, and clicked **Privacy Policy**:
 
-![#15498 PASSED: the Legal and Privacy links in the footer go to their pages](img/09h-suite-run-passed.jpg)
+![#15590 PASSED: the Legal and Privacy links in the footer go to their pages](img/09h-suite-run-passed.jpg)
+
+The other two, #15591 (footer links on the Legal and Privacy pages) and #15588 (the price), passed too.
 
 ## What you get
 
 | Test case | How it was started | Verdict |
 |---|---|---|
-| #15495 Verify main navigation links open successfully | Test case menu | PASSED (run 15515) |
-| #15498 Verify Legal and Privacy footer links open the correct pages | Alicia, whole suite | PASSED |
+| #15586 Verify that the Home, Product, and Contact navigation links open successfully | Test case menu | PASSED (run 15608) |
+| #15590 Verify Legal and Privacy links open the correct pages | Alicia, whole suite | PASSED |
+| #15591 Verify legal-page footer links are valid and navigable | Alicia, whole suite | PASSED |
+| #15588 Verify the pricing section displays the price per user per month | Alicia, whole suite | PASSED |
 
 ## Tips
 

@@ -1,0 +1,20 @@
+---
+// A compact, already-answered piece of the Alicia chat (the same markup and CSS as AliciaChat: the product's own
+// message cards), for chapter 4's real-life cases. Static text, no window chrome, no input.
+// messages: [kind, content]; kind 'user' | 'tool' | 'alicia' (content: the block list, as in alicia-demo.mjs).
+import { message } from './alicia-render.mjs';
+import './alicia-chat.css';
+
+interface Props {
+  messages: [string, unknown][];
+  label: string;
+}
+const { messages, label } = Astro.props;
+const html = messages.map(([kind, content]) => message(kind, content as never)).join('');
+---
+
+<div class="ac ac--snippet not-content">
+  <div class="ac-win ac-win--snippet" role="group" aria-label={label}>
+    <div class="ac-hist ac-hist--snippet"><Fragment set:html={html} /></div>
+  </div>
+</div>

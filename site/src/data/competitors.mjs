@@ -3,7 +3,7 @@
 export const checked = 'December 2026';
 
 export const products = [
-  { name: 'Power Testmation', vendor: 'PowerMation Labs', ours: true },
+  { name: 'PT8N', vendor: 'PowerMation Labs', ours: true },
   { name: 'Azure Test Plans', vendor: 'Microsoft' },
   { name: 'TestRail', vendor: 'Sembi (Idera)' },
   { name: 'Testmo', vendor: 'Sembi (Idera)' },
@@ -93,7 +93,7 @@ export const pricing = [
   {
     label: 'Price',
     cells: [
-      'Per user; testers need only Azure DevOps Basic',
+      '$45 per user per month; testers need only Azure DevOps Basic ($6)',
       '$52 per user per month (Basic + Test Plans)',
       '$22 to $78 per user per month, billed yearly',
       '$59 a month for 5 users, up to $599 for 25',

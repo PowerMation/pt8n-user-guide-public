@@ -1,0 +1,133 @@
+---
+// The Playwright export's proof (v10, owner: the value is the project's structure and its agent harness, not the
+// empty files; and the harness is not Claude-only). An editor-like window that
+// opens on the harness as a concept: the way in (npm run agent: choose your coding agent, as Alicia's export message
+// says, examples/11 img 11a), then plan → write → check and what each stage reads; the project's structure beside it
+// (examples/11 README lines 43–62). Clicking a file shows it: a test
+// file shows the placeholder exactly as the export writes it (examples/11 lines 68–71, with the chat's sample test
+// case), the others are described in the guide's words, their bodies drawn as schematic bars, never invented text.
+import Window from './Window.astro';
+
+const p = 'pt-xp';
+const specs = [
+  [1101, 'Checkout with saved card'],
+  [1102, 'Saved card is expired'],
+  [1103, 'Order total matches cart'],
+] as const;
+// [key, label, indent, kind, guide line]
+const others: Record<string, { name: string; line: string; items?: string[]; bars?: number[] }> = {
+  scope: { name: 'test-plan/scope.json', line: 'What was exported: the plan, suite and folder of each test case, and whether it has steps.', bars: [52, 74, 40, 66, 58] }, // guide 6.4:73
+  src: { name: 'src/', line: 'The project’s own code for your tests:', items: ['Azure DevOps client', 'page objects', 'helpers', 'fixtures'] }, // examples/11:54
+  tools: { name: 'tools/', line: 'Tools the agents use:', items: ['agent config generator', 'Knowledge reader', 'env-keys'] }, // examples/11:55
+  // examples/11:56–57 and the export message (11a): .claude/ is the setup for one of the agents you can choose
+  claude: { name: '.claude/', line: 'Commands (/t8n-*) and skills for Claude Code, one of the coding agents you can choose (Claude, Cursor, Codex, etc.).', items: ['/t8n-*', 'skills', 'CLAUDE.md'] },
+  pipeline: { name: 'azure-pipelines.yml', line: 'Runs the tests in Azure Pipelines and publishes the results to the run’s Tests tab, even when tests fail. It uses the pipeline’s own access token, so it needs no PAT.', bars: [62, 38, 54, 30, 70, 46] }, // guide 6.4:75
+  readme: { name: 'README.md', line: 'How to set it up and run it, the coding agents’ commands, and the list of exported test cases.', bars: [44, 80, 72, 36, 66, 58] }, // guide 6.4:76, 84
+};
+const tabId = (k: string) => `${p}-tab-${k}`;
+const paneId = (k: string) => `${p}-pane-${k}`;
+const fileIcon = '<svg class="pt-xp-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13" /></svg>';
+const dirIcon = '<svg class="pt-xp-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.5l1.5 1.5h7v8.5h-13z" /></svg>';
+const sparkIcon = '<svg class="pt-xp-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v4 M8 10.5v4 M1.5 8h4 M10.5 8h4 M3.6 3.6l2.3 2.3 M10.1 10.1l2.3 2.3 M12.4 3.6l-2.3 2.3 M5.9 10.1l-2.3 2.3" /></svg>';
+const iconOf = (r: { dir?: boolean; spark?: boolean }) => (r.spark ? sparkIcon : r.dir ? dirIcon : fileIcon);
+// the tree, in the order the example lists it; `tab` rows open a pane
+const tree: { key?: string; name: string; dir?: boolean; indent?: boolean; spark?: boolean }[] = [
+  { key: 'harness', name: 'agent harness', spark: true },
+  { key: 'claude', name: '.claude/', dir: true },
+  { name: 'CLAUDE.md' },
+  { key: 'src', name: 'src/', dir: true },
+  { name: 'tests/', dir: true },
+  ...specs.map(([id]) => ({ key: `tm${id}`, name: `TM-${id}.spec.ts`, indent: true })),
+  { key: 'scope', name: 'test-plan/scope.json' },
+  { key: 'tools', name: 'tools/', dir: true },
+  { key: 'pipeline', name: 'azure-pipelines.yml' },
+  { key: 'readme', name: 'README.md' },
+];
+const stages = [
+  // guide 6.4:74, 81 and 6.5:95, 100
+  ['plan', 'Reads the test case’s steps and expected results from Azure DevOps, and Knowledge offline (npm run knowledge -- pull). Shows you the plan and asks for your approval.'],
+  // guide 6.4:82
+  ['write', 'Writes tests/TM-<id>.spec.ts from that plan.'],
+  // guide 6.4:74, 82
+  ['check', 'Checks it against the plan’s acceptance criteria.'],
+];
+---
+
+<Window label="playwright-project" class="pt-export-window">
+  <div class="pt-xp pt-export-card" data-pt-xp>
+    <div class="pt-xp-tree" role="tablist" aria-orientation="vertical" aria-label="Files in playwright-project">
+      {tree.map((r) =>
+        r.key ? (
+          <button type="button" role="tab" class:list={['pt-xp-file', r.indent && 'pt-xp-in']} id={tabId(r.key)} aria-controls={paneId(r.key)} aria-selected={r.key === 'harness' ? 'true' : 'false'} tabindex={r.key === 'harness' ? 0 : -1}>
+            <Fragment set:html={iconOf(r)} />
+            {r.indent && <span class="pt-sr">tests/</span>}
+            {r.name}
+          </button>
+        ) : (
+          <span class:list={['pt-xp-dir', r.indent && 'pt-xp-in']} aria-hidden="true">
+            <Fragment set:html={iconOf(r)} />
+            {r.name}
+          </span>
+        )
+      )}
+    </div>
+    <div class="pt-xp-panes">
+      <div class="pt-xp-pane pt-xp-harness" role="tabpanel" id={paneId('harness')} aria-labelledby={tabId('harness')}>
+        <p class="pt-xp-path"><span class="pt-xp-chip">agent harness</span></p>
+        <p class="pt-xp-way">
+          <code class="pt-xp-cmd">npm run agent</code>
+          <span>Choose your coding agent (Claude, Cursor, Codex, etc.).</span>
+        </p>
+        <ol class="pt-xp-stages">
+          {
+            stages.map(([s, t]) => (
+              <li>
+                <span class="pt-xp-stage">{s}</span>
+                <span class="pt-xp-what">{t}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="pt-xp-run">
+          <span>Then ask your agent to turn each placeholder into a real test; with Claude Code, for example:</span>
+          <code class="pt-xp-cmd">/t8n-pipeline TM-1101</code>
+        </p>
+      </div>
+      {
+        specs.map(([id, title]) => (
+            <div class="pt-xp-pane" role="tabpanel" id={paneId(`tm${id}`)} aria-labelledby={tabId(`tm${id}`)} hidden>
+              <p class="pt-xp-path">
+                <span>tests/TM-{id}.spec.ts</span>
+                <span class="pt-xp-chip pt-xp-chip--quiet">placeholder · skipped until written</span>
+              </p>
+              {/* the placeholder as the export writes it: examples/11-playwright-export/README.md lines 68–71 */}
+              <pre class="pt-xp-code"><code><span class="pt-xp-l">{`test.fixme('${title}', { tag: '@TM:${id}' }, async ({ page }) => {`}</span><span class="pt-xp-l pt-xp-c">{`  // TODO: Implement test case TM:${id}. Either command prints its steps and expected results:`}</span><span class="pt-xp-l pt-xp-c">{`  //   npm run knowledge -- case ${id}     (offline, from the knowledge bundle in .knowledge/)`}</span><span class="pt-xp-l pt-xp-c">{`  //   npm run ado -- get-test-case ${id}  (from Azure DevOps, with the credential in .env)`}</span><span class="pt-xp-l">{'});'}</span></code></pre>
+              <p class="pt-xp-line">
+                Tagged with its plan, suite and test case, so results go back to the right test case. You and the agents write
+                it; until then <code>npm test</code> reports it as skipped, never as passed.
+              </p>
+              <p class="pt-xp-term"><span aria-hidden="true">$ </span>npm test <span class="pt-xp-c"># every test; placeholders show as skipped</span></p>
+            </div>
+          ))
+      }
+      {
+        Object.entries(others).map(([k, f]) => (
+            <div class="pt-xp-pane" role="tabpanel" id={paneId(k)} aria-labelledby={tabId(k)} hidden>
+              <p class="pt-xp-path"><span>{f.name}</span></p>
+              {f.bars && (
+                <div class="pt-xp-bars" aria-hidden="true">
+                  {f.bars.map((w) => <i style={`--w:${w}%`} />)}
+                </div>
+              )}
+              <p class="pt-xp-line">{f.line}</p>
+              {f.items && (
+                <ul class="pt-xp-items">
+                  {f.items.map((i) => <li>{i}</li>)}
+                </ul>
+              )}
+            </div>
+          ))
+      }
+    </div>
+  </div>
+</Window>

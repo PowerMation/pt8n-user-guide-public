@@ -7,7 +7,7 @@ const names = ['Azure Test Plans', 'TestRail', 'Testmo', 'Zephyr', 'Xray', 'qTes
 <a class="strip not-content" href={`${base}/compare/`}>
   <span class="badge">Compare</span>
   <span class="body">
-    <strong>How does Power Testmation stack up?</strong>
+    <strong>How does PT8N stack up?</strong>
     <span class="names">Side by side with {names.join(', ')}: features and price.</span>
   </span>
   <span class="arrow" aria-hidden="true">→</span>
@@ -19,27 +19,26 @@ const names = ['Azure Test Plans', 'TestRail', 'Testmo', 'Zephyr', 'Xray', 'qTes
     align-items: center;
     gap: 1rem;
     margin-block: 2.5rem;
-    padding: 0.9rem 1.25rem;
-    border-radius: var(--pt-radius);
-    border: 1px solid transparent;
-    background:
-      linear-gradient(var(--sl-color-bg), var(--sl-color-bg)) padding-box,
-      linear-gradient(90deg, var(--pt-primary), var(--pt-cyan) 55%, var(--pt-secondary)) border-box;
-    box-shadow: 0 0 24px hsl(230 80% 55% / 0.15);
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    border: 1px solid var(--pt-line);
+    background: var(--pt-surface);
     text-decoration: none;
-    color: var(--sl-color-white);
-    transition: box-shadow 0.2s, transform 0.2s;
+    color: var(--pt-ink);
+    transition:
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .strip:hover {
-    box-shadow: 0 0 32px hsl(230 80% 55% / 0.3);
+    box-shadow: var(--pt-lift);
     transform: translateY(-1px);
   }
   .badge {
     flex: none;
     padding: 0.25rem 0.7rem;
     border-radius: 999px;
-    background: var(--pt-gradient);
-    color: #fff;
+    background: var(--pt-purple);
+    color: var(--pt-on-purple);
     font-size: var(--sl-text-xs);
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -56,11 +55,11 @@ const names = ['Azure Test Plans', 'TestRail', 'Testmo', 'Zephyr', 'Xray', 'qTes
   }
   .names {
     font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-2);
+    color: var(--pt-ink-2);
   }
   .arrow {
     font-size: 1.4rem;
-    color: var(--sl-color-accent);
+    color: var(--pt-purple-text);
   }
   @media (max-width: 40rem) {
     .strip {

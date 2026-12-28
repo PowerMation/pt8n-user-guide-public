@@ -20,15 +20,17 @@ Choose **Start session**.
 
 ### 2. Steer the agent when it gets stuck
 
-The agent opened the site, went to the **Product** page and found the **Starter** card, but then kept working without answering. After about two minutes we chose **Interrupt**. The turn stops, and the agent waits for your next message:
+This time the agent didn't get stuck. It opened the site, clicked **Product** (one wait timed out, and it carried on), found the "Simple, Transparent Pricing" section, and answered by itself: the **Starter** plan shows **$45** crossed out and a special-offer price of **$0** per user per month. The turn ends, and the agent waits for your next message:
 
-![Turn 1 interrupted after 5 steps; your turn](img/10b-interrupted.jpg)
+![Turn 1 completed after 7 steps; your turn](img/10b-interrupted.jpg)
 
-We told it exactly where to look:
+(The screenshots of turns 1 and 2 are from a later session with the same messages, which we ended without saving. In it, turn 1 took 7 steps and no wait timed out. The save in step 3 is from the first session.)
+
+When an agent keeps working without answering, choose **Interrupt**: the turn stops and it waits for you. Then tell it exactly where to look. We sent the precise question anyway, so the saved test case reads both prices:
 
 > You are on the Product page. Read the price shown in the Starter plan card and tell me the old price and the current price per user per month.
 
-Its first attempts to read the price element timed out, so it read the page's structure instead. It answered: old price **$45**, current price **$0** per user per month. That matches the site.
+It answered: old price **$45**, current price **$0** per user per month. That matches the site.
 
 ![Turn 2: the agent's answer and the screenshot it ended on](img/10c-turn2-answer.jpg)
 
@@ -36,31 +38,31 @@ Its first attempts to read the price element timed out, so it read the page's st
 
 Choose **Save**. In **Save the session**, keep **A new test case**, pick the test plan **PT8N website** and the static suite **Pricing**, and choose **Save**. The replay is recorded under the session's environment.
 
-The agent writes the session up as a test case. A minute later:
+The agent writes the session up as a test case, and it is saved with its replay:
 
-![Saved as test case #15518 "Verify Starter Plan Pricing on Product Page" in Pricing, with its steps](img/10d-saved.jpg)
+![Saved as test case #15615 "Verify Power Testmation Starter pricing" in Pricing, with its steps](img/10d-saved.jpg)
 
-Test case **#15518** has four steps, each with its expected result:
+Test case **#15615** has four steps, each with its expected result:
 
-1. Navigate to the product page. *The product page should be displayed.*
-2. Locate the "Starter" plan card. *The "Starter" plan card should be visible.*
-3. Read the old price from the "Starter" plan card. *The old price should be "$45".*
-4. Read the current price from the "Starter" plan card. *The current price should be "$0".*
+1. Open «BaseUrl». *The Power Testmation website home page is displayed.*
+2. Select the Product link in the top navigation. *The Product page opens, showing the Power Testmation product details.*
+3. Scroll to the "Simple, Transparent Pricing" section. *The Starter plan card is visible.*
+4. Read the price in the Starter plan card. *The old price is shown as $45 per user/month, and the current special-offer price is shown as $0 per user/month.*
 
 ## What you get
 
 | Item | Result |
 |---|---|
-| New test case | #15518 Verify Starter Plan Pricing on Product Page |
-| Suite | PT8N website > Pricing (#15474), no longer empty |
+| New test case | #15615 Verify Power Testmation Starter pricing |
+| Suite | PT8N website > Pricing (#15564), no longer empty |
 | Replay | Recorded under the Website environment (revision 1) |
 
 ## Tips
 
 - Keep the first message short and concrete. When the agent works for a long time without answering, **Interrupt** and tell it exactly what to read or click.
 - The saved steps describe what the agent did. Read them before you rely on the test case.
-- The new test case is not linked to a user story. Ask Alicia to link it, for example "Link test case 15518 to user story 15457" (example 05).
-- Step 1 says "Navigate to the product page" with no address. Before an agent runs it alone (example 09), add `Open ${environment.BaseUrl}` as the first step (example 07).
+- The new test case is not linked to a user story. Ask Alicia to link it, for example "Link test case 15615 to user story 15547" (example 05).
+- Here step 1 already opens the site's address (`«BaseUrl»`, the environment's value). If a saved step 1 has no address, add `Open ${environment.BaseUrl}` before an agent runs it alone (example 09).
 
 ---
 

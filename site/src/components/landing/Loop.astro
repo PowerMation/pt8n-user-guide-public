@@ -1,0 +1,30 @@
+---
+// "How it works" (#how): the original five steps from main, text only. v12: a closed disclosure in Start here (Lower.astro).
+// Step 5 is corrected (owner): the export leads with its agent harness, and any coding agent, not one.
+const steps: [string, string][] = [
+  ['Install', 'PT8N from the Visual Studio Marketplace. An organization admin does this once, and a 30-day trial starts.'],
+  ['Create a test plan', "in the new Power Testmation group in your project's menu."],
+  ['Ask Alicia', 'to write test cases from a user story. Review her drafts, change what you want, and let her create them.'],
+  ['Run them', 'by hand, or let an AI agent run them on a runner and watch it live. Or steer an agent yourself in a %supervised session% and save it as a new test case.'],
+  ['Export', 'the plan to Playwright when you want the tests as code: you get a project with a specialised agent harness, and you finish them in any IDE with the coding agent you choose (Claude, Cursor, Codex, etc.).'],
+];
+// his bold phrase inside step 4 (%…%)
+const parts = (t: string) => t.split('%').map((p, i) => [p, i % 2 === 1] as const);
+---
+
+<details id="how" class="pt-go-detail">
+  <summary>How it works</summary>
+  <ol class="pt-steps">
+    {
+      steps.map(([lead, rest], i) => (
+        <li>
+          <span class="pt-step-n" aria-hidden="true">{i + 1}</span>
+          <p>
+            <strong>{lead}</strong>{' '}
+            {parts(rest).map(([p, bold]) => (bold ? <strong>{p}</strong> : p))}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</details>

@@ -1,0 +1,112 @@
+---
+// Starlight Hero override. Only the home page (index.mdx) has `hero` front matter, so this renders the landing hero
+// there; any other page with a hero still gets Starlight's own.
+//
+// v14 (artboard 04, "stage + line", with the requested corrections S9, S10 and the marker underline): a dark purple
+// stage. The centred headline (white; "inside Azure DevOps" carries the amber marker underline, drawn left to right on
+// load), the one-sentence lead and the two actions; then the stage: the real-looking Alicia panel in the middle
+// (AliciaChat.astro), playing its conversation once; on the left the whole 3D mark at about 200 px (from 1100 px; flat
+// mark without WebGL or under reduced motion; it follows the mouse, decorative, S13) and the user story she works on; on the right her four drafts, which go from Draft to Created
+// with the conversation (alicia-chat.ts writes data-stage on the stage box). The cards and the story are sample data from
+// src/data/alicia-demo.mjs. Under the stage: the honesty line (once on the page) and the quiet line of facts.
+import Default from '@astrojs/starlight/components/Hero.astro';
+import './landing.css';
+import AliciaChat from './AliciaChat.astro';
+import { MARKETPLACE } from './links.mjs';
+import { turns } from '../../data/alicia-demo.mjs';
+import markUrl from '../../assets/logo-pt8n.svg?url';
+import boltUrl from './logo3d/bolt.svg?url';
+
+const { id } = Astro.locals.starlightRoute;
+const isHome = id === '' || id === 'index';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const brand = import.meta.env.PT_BRAND === 'bolt' ? 'bolt' : 'pt8n';
+
+// the drafts (turn "write-drafts"), the one left out ("Leave test 3 out") and the ids they get ("write-create")
+const strip = (s: string) => s.replace(/\*\*|\*/g, '');
+type Block = { ol?: (string | string[])[]; ul?: (string | string[])[] };
+const blocksOf = (tid: string) => (turns[tid].steps.find((s: { alicia?: Block[] }) => s.alicia) as { alicia: Block[] }).alicia;
+const draftTitles = (blocksOf('write-drafts').find((b) => b.ol)!.ol as string[][]).map((it) => strip(it[0]));
+const createdLines = (blocksOf('write-create').find((b) => b.ul)!.ul as string[]).map(strip);
+const drafts = draftTitles.map((title) => {
+  const hit = createdLines.find((l) => l.endsWith(title));
+  return { title, id: hit ? hit.split(' ')[0] : null };
+});
+// the quiet line of facts under the stage (brief v12): ordinary work items, Basic access, the trial (guide 1.1, 1.2, 1.4)
+const facts = ['Ordinary Azure DevOps work items', 'Only Basic access, not the Azure Test Plans licence', '30-day free trial'];
+---
+
+{
+  isHome ? (
+    <section class="pt-landing pt-hero" aria-labelledby="_top">
+      <script is:inline>document.documentElement.classList.add('pt-js');</script>
+      <div class="pt-container pt-hero-top">
+        <h1 id="_top" data-page-title class="pt-display pt-hero-title">
+          <span class="pt-l pt-l1">Your AI tester,</span>{' '}
+          <span class="pt-l pt-l2">
+            <span class="pt-ul pt-ul-hero">inside Azure DevOps</span>
+          </span>
+        </h1>
+        {/* v13 (F5): one benefit sentence; the one place "Power Testmation" is spelled out */}
+        <p class="pt-lead">
+          With PT8N (Power Testmation), Alicia turns a user story into test cases you approve, and AI agents run them
+          on runners you host.
+        </p>
+        <div class="pt-actions">
+          <a class="pt-btn pt-btn-primary" href={MARKETPLACE}>
+            Get it on the Marketplace
+          </a>
+          <a class="pt-btn pt-btn-ghost" href={`${base}/guide/01-getting-started/`}>
+            Read the user guide
+          </a>
+        </div>
+      </div>
+      <div class="pt-stage-wrap" data-pt-stage data-stage="created">
+        <div class="pt-container pt-stage">
+          <div class="pt-stage-l">
+            {/* the 3D mark, whole, about 200 px (mount.ts, from 1100 px); it follows the mouse; decorative; until it
+                mounts, and without WebGL or with reduced motion, the flat mark */}
+            <div class:list={['pt-logo', 'pt-logo--hero', `pt-logo--${brand}`]} data-pt-logo3d data-mark={brand} aria-hidden="true">
+              <img src={brand === 'bolt' ? boltUrl : markUrl} alt="" width="204" height="204" />
+            </div>
+            <div class="pt-story" aria-hidden="true">
+              <small>User story #1048</small>
+              <b>Pay with a gift card</b>
+            </div>
+          </div>
+          <div class="pt-stage-chat" id="demo">
+            <AliciaChat />
+          </div>
+          {/* her drafts, following the conversation (decorative: the conversation says it in words). T12: on arrival the
+              four places wait, empty (fix 7: the right column is never blank); the draft she is asked to leave out stays,
+              struck through, with a "Left out" tag (fix 6: no hole between the cards) */}
+          <div class="pt-drafts-col" aria-hidden="true">
+            <p class="pt-drafts-h">Her drafts</p>
+            <ul class="pt-drafts">
+              {
+                drafts.map((d, i) => (
+                  <li class:list={['pt-draft', { 'is-out': !d.id }]} style={`--i:${i}`}>
+                    <b>{d.title}</b>
+                    <span class="pt-st">
+                      <span class="pt-st-d">Draft</span>
+                      {d.id ? <span class="pt-st-c">Created {d.id}</span> : <span class="pt-st-out">Left out</span>}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pt-container pt-hero-foot">
+        <p class="ac-honest">A scripted demo with sample data. Alicia's real answers depend on your project.</p>
+        <ul class="pt-hero-facts" aria-label="In short">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
+    </section>
+  ) : (
+    <Default />
+  )
+}
+

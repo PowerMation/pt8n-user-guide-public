@@ -1,0 +1,27 @@
+---
+// The home page body, rendered from index.mdx under the hero (src/components/landing/Hero.astro).
+// The default slot is NOT rendered: index.mdx puts a plain Markdown summary there for the page's Markdown export
+// (dist/index.md, written by starlight-page-actions from the MDX source).
+// v14 (artboard 04): after the hero, the amber line "From a story to PASSED" (Line.astro), the Knowledge scene (S12,
+// Okf.astro), the explorer of the six topics (Middle.astro), then the films, Start here and the close (Lower.astro).
+// The display face (Figtree) is site-wide (astro.config.mjs customCss); the Head override preloads it here.
+import './landing.css';
+import Wayfinder from './Wayfinder.astro';
+import Line from './Line.astro';
+import Okf from './Okf.astro';
+import Middle from './Middle.astro';
+import Lower from './Lower.astro';
+---
+
+<div class="pt-landing not-content">
+  <Wayfinder />
+  <Line />
+  <Okf />
+  <Middle />
+  <Lower />
+</div>
+
+<script>
+  import { initLanding } from './landing';
+  initLanding();
+</script>

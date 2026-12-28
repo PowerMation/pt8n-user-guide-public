@@ -1,0 +1,20 @@
+---
+// The home page's slim footer (rendered by PageFrame.astro, outside <main>).
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<footer class="pt-landing pt-footer pt-site-footer">
+  <div class="pt-container pt-footer-inner">
+    <p>
+      {/* v13 (F9): the one line that explains the names: the company, and the Marketplace listing and its publisher */}
+      <span>© 2026 PowerMation Labs. On the Visual Studio Marketplace, PT8N is listed as AI Test Case Copilot, publisher hu-it.</span>
+      <a href="mailto:sales@powert8n.com">sales@powert8n.com</a>
+    </p>
+    <nav aria-label="Footer">
+      <a href={`${base}/guide/01-getting-started/`}>User guide</a>
+      <a href={`${base}/whats-new/`}>Changelog</a>
+      <a href={`${base}/compare/`}>Compare</a>
+      <a href={`${base}/videos/`}>Videos</a>
+    </nav>
+  </div>
+</footer>

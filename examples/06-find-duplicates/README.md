@@ -4,7 +4,7 @@
 
 **Guide sections:** 3.5, 5.7
 
-**Before you start:** the **Environments** suite in **PT8N extension** has the four test cases from example 04 (15500 to 15503), and the project is synced to Knowledge.
+**Before you start:** the **Environments** suite in **PT8N extension** has the six test cases from example 04 (15592 to 15597), and the project is synced to Knowledge.
 
 ## Steps
 
@@ -12,19 +12,21 @@
 
 To show the review in step 2 we need a duplicate pair, so we asked for a test case that example 04 already covers, in different words:
 
-> Write one test case in the Environments suite for user story 15446: a tester adds a new variable called Browser with the values Chrome and Edge, and checks that both values are listed under it.
+> Write one test case in the Environments suite for user story 15536: a tester adds a new variable called Browser (guide) with the values Chrome and Edge, and checks that both values are listed under it.
 
-Alicia reads Knowledge first, and finds #15502 before she drafts anything:
+(Our project already had a variable called Browser, so the examples use **Browser (guide)**.)
 
-![Phase 1: a possible existing case, #15502 Create a variable with one or more values. Update it, or create a separate test case anyway?](img/06a-knowledge-finds-15502.jpg)
+Alicia's scope analysis came first. At that moment her Knowledge check couldn't run ("the knowledge consultation token was unavailable"), so she found nothing. We approved the analysis ("Yes, I approve. Draft the test case."). Before drafting, she read Knowledge again, and this time she found #15593:
 
-In a real project you would choose **update #15502** here. We answered "Create a separate test case anyway, and go ahead with the analysis." Alicia ran her coverage analysis, said again that the requirement is already covered, and drafted one test case:
+![A potentially overlapping test case exists: #15593 Create a variable with multiple values. Adapt it, or draft a separate test case anyway?](img/06a-knowledge-finds-15502.jpg)
 
-![The draft: Create Browser variable with Chrome and Edge values](img/06b-draft-created-anyway.jpg)
+In a real project you would choose **adapt #15593** here. We answered "Yes, create it.", and she drafted a separate test case:
 
-We said "Yes, create it." She created **#15505** in **Environments** and linked it to story 15446:
+![The draft: Add Browser variable with Chrome and Edge values](img/06b-draft-created-anyway.jpg)
 
-![Test case created: #15505, linked to #15446](img/06c-created-15505.jpg)
+We said "Yes, create it." Her last check before saving stopped once more and named #15593 and #15594, so we answered "Create the new test case anyway." She created **#15599** in **Environments** and linked it to story 15536:
+
+![Test case created: #15599, linked to #15536](img/06c-created-15505.jpg)
 
 ### 2. Check the suite for duplicates
 
@@ -34,32 +36,32 @@ Alicia asks her three questions:
 
 ![Duplicate review setup: match type, analysis depth, master selection](img/06d-three-questions.jpg)
 
-We answered "Semantic, full, keep the most complete one." She read all 5 test cases and found one pair:
+We answered "Semantic, full, keep the most complete one." She read all 7 test cases and found one pair:
 
-![Cluster 1: #15502 and #15505. Keep #15505 as the most complete case](img/06e-duplicate-pair.jpg)
+![Cluster 1: #15593 and #15599. Keep #15599 as the most complete case](img/06e-duplicate-pair.jpg)
 
-She keeps **#15505** because it names the exact values. With "keep the oldest" she would keep #15502.
+She keeps **#15599** because it names the exact values. With "keep the oldest" she would keep #15593.
 
 ### 3. Mark the duplicate
 
-We answered "Yes, mark it. Do you also add a Duplicate link between the two test cases?" Alicia works in two stages. First she renames the duplicate so it stands out in any list:
+We answered "Yes, mark it. Do you also add a Duplicate link between the two test cases?" Alicia works in two stages. First she renames the duplicate so it stands out in any list (she had proposed to mark the master too, so it got the prefix `[15599 base]`):
 
-![#15502 renamed to "[15505 duplicate] Create a variable with one or more values". Shall I create the Duplicate Of link?](img/06f-renamed-asks-link.jpg)
+![#15593 renamed to "[15599 duplicate] Create a variable with multiple values", #15599 to "[15599 base] …". Shall I create the Duplicate Of link?](img/06f-renamed-asks-link.jpg)
 
 After "Yes, proceed." she adds the **Duplicate Of** link:
 
-![Duplicate relation created: master #15505, duplicate #15502](img/06g-duplicate-of-link.jpg)
+![Duplicate link created: #15593 is Duplicate Of #15599](img/06g-duplicate-of-link.jpg)
 
-Nothing is deleted. #15502 keeps its suite and its link to story 15446; you decide later whether to close it.
+Nothing is deleted. #15593 keeps its suite and its link to story 15536; you decide later whether to close it.
 
 ## What you get
 
 | Item | Result |
 |---|---|
-| New test case | #15505 Create Browser variable with Chrome and Edge values (Environments, story 15446) |
-| Duplicate found | #15502 and #15505, semantic match |
-| Master | #15505 |
-| Duplicate | #15502, renamed with the prefix `[15505 duplicate]`, **Duplicate** link to #15505 |
+| New test case | #15599 Add Browser (guide) variable with Chrome and Edge values (Environments, story 15536), renamed with the prefix `[15599 base]` |
+| Duplicate found | #15593 and #15599, semantic match |
+| Master | #15599 |
+| Duplicate | #15593, renamed with the prefix `[15599 duplicate]`, **Duplicate** link to #15599 |
 
 ## Tips
 

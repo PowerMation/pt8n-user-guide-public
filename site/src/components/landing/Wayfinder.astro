@@ -1,0 +1,31 @@
+---
+// Sticky "On this page" row under the Starlight header, with scroll-spy and a page progress line.
+import { MARKETPLACE } from './links.mjs';
+
+// v12 review: the bar names the page's blocks; the six topics are the explorer's own titles (a topic's deep link,
+// #knowledge …, marks "What it does")
+const items = [
+  ['explore', 'What it does', 'What it does'],
+  ['watch', 'See it in action', 'Watch'],
+  ['start', 'Start here', 'Start here'],
+];
+---
+
+<nav class="pt-wayfinder" aria-label="On this page" data-pt-wayfinder>
+  <div class="pt-container pt-wf-inner">
+    <ul class="pt-wf-list">
+      {
+        items.map(([id, label, short]) => (
+          <li>
+            <a href={`#${id}`}>
+              <span class="pt-wf-long">{label}</span>
+              <span class="pt-wf-short" aria-hidden="true">{short}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="pt-btn pt-btn-primary pt-btn-sm" href={MARKETPLACE} aria-label="Get it on the Visual Studio Marketplace">Get it</a>
+  </div>
+  <span class="pt-wf-progress" aria-hidden="true"></span>
+</nav>
