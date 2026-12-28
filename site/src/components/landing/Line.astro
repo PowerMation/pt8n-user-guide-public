@@ -1,0 +1,84 @@
+---
+// v14 (artboard 04): the amber band, "From a story to PASSED": four stations on one line, the line drawing itself once
+// when the band comes into view (landing.ts adds .is-drawn to [data-pt-draw]; without JavaScript or with reduced motion it is drawn).
+// Each station: what happens, in the guide's words, and one picture of it. The pictures are the landing's own stills
+// of story #1042 (Alicia's drafts, the agent's browser, the run dock with its verdict); the first station is the story
+// itself, set as a card. Facts: guide 3.2 (a user story or a document), 3.3 (drafts, approval), 4.1-4.4 (agents on
+// runners you host, live dock, results with verdict, evidence and screenshot).
+import { Image } from 'astro:assets';
+import ChatSnippet from './ChatSnippet.astro';
+import shop from '../../assets/landing/still-live-shop.png';
+
+// T12 (fix 10): every picture is near 1:1 and readable, nothing cut mid-word. Station 2 is Alicia's own message (the
+// real panel's card, crisp text: the words of the still it replaces, still-alicia-drafts.png); station 3 a square crop
+// of the shop page the agent drives (still-live-shop.png, from still-live-view.png); station 4 the live dock's run
+// card, written out as the dock shows it (still-dock-passed.png).
+type Station = { h: string; p: string; kind: 'story' | 'drafts' | 'shop' | 'dock' };
+const stations: Station[] = [
+  { h: 'You bring a story', p: 'A user story or a document from your Azure DevOps project.', kind: 'story' },
+  { h: 'Alicia drafts', p: 'She shows you the test cases she drafted and waits for your approval before creating them.', kind: 'drafts' },
+  { h: 'An agent runs', p: 'It reads the steps and does them in a real browser, on runners you host.', kind: 'shop' },
+  { h: 'You get a verdict', p: 'Each step, the verdict, evidence and a screenshot stay with the test.', kind: 'dock' },
+];
+---
+
+<section id="line" class="pt-section pt-line" aria-labelledby="pt-line-h" data-pt-draw>
+  <div class="pt-container">
+    <h2 id="pt-line-h" class="pt-display pt-strip-title">From a story to <span class="pt-ul pt-ul-line">PASSED</span></h2>
+    <ol class="pt-rail">
+      {
+        stations.map((s, i) => (
+          <li class="pt-stn" style={`--i:${i}`}>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+            <div class:list={['pt-stn-pic', `pt-stn-pic--${s.kind}`]}>
+              {s.kind === 'story' && (
+                <div class="pt-stn-story">
+                  <small>User story #1042</small>
+                  <b>Checkout with saved card</b>
+                  <span>Contoso Shop</span>
+                </div>
+              )}
+              {s.kind === 'drafts' && (
+                <ChatSnippet
+                  label="Alicia's message: she drafted 4 test cases for user story #1042"
+                  messages={[
+                    [
+                      'alicia',
+                      [
+                        { p: 'I read **#1042 Checkout with saved card** and drafted 4 test cases for the *Checkout* suite:' },
+                        { ol: ['**Checkout with saved card**', '**Saved card is expired**', '**Order total matches cart**', '**Remove saved card**'] },
+                        { p: 'Want me to add them to the suite?' },
+                      ],
+                    ],
+                  ]}
+                />
+              )}
+              {s.kind === 'shop' && (
+                <Image
+                  src={shop}
+                  alt="The browser an agent drives: the Contoso Shop product page of the Summit Insulated Bottle"
+                  widths={[300, 600, 900]}
+                  sizes="(min-width: 64rem) 18rem, 80vw"
+                  loading="lazy"
+                />
+              )}
+              {s.kind === 'dock' && (
+                <div class="pt-dock" role="img" aria-label="The live run dock: 1042 Checkout with saved card, Verdict: PASSED, checked out with the saved card and reached the order confirmation">
+                  <p class="pt-dock-bar"><b>Live runs (1) · connected</b></p>
+                  <div class="pt-dock-run">
+                    <b>1042 · Checkout with saved card</b>
+                    <span>Env: Staging · Agent: Checkout explorer</span>
+                    <strong>Verdict: PASSED</strong>
+                    <span>Checked out with the saved card and reached the order confirmation.</span>
+                    <u>View results</u>
+                  </div>
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+---
+// Chapter 4's diagram (v10, redrawn): three stations on a strict grid with equal tops and bottoms, two arrows of the
+// same length on one axis. 1 your Azure DevOps project (six kinds of work) → Sync knowledge (your own sign-in · one
+// commit) → 2 the pt8n-alicia-knowledge repository, in the same project, with one open document; "you can read it
+// in Repos" and the quiet "open format · OKF" in its footer → Alicia reads (read-only) → 3 Alicia: Reading
+// knowledge, a note that an existing case may cover it, and the two choices (the one highlighted area: you decide).
+// Facts: guide 5.1 (9–13), 5.7 (90–95); Markdown: changelog 1.0.0.387. Drawn with sketch.ts (roughjs, seeded).
+import { sketch, label } from './sketch';
+
+const alt = 'pt-dg-know-alt';
+const kinds = ['plans', 'suites', 'test cases', 'requirements', 'runs', 'defects'];
+const n = (i: number, s: string) => `<g class="pt-dg-n" style="--i:${i}">${s}</g>`;
+const tab = (k: ReturnType<typeof sketch>, x: number, y: number, w: number, text: string, cls = 't') =>
+  k.box(x, y, w, 24, { r: 7 }) + label(x + w / 2, y + 17, text, { cls });
+const station = (k: ReturnType<typeof sketch>, x: number, y: number, w: number, h: number, cls = 'sk') =>
+  k.box(x, y, w, h, { r: 14, cls, station: true });
+
+// one drawing (v11: the diagram lives in the chapter's disclosure, in the gain column, at every width): the stations
+// stacked on one axis, arrows down at x 96 with their words beside
+const T = (() => {
+  const k = sketch(4300);
+  const x = 4;
+  const w = 340;
+  const s1 =
+    tab(k, x, 4, 216, 'Your Azure DevOps project') +
+    station(k, x, 28, w, 98) +
+    kinds.map((t, i) => k.box(x + 14 + (i % 3) * 106, 42 + Math.floor(i / 3) * 40, 100, 32, { r: 7 }) + label(x + 64 + (i % 3) * 106, 63 + Math.floor(i / 3) * 40, t, { cls: 'xs' })).join('');
+  const a1 = k.arrow([[96, 134], [90, 166], [96, 198]]);
+  const l1 = label(114, 160, 'Sync knowledge', { cls: 't', anchor: 'start' }) + label(114, 182, 'your sign-in · one commit', { cls: 'n', anchor: 'start', role: 'note' });
+  const s2 =
+    tab(k, x, 208, 196, 'pt8n-alicia-knowledge', 'mono') +
+    station(k, x, 232, w, 158, 'sk p') +
+    label(x + 14, 252, 'in a repository in the same project', { cls: 'n', anchor: 'start', role: 'note' }) +
+    k.box(x + 14, 262, 312, 72, { r: 6 }) +
+    label(x + 28, 284, 'Checkout with saved card', { cls: 's b', anchor: 'start' }) +
+    k.line([[x + 28, 298], [x + 220, 298]], { cls: 'sk-soft' }) +
+    label(x + 28, 322, 'Steps · Tests: #1042', { cls: 'xs', anchor: 'start' }) +
+    label(x + 170, 360, 'you can read it in Repos', { cls: 's' }) +
+    label(x + 170, 380, 'open format · OKF', { cls: 'sc' });
+  const a2 = k.arrow([[96, 398], [90, 430], [96, 462]]);
+  const l2 = label(114, 424, 'Alicia reads', { cls: 't', anchor: 'start' }) + k.lock(120, 442) + label(132, 446, 'read-only', { cls: 'n', anchor: 'start', role: 'note' });
+  const s3 =
+    k.box(x, 472, 96, 24, { r: 7 }) +
+    `<circle class="sk-dot" cx="${x + 18}" cy="484" r="5" />` +
+    label(x + 30, 489, 'Alicia', { cls: 't pu', anchor: 'start' }) +
+    station(k, x, 496, w, 196, 'sk p') +
+    k.box(x + 14, 508, 312, 28, { r: 8, cls: 'sk sk-dash' }) +
+    label(x + 28, 527, 'Reading knowledge', { cls: 's', anchor: 'start' }) +
+    k.box(x + 14, 544, 312, 50, { r: 8 }) +
+    label(x + 28, 565, '#id  Title of an existing case', { cls: 's b', anchor: 'start' }) +
+    label(x + 28, 585, 'may already cover this', { cls: 's', anchor: 'start' });
+  const choose =
+    k.hatch(x + 8, 602, 324, 84) +
+    k.box(x + 20, 608, 300, 32, { r: 16 }) +
+    label(x + 170, 629, 'Update the existing case', { cls: 's' }) +
+    k.box(x + 20, 648, 300, 32, { r: 16 }) +
+    label(x + 170, 669, 'Create the new one anyway', { cls: 's' });
+  return { vb: '0 0 348 696', svg: n(0, s1) + `<g style="--i:1">${a1}</g>` + n(2, l1) + n(3, s2) + `<g style="--i:4">${a2}</g>` + n(5, l2) + n(6, s3) + n(7, choose) };
+})();
+---
+
+<div class="pt-dg pt-dg--know" data-pt-dg>
+  <ol id={alt} class="pt-sr">
+    <li>Your Azure DevOps project holds your test plans, suites, test cases, requirements, runs and defects.</li>
+    <li>Sync knowledge, with your own sign-in, writes them in one commit as files into the pt8n-alicia-knowledge repository, in the same project. You can read it in Repos.</li>
+    <li>Alicia reads that repository; she only reads it.</li>
+    <li>While she reads it, the chat shows Reading knowledge, and she notes which existing test case may already cover what you asked.</li>
+    <li>You choose: update the existing case, or create the new one anyway.</li>
+  </ol>
+  <svg class="pt-dg-tall" viewBox={T.vb} role="img" aria-labelledby={alt}><Fragment set:html={T.svg} /></svg>
+  <p class="pt-dg-caption">As fresh as your last sync.</p>
+</div>

@@ -1,0 +1,33 @@
+---
+// Chapter 1's diagram: a frame "Your Azure DevOps project" holding the chain Test plan → Suite → Test case → Run,
+// each tagged "work item" (the one highlighted area), and the three things that already work with them: Boards,
+// Queries, Permissions. Facts: guide 1.1 (lines 9–10), 2 (line 12). Drawn with sketch.ts.
+import { sketch, label } from './sketch';
+
+const alt = 'pt-dg-azure-alt';
+const chain = ['Test plan', 'Suite', 'Test case', 'Run'];
+const badges = ['Boards', 'Queries', 'Permissions'];
+const n = (i: number, s: string) => `<g class="pt-dg-n" style="--i:${i}">${s}</g>`;
+
+const T = (() => {
+  const k = sketch(1300);
+  const ys = [44, 118, 192, 266];
+  let svg = n(0, k.box(4, 34, 332, 290, { r: 16, station: true }) + k.box(16, 4, 216, 26, { r: 7 }) + label(124, 22, 'Your Azure DevOps project', { cls: 't' }));
+  svg += n(1, k.hatch(214, 40, 112, 276));
+  ys.forEach((y, i) => {
+    svg += n(2 + i, k.box(40, y, 150, 44, { r: 9, cls: 'sk p' }) + label(115, y + 27, chain[i], { cls: 's' }) + k.box(224, y + 8, 92, 28, { r: 14 }) + label(270, y + 27, 'work item', { cls: 'xs' }));
+    if (i < 3) svg += `<g style="--i:${2 + i}">${k.arrow([[115, y + 48], [111, y + 58], [115, y + 70]], { head: 8 })}</g>`;
+  });
+  svg += n(6, badges.map((b, i) => k.line([[56 + i * 114, 324], [56 + i * 114, 340]]) + k.box(8 + i * 114, 340, 100, 28, { r: 14 }) + label(58 + i * 114, 359, b, { cls: 'xs' })).join(''));
+  return { vb: '0 0 340 372', svg };
+})();
+---
+
+<div class="pt-dg pt-dg--azure" data-pt-dg>
+  <ol id={alt} class="pt-sr">
+    <li>In your Azure DevOps project, a test plan holds suites, a suite holds test cases, and test cases have runs.</li>
+    <li>Each of them is an ordinary Azure DevOps work item.</li>
+    <li>So your boards, queries and permissions already work with them.</li>
+  </ol>
+  <svg class="pt-dg-tall" viewBox={T.vb} role="img" aria-labelledby={alt}><Fragment set:html={T.svg} /></svg>
+</div>

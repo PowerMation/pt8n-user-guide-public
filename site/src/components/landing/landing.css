@@ -1,0 +1,4798 @@
+/* Home page only. Imported by the landing components, so docs pages never load it.
+   Every rule is scoped under .pt-landing, or under :root:has(.pt-landing) for the page frame.
+   Colours come only from the --pt-* tokens in src/styles/brand.css (no literal colours here). */
+
+/* ---------- Page frame: let the landing break out of Starlight's content column ---------- */
+:root:has(.pt-landing) {
+  /* the header plus the wayfinder (3.25rem) and a little air */
+  scroll-padding-top: calc(var(--sl-nav-height) + 3.5rem);
+}
+:root:has(.pt-landing) main {
+  padding-bottom: 0;
+}
+:root:has(.pt-landing) main .content-panel {
+  padding: 0;
+}
+:root:has(.pt-landing) main .sl-container {
+  max-width: none;
+  margin-inline: 0;
+}
+:root:has(.pt-landing) main .sl-container > * + * {
+  margin-top: 0;
+}
+/* Starlight's own page footer (pagination, edit link) is empty on the home page; the landing has its own */
+:root:has(.pt-landing) main .sl-container > footer {
+  display: none;
+}
+
+/* ---------- Base ---------- */
+.pt-landing {
+  --pt-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --pt-rhythm: clamp(1.75rem, 7vw, 6.5rem);
+  color: var(--pt-ink);
+  font-family: var(--sl-font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.pt-landing *,
+.pt-landing *::before,
+.pt-landing *::after {
+  box-sizing: border-box;
+}
+.pt-landing :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd, dt) {
+  margin: 0;
+}
+.pt-landing :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.pt-landing :where(a) {
+  color: var(--pt-purple-text);
+}
+.pt-landing :where(img, video) {
+  display: block;
+  max-width: 100%;
+}
+.pt-landing :where(button) {
+  font: inherit;
+  color: inherit;
+}
+.pt-landing :where(code) {
+  font-family: var(--pt-font-mono);
+  font-size: 0.875em;
+  padding: 0.05rem 0.4rem;
+  border-radius: 6px;
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-line);
+  color: var(--pt-ink);
+  overflow-wrap: anywhere;
+}
+.pt-landing .pt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pt-landing .pt-container {
+  width: min(100% - 2 * var(--pt-gutter), 76rem);
+  margin-inline: auto;
+}
+.pt-landing .pt-section {
+  position: relative;
+  padding-block: var(--pt-rhythm);
+  isolation: isolate;
+}
+.pt-landing .pt-section + .pt-section:not(.pt-band-purple) {
+  border-top: 1px solid var(--pt-line);
+}
+
+/* Grain: a static SVG noise, ink-tinted, over the paper. No network. */
+.pt-landing .pt-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--pt-grain-image);
+  mix-blend-mode: var(--pt-grain-blend);
+}
+
+/* ---------- Type: Anton for three headings only (.pt-display); Inter for every other heading ---------- */
+.pt-landing .pt-display {
+  font-family: var(--pt-font-display);
+  font-weight: var(--pt-display-weight);
+  letter-spacing: var(--pt-display-tracking);
+  line-height: var(--pt-display-leading);
+  color: var(--pt-ink);
+}
+.pt-landing .pt-h2 {
+  font-family: var(--sl-font);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 2.9rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--pt-ink);
+  text-wrap: balance;
+}
+.pt-landing .pt-kicker {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-caps: normal;
+  color: var(--pt-purple-text);
+}
+.pt-landing .pt-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--pt-ink-2);
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+.pt-landing .pt-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--pt-purple-text);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  line-height: 1.3;
+}
+.pt-landing .pt-more:hover {
+  border-bottom-width: 2px;
+  padding-bottom: 0;
+}
+
+/* ---------- Buttons ---------- */
+.pt-landing .pt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 80ms ease-out,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.pt-landing .pt-btn:active {
+  transform: scale(0.97);
+}
+.pt-landing .pt-btn-primary {
+  background: var(--pt-btn-bg);
+  border-color: var(--pt-btn-border);
+  color: var(--pt-btn-fg);
+}
+.pt-landing .pt-btn-primary:hover {
+  background: var(--pt-btn-bg-hover);
+}
+.pt-landing .pt-btn-ghost {
+  background: var(--pt-surface);
+  color: var(--pt-ink);
+  border-color: var(--pt-line);
+}
+.pt-landing .pt-btn-ghost:hover {
+  border-color: var(--pt-ink-2);
+}
+.pt-landing .pt-btn-sm {
+  min-height: 2.25rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* ---------- Window frame ---------- */
+.pt-landing .pt-window {
+  position: relative;
+  border-radius: 14px;
+  background: var(--pt-surface);
+  box-shadow: var(--pt-lift);
+  border: var(--pt-lift-border);
+  overflow: hidden;
+}
+.pt-landing .pt-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2rem;
+  padding-inline: 0.85rem;
+  border-bottom: 1px solid var(--pt-line);
+  background: var(--pt-surface);
+}
+.pt-landing .pt-window-dots {
+  display: flex;
+  gap: 0.375rem;
+}
+.pt-landing .pt-window-dots i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--pt-line);
+}
+.pt-landing .pt-window-url {
+  margin-inline: auto;
+  padding: 0.1rem 0.8rem;
+  border-radius: 999px;
+  background: var(--pt-paper);
+  font-family: var(--pt-font-mono);
+  font-size: 0.6875rem;
+  color: var(--pt-ink-2);
+  transform: translateX(-1.3rem);
+}
+.pt-landing .pt-window-body {
+  position: relative;
+}
+.pt-landing .pt-window-body img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Motion: reveal once on scroll (hidden states only with JS and motion allowed) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .pt-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s var(--pt-ease),
+      transform 0.55s var(--pt-ease);
+  }
+  .pt-js .pt-landing .pt-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ======================================================================================
+   0. Wayfinder
+   ====================================================================================== */
+.pt-landing .pt-wayfinder {
+  position: sticky;
+  top: var(--sl-nav-height);
+  z-index: 9;
+  background: var(--pt-paper);
+  border-block: 1px solid var(--pt-line);
+}
+.pt-js .pt-landing .pt-wayfinder {
+  position: fixed;
+  left: 0;
+  right: 0;
+  border-top: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.25s var(--pt-ease),
+    transform 0.25s var(--pt-ease),
+    visibility 0s linear 0.25s;
+}
+.pt-js .pt-landing .pt-wayfinder.is-on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s var(--pt-ease),
+    transform 0.45s var(--pt-ease),
+    visibility 0s;
+}
+.pt-landing .pt-wf-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 3.25rem;
+}
+.pt-landing .pt-wf-list {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: -0.25rem;
+  padding: 0.25rem 1.5rem 0.25rem 0.25rem;
+  scroll-padding-inline: 0.25rem 1.5rem;
+  mask-image: linear-gradient(90deg, var(--pt-ink) calc(100% - 1.25rem), transparent);
+}
+.pt-landing .pt-wf-list::-webkit-scrollbar {
+  display: none;
+}
+.pt-landing .pt-wf-list a {
+  display: block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--pt-ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.pt-landing .pt-wf-list a:hover {
+  color: var(--pt-ink);
+}
+.pt-landing .pt-wf-list a[aria-current='true'] {
+  background: var(--pt-surface);
+  border-color: var(--pt-line);
+  color: var(--pt-ink);
+}
+.pt-landing .pt-wf-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--pt-amber);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+@media (min-width: 64rem) {
+  .pt-landing .pt-wf-list {
+    mask-image: none;
+  }
+}
+/* the selector button JS adds inside each step's heading */
+@media (min-width: 64rem) {
+  /* the whole widget fits one 900px viewport when the page jumps to #how */
+  .pt-landing #how.pt-section {
+    padding-top: 3.25rem;
+  }
+}
+
+/* ======================================================================================
+   The install ledger (chapter 1's disclosure)
+   ====================================================================================== */
+
+.pt-landing .pt-dl {
+  border-top: 1px solid var(--pt-line);
+  margin-bottom: 1.5rem;
+}
+.pt-landing .pt-dl > div {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--pt-line);
+}
+@media (min-width: 40rem) {
+  .pt-landing .pt-dl > div {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+.pt-landing .pt-dl dt {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--pt-ink);
+}
+.pt-landing .pt-dl dd {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-hosts {
+  display: grid;
+  gap: 0.35rem;
+}
+.pt-landing .pt-hosts code {
+  margin-right: 0.35rem;
+}
+.pt-landing .pt-faq .pt-dl {
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+.pt-landing .pt-faq-list {
+  border-top: 1px solid var(--pt-line);
+}
+.pt-landing .pt-faq details {
+  border-bottom: 1px solid var(--pt-line);
+}
+.pt-landing .pt-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 0.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+.pt-landing .pt-faq summary::-webkit-details-marker {
+  display: none;
+}
+.pt-landing .pt-faq summary::after {
+  content: '';
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--pt-line);
+  background:
+    linear-gradient(var(--pt-ink), var(--pt-ink)) center / 0.6rem 1.5px no-repeat,
+    linear-gradient(var(--pt-ink), var(--pt-ink)) center / 1.5px 0.6rem no-repeat;
+  transition: transform 0.3s var(--pt-ease);
+}
+.pt-landing .pt-faq details[open] summary::after {
+  transform: rotate(45deg);
+  background-color: var(--pt-amber);
+  border-color: var(--pt-amber);
+  background-image:
+    linear-gradient(var(--pt-on-amber), var(--pt-on-amber)),
+    linear-gradient(var(--pt-on-amber), var(--pt-on-amber));
+}
+.pt-landing .pt-faq-a {
+  padding-bottom: 1rem;
+  font-size: 0.9375rem;
+  color: var(--pt-ink-2);
+}
+
+/* ======================================================================================
+   7. Learn more
+   ====================================================================================== */
+.pt-landing .pt-clip {
+  display: grid;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+.pt-landing .pt-clip-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--pt-media-bg);
+  box-shadow: var(--pt-lift-small);
+  border: var(--pt-lift-border);
+  transition: transform 0.35s var(--pt-ease);
+}
+.pt-landing .pt-clip:hover .pt-clip-frame {
+  transform: translateY(-2px);
+}
+.pt-landing .pt-clip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.pt-landing .pt-clip-len {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pt-scrim);
+  color: var(--pt-amber);
+  font-family: var(--pt-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.pt-landing .pt-clip-title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--pt-ink);
+}
+.pt-landing .pt-clip:focus-visible {
+  outline: none;
+}
+.pt-landing .pt-clip:focus-visible .pt-clip-frame {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 3px;
+}
+
+/* ======================================================================================
+   8. Closing band and footer
+   ====================================================================================== */
+.pt-landing .pt-band-purple {
+  --pt-focus: var(--pt-focus-on-close);
+  background: var(--pt-close-bg);
+  color: var(--pt-on-purple);
+  text-align: center;
+  overflow: clip;
+}
+.pt-landing .pt-band-purple .pt-display {
+  text-wrap: balance;
+  color: var(--pt-on-purple);
+  font-size: clamp(2.2rem, 0.9rem + 5.2vw, 5.25rem);
+  margin-bottom: 1rem;
+}
+.pt-landing .pt-band-purple p {
+  margin: 0 auto 2rem;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  color: var(--pt-on-purple-soft);
+}
+.pt-landing .pt-close-rule {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin: 0 auto 1.5rem;
+  background: var(--pt-amber);
+}
+.pt-landing .pt-band-purple .pt-actions {
+  justify-content: center;
+}
+.pt-landing .pt-btn-paper {
+  background: var(--pt-on-purple);
+  color: var(--pt-purple);
+}
+.pt-landing .pt-btn-outline {
+  border-color: var(--pt-on-purple-line);
+  color: var(--pt-on-purple);
+}
+.pt-landing .pt-btn-outline:hover {
+  border-color: var(--pt-on-purple);
+  background: var(--pt-on-purple-hover);
+}
+.pt-landing.pt-footer {
+  padding-block: 1.5rem 2rem;
+  font-size: 0.8125rem;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.pt-landing.pt-footer p,
+.pt-landing.pt-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+.pt-landing.pt-footer a {
+  color: var(--pt-ink-2);
+}
+.pt-landing.pt-footer a:hover {
+  color: var(--pt-ink);
+}
+
+/* ======================================================================================
+   Video dialog
+   ====================================================================================== */
+.pt-landing .pt-dialog {
+  /* Starlight's reset zeroes margins; a modal dialog centres itself with auto margins */
+  margin: auto;
+  width: min(100% - 2rem, 68rem);
+  max-width: none;
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--pt-dark-paper);
+  color: var(--pt-dark-ink);
+  box-shadow: var(--pt-lift-dialog);
+  overflow: hidden;
+}
+.pt-landing .pt-dialog::backdrop {
+  background: var(--pt-backdrop);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-landing .pt-dialog[open] {
+    animation: pt-pop 0.45s var(--pt-ease);
+  }
+}
+@keyframes pt-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.pt-landing .pt-dialog-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+}
+.pt-landing .pt-dialog-title {
+  flex: 1;
+  font-weight: 600;
+}
+.pt-landing .pt-dialog-len {
+  font-family: var(--pt-font-mono);
+  font-size: 0.8125rem;
+  color: var(--pt-amber);
+}
+.pt-landing .pt-dialog-close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--pt-dark-line);
+  background: var(--pt-dark-surface);
+  color: var(--pt-dark-ink);
+  cursor: pointer;
+}
+.pt-landing .pt-dialog video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--pt-media-bg);
+}
+
+/* ======================================================================================
+   Phones: keep the page short (target under ~6500px at 390)
+   ====================================================================================== */
+@media (max-width: 39.99rem) {
+  .pt-landing .pt-chip {
+    margin-bottom: 1.1rem;
+  }
+  .pt-landing.pt-hero .pt-lead {
+    margin-bottom: 1.25rem;
+  }
+  .pt-landing .pt-band-purple p {
+    margin-bottom: 1.5rem;
+  }
+  .pt-landing.pt-hero .pt-lead {
+    font-size: 1rem;
+  }
+  /* the admin facts read as run-in lines: "Who installs  An Azure DevOps…" */
+  .pt-landing .pt-dl > div {
+    display: block;
+    padding-block: 0.45rem;
+    line-height: 1.45;
+  }
+  .pt-landing .pt-dl dt {
+    display: inline;
+    margin-right: 0.4rem;
+  }
+  .pt-landing .pt-dl dd {
+    display: inline;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .pt-landing .pt-install-note,
+  .pt-landing .pt-hosts-lead {
+    font-size: 0.75rem;
+  }
+  .pt-landing .pt-hosts {
+    display: grid;
+    margin-top: 0.25rem;
+  }
+  .pt-landing .pt-faq summary {
+    padding-block: 0.65rem;
+  }
+  .pt-landing .pt-faq-a {
+    font-size: 0.875rem;
+  }
+
+  .pt-landing.pt-footer {
+    padding-block: 1.25rem 1.5rem;
+  }
+  .pt-landing.pt-footer p {
+    gap: 0.15rem 1rem;
+  }
+  .pt-landing .pt-close-rule {
+    margin-bottom: 1rem;
+  }
+
+  .pt-landing .pt-faq-a {
+    font-size: 0.8125rem;
+  }
+  .pt-landing.pt-footer {
+    font-size: 0.75rem;
+  }
+}
+
+/* ======================================================================================
+   v3: the hero crop, the Knowledge screenshot, the image viewer
+   ====================================================================================== */
+.pt-landing .pt-dialog video[hidden] {
+  display: none;
+}
+.pt-landing .pt-install-note {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-hosts-lead {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+/* ======================================================================================
+   v5 — poster hero and product media
+   ====================================================================================== */
+/* ---- 1. the poster hero ---- */
+.pt-landing .pt-hero-poster {
+  position: relative;
+}
+.pt-landing.pt-hero .pt-hero-copy {
+  position: relative;
+  container-type: inline-size;
+}
+.pt-landing .pt-hero-row {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .pt-landing .pt-hero-row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 2.5rem;
+  }
+  /* the window rises into the headline's lower edge: type and product are one object */
+
+  .pt-landing.pt-hero .pt-hero-after {
+    padding-top: 0.5rem;
+  }
+}
+
+/* hero annotations */
+
+/* ---- marker annotations ---- */
+.pt-landing .pt-note {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: 'Caveat', 'Comic Sans MS', cursive;
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--pt-purple-text);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pt-landing .pt-note-text {
+  padding: 0.05em 0.3em;
+  background: color-mix(in srgb, var(--pt-surface) 88%, transparent);
+  border-radius: 6px;
+}
+.pt-landing .pt-note-arrow {
+  flex: none;
+  overflow: visible;
+}
+.pt-landing .pt-note-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .pt-note .pt-note-arrow path {
+    stroke-dashoffset: 140;
+    transition: stroke-dashoffset 0.5s var(--pt-ease);
+  }
+  .pt-js .pt-landing .pt-note .pt-note-text {
+    opacity: 0;
+    transition: opacity 0.35s var(--pt-ease) 0.2s;
+  }
+  .pt-js .pt-landing .pt-note.is-drawn .pt-note-arrow path {
+    stroke-dashoffset: 0;
+  }
+  .pt-js .pt-landing .pt-note.is-drawn .pt-note-text {
+    opacity: 1;
+  }
+}
+@media (max-width: 39.99rem) {
+  .pt-landing .pt-note {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---- media slots ---- */
+.pt-landing .pt-media-box {
+  position: relative;
+}
+.pt-landing .pt-media-still,
+.pt-landing .pt-media-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pt-landing .pt-export-window {
+  width: min(100%, 34rem);
+}
+
+.pt-landing .pt-media-toggle[hidden] {
+  display: none;
+}
+
+/* ---- 10. closing: the logo lands ---- */
+.pt-landing .pt-close-title {
+  line-height: 0.92;
+}
+.pt-landing .pt-close-logo {
+  width: clamp(4.5rem, 9vw, 7.5rem);
+  margin: 0 auto 2rem;
+}
+.pt-landing .pt-close-logo svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .pt-close-logo svg :is(#pt8n-box, #bolt-box, #pt8n-p, #pt8n-t, #pt8n-8, #pt8n-n, #bolt-ring, #bolt-bolt) {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg #pt8n-box,
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg #bolt-box {
+    animation: pt-bloom 0.6s var(--pt-ease) 0.1s forwards;
+  }
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg :is(#pt8n-p, #pt8n-t, #pt8n-8, #pt8n-n) {
+    animation: pt-land 0.5s var(--pt-ease) forwards;
+  }
+  /* pt8ⁿ: p, t, 8 land 0.14 s apart, then the amber n */
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg #pt8n-p {
+    animation-delay: 0.31s;
+  }
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg #pt8n-t {
+    animation-delay: 0.45s;
+  }
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg #pt8n-8 {
+    animation-delay: 0.59s;
+  }
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg #pt8n-n {
+    animation-delay: 0.73s;
+  }
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg #bolt-ring {
+    animation: pt-ring 0.7s var(--pt-ease) 0.4s forwards;
+  }
+  .pt-js .pt-landing .is-drawn .pt-close-logo svg #bolt-bolt {
+    animation: pt-strike 0.35s cubic-bezier(0.5, 0, 0.75, 0) 0.95s forwards;
+  }
+}
+@keyframes pt-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pt-land {
+  from {
+    opacity: 0;
+    transform: translateY(-40%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pt-ring {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pt-strike {
+  from {
+    opacity: 0;
+    transform: translate(12%, -30%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ======================================================================================
+   v5.1 corrections
+   ====================================================================================== */
+/* the 3D mark: 17% of the container, lying on the poster where the headline ends and the window's top-right
+   corner begins (≥ 64rem); smaller in the top-right corner on narrower screens */
+
+/* phones and touch screens: loops do not start by themselves; the toggle is a play button on the poster */
+.pt-landing .pt-media-toggle.is-big {
+  inset: 0;
+  margin: auto;
+  width: 4rem;
+  height: 4rem;
+  background: var(--pt-scrim);
+  border-color: var(--pt-on-purple-line);
+}
+.pt-landing .pt-media-toggle.is-big svg {
+  width: 22px;
+  height: 22px;
+}
+/* the headline type sits above the window's shadow */
+.pt-landing .pt-hero-title {
+  position: relative;
+  z-index: 3;
+}
+
+/* the pause/play toggle on a product loop (WCAG 2.2.2) */
+.pt-landing .pt-media-toggle {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--pt-on-purple-line);
+  background: var(--pt-scrim);
+  color: var(--pt-on-purple);
+  cursor: pointer;
+  transition: transform 80ms ease-out;
+}
+.pt-landing .pt-media-toggle:active {
+  transform: scale(0.97);
+}
+.pt-landing .pt-media-toggle .i-play,
+.pt-landing .pt-media-toggle[data-state='paused'] .i-pause {
+  display: none;
+}
+.pt-landing .pt-media-toggle[data-state='paused'] .i-play {
+  display: block;
+}
+.pt-landing .pt-media-toggle.is-big {
+  inset: 0;
+  margin: auto;
+  width: 4rem;
+  height: 4rem;
+}
+@media (max-width: 47.99rem) {
+  /* phones: the ledger breathes: label on its own line, then the fact */
+  .pt-landing .pt-dl > div {
+    padding-block: 0.8rem;
+  }
+  .pt-landing .pt-dl dt {
+    display: block;
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+  }
+  .pt-landing .pt-dl dd {
+    display: block;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+}
+/* the toggle's position (overridden below: it sits in the window's title bar) */
+.pt-landing .pt-media-toggle:not(.is-big) {
+  left: 0.75rem;
+  right: auto;
+}
+
+/* ======================================================================================
+   v6 corrections
+   ====================================================================================== */
+/* D. the 3D mark lies in the poster's empty top-right corner, beside line one and above line two: it never covers a
+   letter of the headline (asserted). Its size per identity (Inter's line one is shorter than Anton's). */
+
+/* B. loops: progress along the window's bottom edge, the poster cross-fade, the end-of-pass dip */
+.pt-landing .pt-media-progress {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--pt-amber) 20%, transparent);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.pt-landing .pt-media-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--pt-amber);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.pt-landing .pt-media-progress b {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--pt-on-amber);
+  opacity: 0.45;
+}
+.pt-landing .pt-media-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity 0.25s var(--pt-ease);
+}
+.pt-landing .pt-media-box.is-rolling .pt-media-cover {
+  opacity: 0;
+}
+.pt-landing .pt-media-video {
+  transition: opacity 0.2s ease;
+}
+.pt-landing .pt-media-box.is-dipping .pt-media-video {
+  opacity: 0.35;
+}
+/* the pause button lives in the window's title bar, right-aligned: nothing covers it, it covers nothing */
+.pt-landing .pt-media-toggle:not(.is-big) {
+  top: -1.75rem;
+  right: 0.5rem;
+  left: auto;
+  bottom: auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--pt-control-line);
+  background: var(--pt-surface);
+  color: var(--pt-ink);
+}
+.pt-landing .pt-media-toggle:not(.is-big) svg {
+  width: 10px;
+  height: 10px;
+}
+/* the hero's window comes forward in depth on arrival */
+@keyframes pt-forward {
+  from {
+    transform: scale(0.965);
+    box-shadow: var(--pt-lift-small);
+  }
+  to {
+    transform: none;
+    box-shadow: var(--pt-lift);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .pt-hero-shot {
+    animation: pt-forward 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+}
+/* bolt closing: the mark deliberately white on the gradient band (ring and bolt), its box left out */
+.pt-landing .pt-close-logo--bolt svg #bolt-box {
+  fill: transparent !important;
+  animation: none !important;
+  opacity: 0;
+}
+.pt-landing .pt-close-logo--bolt svg {
+  filter: drop-shadow(0 6px 16px var(--pt-logo-shadow));
+}
+
+/* ======================================================================================
+   v8. Chapters (brief v8): one idea per chapter, explaining and exploring in one place.
+   Stage A: chapter 2 (#alicia, the chat as proof) and chapter 4 (#knowledge). Chapter.astro, Diagram*.astro.
+   ====================================================================================== */
+.pt-landing {
+  interpolate-size: allow-keywords;
+}
+.pt-landing .pt-ch.pt-section {
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+.pt-landing .pt-ch-grid {
+  container-type: inline-size;
+  display: grid;
+  gap: 1rem 2.5rem;
+  align-items: start;
+}
+.pt-landing .pt-ch-head {
+  display: grid;
+  gap: 0.55rem;
+}
+.pt-landing .pt-ch-head .pt-kicker {
+  margin: 0;
+}
+.pt-landing .pt-ch-line {
+  margin: 0;
+  font-size: calc(clamp(2.3rem, 5.5cqi, 4.6rem) * var(--pt-poster-scale));
+  line-height: 0.95;
+  color: var(--pt-ink);
+  text-wrap: balance;
+}
+.pt-landing .pt-ch-sentences {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-ch-chat {
+  position: relative;
+}
+
+/* the detail: closed by default; its height animates; the toggle keeps the focus */
+.pt-landing .pt-ch-detail > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--pt-line);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--pt-purple-text);
+  list-style: none;
+  cursor: pointer;
+}
+.pt-landing .pt-ch-detail > summary::-webkit-details-marker {
+  display: none;
+}
+.pt-landing .pt-ch-detail > summary::after {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s var(--pt-ease);
+}
+.pt-landing .pt-ch-detail[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.pt-landing .pt-ch-detail > summary:focus-visible {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 3px;
+}
+.pt-landing .pt-ch-detail::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.35s var(--pt-ease), content-visibility 0.35s allow-discrete;
+}
+.pt-landing .pt-ch-detail[open]::details-content {
+  block-size: auto;
+}
+.pt-landing .pt-ch-detail-body {
+  max-width: 40rem;
+  padding-top: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-ch-detail-body p {
+  margin: 0 0 0.6rem;
+}
+.pt-landing .pt-ch-facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.75rem;
+  padding-left: 1.1rem;
+}
+.pt-landing .pt-ch-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+/* diagrams (v10): one hand-drawn family (sketch.ts: roughjs at build time, seeded). One text
+   alternative. Labels in the site's face; arrow notes in italic. v11: one drawing per diagram (the tall one). */
+.pt-landing .pt-dg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pt-landing .pt-dg-caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-dg text {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--pt-ink);
+}
+.pt-landing .pt-dg .t {
+  font-size: 15px;
+  font-weight: 700;
+}
+.pt-landing .pt-dg .s {
+  font-size: 14px;
+}
+.pt-landing .pt-dg .xs {
+  font-size: 13.6px;
+  font-weight: 500;
+}
+.pt-landing .pt-dg .b {
+  font-weight: 700;
+}
+.pt-landing .pt-dg .n {
+  font-size: 13.8px;
+  font-weight: 500;
+  font-style: italic;
+  fill: var(--pt-ink-2);
+}
+.pt-landing .pt-dg .pu,
+.pt-landing .pt-dg .mono {
+  fill: var(--pt-purple-text);
+}
+.pt-landing .pt-dg .mono {
+  font-family: var(--pt-font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.pt-landing .pt-dg .sc {
+  font-family: var(--pt-font-mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  fill: var(--pt-ink-2);
+}
+.pt-landing .pt-dg .sk,
+.pt-landing .pt-dg .sk-soft {
+  fill: none;
+  stroke: var(--pt-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pt-landing .pt-dg .sk.p {
+  stroke: var(--pt-purple-text);
+}
+.pt-landing .pt-dg .sk-soft {
+  stroke: var(--pt-ink-2);
+  stroke-width: 1.6;
+  opacity: 0.7;
+}
+.pt-landing .pt-dg .sk-dash {
+  stroke-dasharray: 2 5;
+}
+.pt-landing .pt-dg .sk-tick {
+  stroke-width: 3.2;
+}
+.pt-landing .pt-dg .sk-bg {
+  fill: var(--pt-surface);
+  stroke: none;
+}
+.pt-landing .pt-dg .sk-hatch {
+  fill: none;
+  stroke: var(--pt-amber);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.pt-landing .pt-dg .sk-dot {
+  fill: var(--pt-ink-2);
+}
+.pt-landing .pt-dg .sk-lock .sk-bg {
+  fill: var(--pt-surface);
+}
+/* each diagram draws itself once (landing.ts adds .is-drawn): nodes pop in order, arrows draw; then it is still.
+   Without JS or under reduced motion it is simply complete. */
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .pt-dg .pt-dg-n {
+    opacity: 0;
+    transform: scale(0.96);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity 0.3s var(--pt-ease) calc(var(--i, 0) * 0.17s),
+      transform 0.35s var(--pt-ease) calc(var(--i, 0) * 0.17s);
+  }
+  .pt-js .pt-landing .pt-dg .pt-dg-a path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.45s var(--pt-ease) calc(var(--i, 0) * 0.17s);
+  }
+  .pt-js .pt-landing .pt-dg.is-drawn .pt-dg-n {
+    opacity: 1;
+    transform: none;
+  }
+  .pt-js .pt-landing .pt-dg.is-drawn .pt-dg-a path {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-landing .pt-ch-detail::details-content {
+    transition: none;
+  }
+}
+
+/* the Knowledge chapter's case (the real chat, already answered) */
+.pt-landing .pt-case {
+  margin: 0;
+}
+.pt-landing .pt-case-title {
+  margin-bottom: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pt-ink);
+}
+
+/* ======================================================================================
+   v9. The Playwright export's proof: the exported project as you open it (ExportProject.astro)
+   ====================================================================================== */
+.pt-landing .pt-export-window {
+  width: min(100%, 42rem);
+}
+.pt-landing .pt-xp {
+  display: grid;
+  grid-template-columns: minmax(11.5rem, 13rem) minmax(0, 1fr);
+  min-height: 19.5rem;
+  background: var(--pt-surface);
+  color: var(--pt-ink);
+}
+.pt-landing .pt-xp-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0.75rem 0.4rem;
+  border-right: 1px solid var(--pt-line);
+  background: color-mix(in srgb, var(--pt-ink) 4%, var(--pt-surface));
+  font-family: var(--pt-font-mono);
+  font-size: 13px;
+}
+.pt-landing .pt-xp-dir,
+.pt-landing .pt-xp-file {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.9rem;
+  padding: 0 0.55rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.pt-landing .pt-xp-dir {
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-xp-file {
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  font: inherit;
+  color: var(--pt-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.pt-landing .pt-xp-in {
+  padding-left: 1.45rem;
+}
+.pt-landing .pt-xp-file:hover {
+  background: color-mix(in srgb, var(--pt-purple-text) 8%, transparent);
+}
+.pt-landing .pt-xp-file[aria-selected='true'] {
+  border-left-color: var(--pt-purple-text);
+  background: color-mix(in srgb, var(--pt-purple-text) 14%, transparent);
+  font-weight: 600;
+}
+.pt-landing .pt-xp-file:focus-visible {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: -2px;
+}
+.pt-landing .pt-xp-ico {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+.pt-landing .pt-xp-panes {
+  min-width: 0;
+  padding: 0.9rem 1.15rem 1rem;
+}
+.pt-landing .pt-xp-pane[hidden] {
+  display: none;
+}
+.pt-landing .pt-xp-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin: 0 0 0.8rem;
+  font-family: var(--pt-font-mono);
+  font-size: 13px;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-xp-chip {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pt-amber) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pt-amber) 70%, transparent);
+  font-family: var(--pt-font-body, inherit);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pt-ink);
+  white-space: nowrap;
+}
+.pt-landing .pt-xp-code {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--pt-font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--pt-ink);
+}
+.pt-landing .pt-xp-code code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+.pt-landing .pt-xp-c {
+  color: var(--pt-ink-2);
+}
+/* one source line per block, wrapped lines hang under the comment's text, as an editor with word wrap shows them */
+.pt-landing .pt-xp-l {
+  display: block;
+  padding-left: 5ch;
+  text-indent: -5ch;
+}
+.pt-landing .pt-xp-line {
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--pt-line);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-xp-line code {
+  font-size: 13.5px;
+}
+.pt-landing .pt-xp-bars {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.25rem 0 0.2rem;
+}
+.pt-landing .pt-xp-bars i {
+  display: block;
+  width: var(--w);
+  height: 0.55rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--pt-ink) 12%, transparent);
+}
+.pt-landing .pt-xp-chip--quiet {
+  background: transparent;
+  border-color: var(--pt-line);
+  color: var(--pt-ink-2);
+  font-weight: 500;
+}
+/* the harness: plan → write → check, each with what it does and reads */
+.pt-landing .pt-xp-stages {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+}
+.pt-landing .pt-xp-stages li {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid color-mix(in srgb, var(--pt-purple-text) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pt-purple-text) 5%, transparent);
+}
+.pt-landing .pt-xp-stage {
+  justify-self: start;
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  background: var(--pt-purple-text);
+  color: var(--pt-paper);
+  font-weight: 700;
+  font-size: 14px;
+}
+.pt-landing .pt-xp-what {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--pt-ink);
+}
+.pt-landing .pt-xp-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0.9rem 0 0;
+  font-size: 14px;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-xp-cmd {
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--pt-ink) 7%, transparent);
+  font-family: var(--pt-font-mono);
+  font-size: 14px;
+  color: var(--pt-ink);
+}
+.pt-landing .pt-xp-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-landing .pt-xp-items li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--pt-line);
+  border-radius: 999px;
+  font-family: var(--pt-font-mono);
+  font-size: 13.5px;
+}
+.pt-landing .pt-xp-term {
+  margin: 0.8rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--pt-ink) 6%, transparent);
+  font-family: var(--pt-font-mono);
+  font-size: 13px;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-xp-tree li {
+  list-style: none;
+}
+@media (max-width: 39.99rem) {
+  /* phones: the tree above (files flow in rows), the content below */
+  .pt-landing .pt-xp {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  /* v11: the files in ONE row that scrolls sideways (the page stays short; the harness pane shows at once) */
+  .pt-landing .pt-xp-tree {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 2px 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    border-right: 0;
+    border-bottom: 1px solid var(--pt-line);
+    mask-image: linear-gradient(90deg, var(--pt-ink) calc(100% - 2rem), transparent);
+  }
+  .pt-landing .pt-xp-dir {
+    flex: none;
+  }
+  .pt-landing .pt-xp-file {
+    flex: none;
+  }
+  .pt-landing .pt-xp-in {
+    padding-left: 0.55rem;
+  }
+}
+
+/* ======================================================================================
+   v10: chapters 1 and 5, wayfinder labels
+   ====================================================================================== */
+.pt-landing .pt-ch-still .pt-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pt-landing .pt-ch-export .pt-export-window {
+  width: 100%;
+}
+.pt-landing .pt-ch-ledger {
+  margin-bottom: 0.75rem;
+}
+/* wayfinder: short labels where the nine do not fit; the long one stays the accessible name */
+.pt-landing .pt-wf-short {
+  display: none;
+}
+@media (max-width: 69.99rem) {
+  .pt-landing .pt-wf-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pt-landing .pt-wf-short {
+    display: inline;
+  }
+}
+.pt-landing .pt-dg .sk-geo {
+  fill: none;
+  stroke: none;
+}
+@media (min-width: 72rem) and (max-width: 84.99rem) {
+  .pt-landing .pt-ch--side .pt-ch-grid {
+    grid-template-columns: minmax(0, 5.3fr) minmax(0, 6.7fr);
+    column-gap: 2rem;
+  }
+}
+
+/* ======================================================================================
+   v10 consolidated: the hero's window, note and 3D mark. These rules were spread over v3, v5, v5.1 and
+   v6 with same-specificity overrides (the source of the audit's F4 and F5); they live here once.
+   ====================================================================================== */
+.pt-landing .pt-hero-shot {
+  margin-left: auto;
+  width: fit-content;
+  max-width: 100%;
+}
+@media (min-width: 64rem) {
+  /* the headline keeps clear of the window (F3): no negative pull */
+  .pt-landing .pt-hero-media {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ======================================================================================
+   v10 audit fixes (F1–F23)
+   ====================================================================================== */
+/* F8: headings balance their lines (no single short word alone) */
+.pt-landing .pt-ch-line,
+.pt-landing .pt-close-title,
+.pt-landing .pt-h2 {
+  text-wrap: balance;
+}
+/* F12: nothing under 12 px */
+.pt-landing .pt-window-url {
+  font-size: 12px;
+}
+/* F14: control outlines reach 3:1 against their surroundings, in both themes and identities */
+.pt-landing {
+  --pt-control-line: color-mix(in srgb, var(--pt-ink) 58%, var(--pt-paper));
+}
+.pt-landing .pt-chip,
+.pt-landing .pt-btn-ghost,
+.pt-landing .pt-faq summary,
+.pt-landing .pt-ch-detail > summary,
+.pt-landing .pt-media-toggle {
+  border-color: var(--pt-control-line);
+}
+/* F13: on touch-size screens, landing controls are at least 40 × 40 */
+@media (max-width: 51.25rem) {
+  .pt-landing .pt-wf-list a,
+  .pt-landing .pt-btn-sm,
+  .pt-landing .pt-more,
+  .pt-landing .pt-xp-file,
+  .pt-landing .pt-ch-detail > summary,
+  .pt-landing .pt-faq summary {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .pt-landing .pt-wf-list a,
+  .pt-landing .pt-more {
+    display: inline-flex;
+    align-items: center;
+  }
+  .pt-landing .pt-btn-sm {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+/* F15: an element revealed by keyboard focus shows at once */
+.pt-landing .pt-reveal.is-instant {
+  transition: none !important;
+  animation: none !important;
+}
+/* F14: the loop toggle's ring stands out from the dark media behind it; the ATP band's ghost buttons get an ink ring */
+.pt-landing .pt-media .pt-media-toggle.is-big {
+  border: 1.5px solid var(--pt-on-purple);
+}
+/* F13 (more): the ATP band's buttons, the footer and changelog links */
+@media (max-width: 51.25rem) {
+  .pt-landing.pt-footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+/* F7: below 30rem the wayfinder keeps its progress line and the Get it button; the six chapters do not fit */
+@media (max-width: 29.99rem) {
+  .pt-landing .pt-wf-list {
+    visibility: hidden;
+  }
+}
+/* F12 on the narrowest phones: the tall drawings scale below 1, so their small labels start larger */
+.pt-landing .pt-dg-tall .xs,
+.pt-landing .pt-dg-tall .n {
+  font-size: 15px;
+}
+.pt-landing .pt-xp-way {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 0.8rem;
+  font-size: 14.5px;
+  color: var(--pt-ink);
+}
+.pt-landing .pt-xp-chip {
+  font-size: 14px;
+}
+.pt-landing .pt-xp-harness .pt-xp-path {
+  font-size: 14px;
+}
+
+/* ======================================================================================
+   v11 (brief landing-brief-v11.md): the original content in short chapters, no scroll film. Each chapter fits one
+   1440×900 screen: the gain (kicker, heading, text, tour link, a closed "More detail") beside one proof.
+   ====================================================================================== */
+.pt-landing .pt-ch.pt-section {
+  padding-block: clamp(1.75rem, 2.6vw, 2.25rem);
+}
+@media (min-width: 64rem) {
+  .pt-landing.pt-hero {
+    padding-block: 2.5rem 1.5rem;
+  }
+}
+.pt-landing .pt-ch-grid {
+  gap: 1.75rem 3rem;
+  /* top-aligned: opening "More detail" grows the gain column downwards and the proof stays where it was */
+  align-items: start;
+}
+.pt-landing .pt-ch-gain {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.85rem;
+  align-content: center;
+  min-width: 0;
+}
+.pt-landing .pt-ch-line {
+  font-size: calc(clamp(2.1rem, 11cqi, 3.6rem) * var(--pt-poster-scale));
+  line-height: 0.98;
+}
+.pt-landing .pt-ch-text {
+  max-width: 34rem;
+}
+.pt-landing .pt-ch-text .pt-ch-tour {
+  display: inline;
+  margin-left: 0.15rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+@media (max-width: 39.99rem) {
+  .pt-landing .pt-ch-text .pt-ch-sentences {
+    font-size: 1rem;
+  }
+  .pt-landing .pt-ch-text .pt-ch-tour {
+    white-space: normal;
+  }
+}
+.pt-landing .pt-ch-detail {
+  justify-self: start;
+  width: 100%;
+}
+.pt-landing .pt-ch-detail-body {
+  padding-top: 1rem;
+}
+.pt-landing .pt-ch-diagram {
+  margin-bottom: 1rem;
+}
+.pt-landing .pt-ch-proof {
+  min-width: 0;
+}
+.pt-landing .pt-ch-loop .pt-window,
+.pt-landing .pt-ch-still .pt-window {
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .pt-landing .pt-ch-grid {
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+    grid-template-areas: 'gain proof';
+  }
+  .pt-landing .pt-ch--reverse .pt-ch-grid {
+    grid-template-columns: minmax(0, 7.5fr) minmax(0, 4.5fr);
+    grid-template-areas: 'proof gain';
+  }
+  .pt-landing .pt-ch-gain {
+    grid-area: gain;
+  }
+  .pt-landing .pt-ch-proof {
+    grid-area: proof;
+  }
+  /* the chat window: as tall as one screen allows with the chapter's padding */
+  .pt-landing .pt-ch-chat .ac {
+    --ac-height: clamp(26rem, 100svh - 26rem, 28rem);
+  }
+}
+/* Knowledge's one case: the conversation as the proof, its caption and gain line around it */
+.pt-landing #knowledge .pt-case {
+  margin: 0;
+  max-width: 42rem;
+  justify-self: center;
+}
+
+/* How it works: his five steps, one compact strip, text only */
+.pt-landing .pt-start.pt-section {
+  padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+/* the closing band: his line, the mark landing once, his two buttons; one screen, not a poster wall */
+.pt-landing .pt-band-purple.pt-section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+/* his line on one line from 64rem */
+.pt-landing .pt-close-title {
+}
+.pt-landing .pt-close-logo {
+  width: clamp(3.75rem, 6vw, 5.5rem);
+  margin-bottom: 1.5rem;
+}
+.pt-landing .pt-strip-h {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+}
+.pt-landing .pt-steps {
+  display: grid;
+  gap: 1rem 1.5rem;
+  counter-reset: none;
+}
+.pt-landing .pt-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  align-content: start;
+}
+.pt-landing .pt-steps p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-steps strong {
+  color: var(--pt-ink);
+}
+.pt-landing .pt-step-n {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--pt-amber);
+  color: var(--pt-on-amber);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+@media (min-width: 64rem) {
+  .pt-landing .pt-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .pt-landing .pt-steps li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--pt-line);
+  }
+}
+
+/* Start here + Learn by example + the Azure Test Plans line, in one band */
+.pt-landing .pt-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.pt-landing .pt-card {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--pt-control-line, var(--pt-line));
+  border-radius: 12px;
+  background: var(--pt-surface);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.pt-landing .pt-card:hover {
+  border-color: var(--pt-ink-2);
+}
+.pt-landing .pt-card-t {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--pt-ink);
+}
+.pt-landing .pt-card-d {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-start-lead {
+  margin-bottom: 0.9rem;
+  color: var(--pt-ink-2);
+  font-size: 0.9375rem;
+}
+.pt-landing .pt-exlist {
+  display: grid;
+  border-top: 1px solid var(--pt-line);
+}
+.pt-landing .pt-exlist li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--pt-line);
+}
+.pt-landing .pt-exlist a {
+  font-weight: 600;
+}
+.pt-landing .pt-exlist span {
+  font-size: 0.875rem;
+  color: var(--pt-ink-2);
+}
+
+/* Questions with the price line; the four films in one row */
+.pt-landing .pt-q-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-q-facts strong {
+  color: var(--pt-ink);
+}
+@media (min-width: 64rem) {
+  .pt-landing .pt-faq-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3rem;
+    align-items: start;
+  }
+}
+.pt-landing .pt-films {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.pt-landing .pt-films-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.pt-landing .pt-films-head p {
+  font-size: 0.9375rem;
+  color: var(--pt-ink-2);
+}
+
+/* phones: the chat a little shorter; the role cards two by two, tighter */
+@media (max-width: 39.99rem) {
+  .pt-landing .pt-card {
+    padding: 0.75rem 0.8rem;
+  }
+  .pt-landing .pt-card-t {
+    font-size: 0.9375rem;
+  }
+}
+
+/* phones (v11, page ≤ 8500 px at 390): tighter chapters and lower sections; the films in one row that scrolls */
+@media (max-width: 39.99rem) {
+  .pt-landing .pt-ch.pt-section {
+    padding-block: 1.5rem;
+  }
+  .pt-landing .pt-ch-grid {
+    gap: 1.25rem;
+  }
+  .pt-landing .pt-ch-chat .ac .ac-win {
+    --ac-height: 26rem;
+  }
+  .pt-landing .pt-ch-line {
+    font-size: calc(2.05rem * var(--pt-poster-scale));
+  }
+  .pt-landing .pt-ch-gain {
+    gap: 0.7rem;
+  }
+  .pt-landing .pt-steps {
+    gap: 0.75rem;
+  }
+  .pt-landing .pt-exlist li {
+    padding-block: 0.4rem;
+  }
+  .pt-landing .pt-strip-h {
+    margin-bottom: 0.75rem;
+  }
+
+  /* the harness stages: the stage's badge runs into its sentence */
+  .pt-landing .pt-xp-stages li {
+    display: block;
+    padding: 0.6rem 0.7rem;
+  }
+  .pt-landing .pt-xp-stage {
+    display: inline-block;
+    margin-right: 0.45rem;
+  }
+  .pt-landing .pt-xp-stages {
+    gap: 0.5rem;
+  }
+  .pt-landing .pt-band-purple.pt-section {
+    padding-block: 2rem;
+  }
+  .pt-landing .pt-close-logo {
+    margin-bottom: 1rem;
+  }
+}
+
+/* F13 (v11): on touch-size screens his examples and the demo link are 40 px tall; the list rows give the room back */
+@media (max-width: 51.25rem) {
+  .pt-landing .pt-exlist a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .pt-landing .pt-exlist li {
+    padding-block: 0 0.35rem;
+  }
+}
+
+/* v11: the diagrams live in the chapters' disclosures, in the gain column (≤ 28rem wide): one (tall) drawing at
+   every width, at its drawn size or a little under (labels stay ≥ 13 px) */
+.pt-landing .pt-ch-diagram .pt-dg-tall {
+  display: block;
+  max-width: 348px;
+}
+
+/* the supervised session's still: at the loops' width */
+.pt-landing .pt-ch-still--session .pt-window {
+  max-width: 620px;
+}
+
+/* ======================================================================================
+   v12 (brief landing-brief-v12.md): sell first, depth on demand. The hero in one screen; the explorer (six topics in
+   one block, one open); the films; Start here; a compact closing band.
+   ====================================================================================== */
+/* the hero: complete in one 1440×900 screen; under it the quiet line of facts */
+@media (min-width: 64rem) {
+  .pt-landing.pt-hero {
+    padding-block: 1.5rem 1.25rem;
+  }
+  .pt-landing.pt-hero .pt-chip {
+    margin-bottom: 0.9rem;
+  }
+  .pt-landing .pt-hero-title {
+    font-size: clamp(var(--pt-h1-min), 8.6cqi, 7.25rem);
+    margin-bottom: 1.25rem;
+  }
+  /* v13 (F6): the lead starts at the top of the row, right under the headline */
+  .pt-landing .pt-hero-row {
+    align-items: start;
+  }
+}
+.pt-landing .pt-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--pt-line);
+  font-size: 0.9375rem;
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-hero-facts li {
+  display: inline-flex;
+  align-items: flex-start;
+}
+/* every fact carries the same marker (v12 review: the first had none, and on phones they did not line up) */
+.pt-landing .pt-hero-facts li::before {
+  content: '';
+  flex: none;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin: 0.6em 0.6rem 0 0;
+  border-radius: 50%;
+  background: var(--pt-amber);
+}
+
+/* the explorer: without JavaScript every topic reads stacked (no buttons); with it, one topic is open */
+.pt-landing .pt-explorer.pt-section {
+  padding-block: clamp(1.25rem, 2.4vw, 2rem);
+}
+.pt-landing .pt-x-grid {
+  display: grid;
+  gap: 3rem;
+}
+.pt-landing .pt-x-tab {
+  display: none;
+}
+.pt-js .pt-landing .pt-x-grid {
+  gap: 0.5rem;
+}
+.pt-js .pt-landing .pt-x-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--pt-control-line);
+  border-radius: 12px;
+  background: var(--pt-surface);
+  color: var(--pt-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.pt-js .pt-landing .pt-x-tab:hover {
+  border-color: var(--pt-ink-2);
+}
+.pt-js .pt-landing .pt-x-tab[aria-expanded='true'] {
+  background: var(--pt-ink);
+  border-color: var(--pt-ink);
+  color: var(--pt-paper);
+}
+.pt-js .pt-landing .pt-x-tab:focus-visible {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 3px;
+}
+/* phones: a chevron says the title opens in place */
+.pt-js .pt-landing .pt-x-tab::after {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s var(--pt-ease);
+}
+.pt-js .pt-landing .pt-x-tab[aria-expanded='true']::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.pt-js .pt-landing .pt-x-panel {
+  padding-block: 0.75rem 1.25rem;
+}
+.pt-js .pt-landing .pt-x-panel:not(.is-open) {
+  display: none;
+}
+/* with JavaScript the title is the topic's button: the kicker would say it twice */
+.pt-js .pt-landing .pt-x-panel .pt-kicker {
+  display: none;
+}
+@media (min-width: 64rem) {
+  /* one row of six titles over one shared panel cell: every panel in that cell, so the block keeps its height */
+  .pt-js .pt-landing .pt-x-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 0.5rem;
+    row-gap: 1.25rem;
+  }
+  .pt-js .pt-landing .pt-x-tab {
+    grid-row: 1;
+    height: 100%;
+  }
+  .pt-js .pt-landing .pt-x-tab::after {
+    display: none;
+  }
+  .pt-js .pt-landing .pt-x-panel {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+  .pt-js .pt-landing .pt-x-panel:not(.is-open) {
+    display: block;
+    visibility: hidden;
+  }
+}
+
+/* See it in action: Meet Alicia large, the other three small beside it */
+.pt-landing .pt-watch.pt-section,
+.pt-landing .pt-start.pt-section {
+  padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+.pt-landing .pt-films {
+  display: grid;
+  gap: 0.9rem 1.5rem;
+}
+.pt-landing .pt-film-small {
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+}
+.pt-landing .pt-film-small .pt-clip-len {
+  font-size: 0.75rem;
+}
+.pt-landing .pt-clip-text {
+  display: grid;
+  gap: 0.2rem;
+}
+.pt-landing .pt-film-featured .pt-clip-title {
+  font-size: 1.0625rem;
+}
+.pt-landing .pt-film-featured .pt-clip-line {
+  font-size: 0.9375rem;
+  color: var(--pt-ink-2);
+}
+@media (min-width: 64rem) {
+  .pt-landing .pt-films {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .pt-landing .pt-film-featured {
+    grid-row: 1 / span 3;
+  }
+  .pt-landing .pt-film-small {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+}
+
+/* Start here: his roles, a row of links, the price line, three closed disclosures */
+@media (min-width: 64rem) {
+  .pt-landing .pt-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.pt-landing .pt-go-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1.75rem;
+  margin-top: 1.25rem;
+}
+.pt-landing .pt-go-atp {
+  color: var(--pt-ink-2);
+}
+.pt-landing .pt-start .pt-q-facts {
+  margin-top: 1.1rem;
+}
+.pt-landing .pt-go-details {
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--pt-line);
+}
+.pt-landing .pt-go-detail {
+  border-bottom: 1px solid var(--pt-line);
+}
+.pt-landing .pt-go-detail > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--pt-ink);
+  list-style: none;
+  cursor: pointer;
+}
+.pt-landing .pt-go-detail > summary::-webkit-details-marker {
+  display: none;
+}
+.pt-landing .pt-go-detail > summary::after {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.pt-landing .pt-go-detail[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.pt-landing .pt-go-detail > summary:focus-visible {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 3px;
+}
+.pt-landing .pt-go-detail[open] {
+  padding-bottom: 1.25rem;
+}
+
+/* the closing band, compact */
+.pt-landing .pt-band-purple.pt-section {
+  padding-block: clamp(2rem, 3.6vw, 3rem);
+}
+.pt-landing .pt-close-title {
+}
+.pt-landing .pt-close-logo {
+  width: clamp(3.25rem, 4.5vw, 4.25rem);
+  margin-bottom: 1rem;
+}
+.pt-landing .pt-close-rule {
+  margin-bottom: 1rem;
+}
+
+/* ======================================================================================
+   v12 review
+   ====================================================================================== */
+/* one screen down from the top, the six titles are in view under the sticky header and the top bar: from 64rem the
+   hero takes the first screen, and the explorer keeps a band of paper above its titles as tall as that chrome; a link
+   to the explorer (or to a topic) lands with the titles just under the bar (negative scroll margin) */
+@media (min-width: 64rem) {
+  .pt-landing.pt-hero {
+    min-height: calc(100svh - var(--sl-nav-height));
+  }
+  /* on tall screens the hero sits mid-screen by a fixed offset, not by centring its content: centred content moves
+     while the page is still arriving on a slow machine (layout shift) */
+  .pt-landing .pt-hero-poster {
+    margin-top: max(0px, (100svh - 56.25rem) / 2);
+  }
+  .pt-landing .pt-explorer.pt-section {
+    padding-top: 8rem;
+    scroll-margin-top: -7rem;
+  }
+}
+/* phones: the chat rests short (no empty "Start over" row before the first message, the welcome whole) and grows
+   below when a message is sent, so the conversation has room */
+@media (max-width: 39.99rem) {
+  .pt-landing .pt-ch-chat .ac:not(.has-turns) .ac-input-top {
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  .pt-landing .pt-ch-chat .ac.has-turns .ac-win {
+    --ac-height: 33rem;
+  }
+  .pt-js .pt-landing .pt-x-panel {
+    padding-block: 0.5rem 0.75rem;
+  }
+  .pt-landing .pt-ch-grid {
+    gap: 1rem;
+  }
+}
+
+/* ======================================================================================
+   v13 polish (critique 2026-12-28: F4, F5, F6, F8, F9). The hero: no 3D mark (the closing band keeps the mark), a
+   real still at 720 px beside a short lead that starts under the headline, both actions on one row; Start here: the
+   four roles and one link; the price and Azure Test Plans facts in one line by the Questions; the footer explains the
+   names once.
+   ====================================================================================== */
+.pt-landing .pt-hero-still .pt-window-body img {
+  display: block;
+}
+@media (min-width: 64rem) {
+  .pt-landing .pt-hero-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 45rem);
+    gap: 2.25rem;
+  }
+  .pt-landing.pt-hero .pt-hero-after {
+    padding-top: 0.25rem;
+  }
+  .pt-landing.pt-hero .pt-lead {
+    max-width: 27rem;
+  }
+  .pt-landing.pt-hero .pt-actions {
+    flex-wrap: nowrap;
+  }
+}
+/* Start here: one link under the four roles */
+.pt-landing .pt-start .pt-go-links {
+  margin-top: 1.25rem;
+}
+/* the price and Azure Test Plans line, shown under the disclosures (the Questions area) */
+.pt-landing .pt-start .pt-q-facts {
+  margin-top: 1.1rem;
+}
+/* ======================================================================================
+   v14 (artboard 04 "stage + line", T11; S9 the real Alicia panel, S10 the corrected mark and its 3D, S12 the Knowledge
+   scene, S13 the large mark cut by the window's edge; the requested marker underline). Bands: the dark purple stage, the
+   amber line, the Knowledge scene, the explorer, the near-black films, the lilac Start here, the purple close. These
+   rules come last on purpose: they restyle the v11-v13 parts above without touching their behaviour.
+   ====================================================================================== */
+.pt-landing .pt-section + .pt-section:not(.pt-band-purple) {
+  border-top: 0;
+}
+.pt-landing .pt-display {
+  font-family: var(--pt-font-display);
+  font-weight: var(--pt-display-weight);
+  letter-spacing: var(--pt-display-tracking);
+  line-height: var(--pt-display-leading);
+  text-wrap: balance;
+}
+.pt-landing .pt-strip-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 1.2rem + 4.2vw, 4.75rem);
+  color: inherit;
+}
+.pt-landing .pt-btn {
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 14px;
+  font-weight: 700;
+  transition:
+    transform 0.18s var(--pt-ease),
+    box-shadow 0.18s var(--pt-ease),
+    background-color 0.18s;
+}
+.pt-landing .pt-btn:hover {
+  transform: translateY(-2px);
+}
+.pt-landing .pt-btn:active {
+  transform: none;
+}
+
+/* dark bands share one set of local tokens, so the generic parts (links, buttons, focus) read on them */
+.pt-landing.pt-hero,
+.pt-landing .pt-watch,
+.pt-landing .pt-close {
+  --pt-ink: var(--pt-hero-ink);
+  --pt-ink-2: var(--pt-hero-soft);
+  --pt-purple-text: var(--pt-amber);
+  --pt-focus: var(--pt-amber);
+  --pt-line: var(--pt-hero-ring);
+  color: var(--pt-hero-ink);
+}
+.pt-landing.pt-hero .pt-btn-primary,
+.pt-landing .pt-close .pt-btn-primary {
+  background: var(--pt-amber);
+  border-color: var(--pt-amber);
+  color: var(--pt-line-ink);
+}
+.pt-landing.pt-hero .pt-btn-primary:hover,
+.pt-landing .pt-close .pt-btn-primary:hover {
+  background: var(--pt-amber);
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--pt-amber) 35%, transparent);
+}
+.pt-landing.pt-hero .pt-btn-ghost,
+.pt-landing .pt-close .pt-btn-ghost {
+  background: var(--pt-hero-ghost);
+  border-color: transparent;
+  color: var(--pt-hero-ink);
+}
+.pt-landing.pt-hero .pt-btn-ghost:hover,
+.pt-landing .pt-close .pt-btn-ghost:hover {
+  background: var(--pt-hero-ghost-hover);
+}
+
+/* ---- the marker underline: a thick stroke at the foot of the words, mostly below the baseline, the letters painted
+   over it; it follows the words when the line wraps (one stroke per line). Drawn left to right on load (hero) or
+   when its band is seen; drawn at once under reduced motion and without JavaScript. ---- */
+.pt-landing .pt-ul {
+  --pt-ul-c: var(--pt-underline);
+  background-image: linear-gradient(var(--pt-ul-c), var(--pt-ul-c));
+  background-repeat: no-repeat;
+  background-position: 0 0.86em;
+  background-size: 100% 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.03em;
+}
+.pt-landing .pt-ul-line {
+  --pt-ul-c: var(--pt-underline-on-line);
+}
+@keyframes pt-ul {
+  from {
+    background-size: 0% 0.2em;
+  }
+  to {
+    background-size: 100% 0.2em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .pt-ul-hero {
+    animation: pt-ul 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  }
+  .pt-js .pt-landing .pt-line:not(.is-drawn) .pt-ul-line,
+  .pt-js .pt-landing .pt-close:not(.is-drawn) .pt-ul-close {
+    background-size: 0% 0.2em;
+  }
+  .pt-js .pt-landing .is-drawn .pt-ul-line,
+  .pt-js .pt-landing .pt-close.is-drawn .pt-ul-close {
+    animation: pt-ul 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+}
+
+/* ======================================================================================
+   v14 hero: the stage
+   ====================================================================================== */
+.pt-landing.pt-hero {
+  min-height: 0;
+  padding-block: clamp(2rem, 3.6vw, 3rem) clamp(2rem, 3.2vw, 2.75rem);
+  background: var(--pt-hero-bg);
+  overflow: clip;
+}
+.pt-landing.pt-hero::after {
+  content: none;
+}
+.pt-landing .pt-hero-top {
+  text-align: center;
+}
+.pt-landing .pt-hero-title {
+  margin: 0 auto;
+  font-size: clamp(2.6rem, 0.9rem + 5.2vw, 5.25rem);
+  line-height: 1.06;
+  color: var(--pt-hero-ink);
+}
+.pt-landing .pt-hero-title .pt-l {
+  display: block;
+}
+.pt-landing.pt-hero .pt-lead {
+  max-width: 45rem;
+  margin: 1.25rem auto 0;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--pt-hero-soft);
+}
+.pt-landing.pt-hero .pt-actions {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.pt-landing .pt-stage-wrap {
+  position: relative;
+  margin-top: clamp(2rem, 3.2vw, 2.75rem);
+}
+.pt-landing .pt-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+}
+.pt-landing .pt-stage-chat {
+  width: min(100%, 41.25rem);
+  margin-inline: auto;
+  min-width: 0;
+}
+.pt-landing.pt-hero .ac .ac-win {
+  --ac-height: 35rem;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 8px var(--pt-hero-ring),
+    var(--pt-stage-shadow);
+  overflow: hidden;
+}
+.pt-landing .pt-logo--hero,
+.pt-landing .pt-story,
+.pt-landing .pt-drafts {
+  display: none;
+}
+.pt-landing .pt-hero-foot {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+.pt-landing.pt-hero .ac-honest {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--pt-hero-faint);
+}
+.pt-landing.pt-hero .pt-hero-facts {
+  justify-content: center;
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 0.9375rem;
+  color: var(--pt-hero-faint);
+}
+
+/* the mark (both bands): a flat mark until the 3D one mounts; the canvas is centred on the box, larger than it */
+.pt-landing .pt-logo {
+  position: relative;
+  pointer-events: none;
+}
+.pt-landing .pt-logo > img,
+.pt-landing .pt-logo > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15.4%;
+  box-shadow: var(--pt-card-shadow);
+}
+.pt-landing .pt-logo::before {
+  /* S13: a soft, lighter ground behind the block, so purple never sits on purple */
+  content: '';
+  position: absolute;
+  inset: -22%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 220, 245, 0.2), rgba(255, 220, 245, 0.06) 55%, transparent 72%);
+}
+.pt-landing .pt-logo-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.pt-landing .pt-logo.has-3d > img,
+.pt-landing .pt-logo.has-3d > svg {
+  visibility: hidden;
+}
+
+.pt-landing .pt-stage-l {
+  display: none;
+}
+@media (min-width: 68.75rem) {
+  /* the chat in the middle; on the left the whole mark (about 200 px) with the story under it; on the right the drafts */
+  .pt-landing .pt-stage {
+    grid-template-columns: minmax(0, 1fr) min(41.25rem, 100vw - 29rem) minmax(0, 1fr);
+    column-gap: 1.75rem;
+    align-items: center;
+  }
+  .pt-landing .pt-stage-chat {
+    grid-column: 2;
+    width: auto;
+  }
+  .pt-landing .pt-stage-l {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    justify-items: center;
+    gap: 2.25rem;
+  }
+  .pt-landing .pt-logo--hero {
+    display: block;
+    width: clamp(10rem, 14vw, 12.75rem);
+    aspect-ratio: 1;
+  }
+  .pt-landing .pt-story {
+    display: block;
+    max-width: 100%;
+    padding: 0.9rem 1.15rem;
+    border-radius: 14px;
+    background: #fff;
+    color: #1d1420;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    box-shadow: var(--pt-card-shadow);
+    transform: rotate(-3deg);
+  }
+  .pt-landing .pt-story small {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #5e4d62;
+  }
+  .pt-landing .pt-story b {
+    font-family: var(--pt-font-display);
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+  .pt-landing .pt-drafts {
+    display: grid;
+    grid-column: 3;
+    grid-row: 1;
+    gap: 0.75rem;
+    max-width: 16.5rem;
+  }
+}
+.pt-landing .pt-draft {
+  padding: 0.95rem 1.1rem;
+  border-radius: 16px;
+  background: #fff;
+  color: #1d1420;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  box-shadow: var(--pt-card-shadow);
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s;
+  transition-delay: calc(var(--i) * 90ms);
+}
+.pt-landing .pt-draft:nth-child(even) {
+  margin-left: 1.1rem;
+}
+.pt-landing .pt-draft b {
+  display: block;
+  font-weight: 700;
+}
+.pt-landing .pt-st > span {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.pt-landing .pt-st-d {
+  background: var(--pt-draft-bg);
+  color: var(--pt-draft-ink);
+}
+.pt-landing .pt-st-c {
+  display: none !important;
+  background: var(--pt-created-bg);
+  color: var(--pt-created-ink);
+}
+.pt-landing [data-stage='created'] .pt-st-d {
+  display: none;
+}
+.pt-landing [data-stage='created'] .pt-st-c {
+  display: inline-block !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* with JavaScript and motion, the cards wait for the conversation (no flash of the finished state) */
+  .pt-js .pt-landing [data-pt-stage]:not([data-ac-live]) .pt-draft {
+    opacity: 0;
+  }
+}
+.pt-landing [data-stage='analysis'] .pt-draft {
+  opacity: 0;
+  transform: translateX(-5rem) scale(0.85);
+}
+.pt-landing [data-stage='minus'] .pt-draft.is-out,
+.pt-landing [data-stage='created'] .pt-draft.is-out {
+  opacity: 0;
+  transform: translateX(6rem) rotate(12deg);
+}
+
+@media (max-width: 39.99rem) {
+  .pt-landing.pt-hero .ac .ac-win {
+    --ac-height: 34rem;
+    border-radius: 18px;
+    box-shadow:
+      0 0 0 5px var(--pt-hero-ring),
+      var(--pt-stage-shadow);
+  }
+  .pt-landing.pt-hero .pt-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ======================================================================================
+   v14 the amber line
+   ====================================================================================== */
+.pt-landing .pt-line {
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  background: var(--pt-line-bg);
+  color: var(--pt-line-ink);
+  overflow: clip;
+  --pt-ink: var(--pt-line-ink);
+  --pt-ink-2: var(--pt-line-ink);
+  --pt-focus: var(--pt-line-ink);
+}
+.pt-landing .pt-line .pt-strip-title {
+  font-size: clamp(2.6rem, 0.8rem + 5.6vw, 5.75rem);
+}
+.pt-landing .pt-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: clamp(2.5rem, 4.4vw, 4rem);
+}
+.pt-landing .pt-rail::before,
+.pt-landing .pt-rail::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: -50vw;
+  top: 17px;
+  height: 6px;
+  background: var(--pt-line-rail);
+}
+.pt-landing .pt-rail::after {
+  background: var(--pt-purple);
+  transform-origin: 0 50%;
+  transition: transform 2.4s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.pt-landing .pt-stn {
+  position: relative;
+  z-index: 1;
+  padding-top: 4rem;
+}
+.pt-landing .pt-stn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pt-purple);
+  box-shadow: 0 0 0 10px var(--pt-line-bg);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.6s);
+}
+.pt-landing .pt-stn:last-child::before {
+  background: #0f7a3f;
+}
+.pt-landing .pt-stn h3 {
+  font-family: var(--pt-font-display);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 1rem + 0.8vw, 1.6875rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.pt-landing .pt-stn p {
+  margin-top: 0.5rem;
+  min-height: 4.8em;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.pt-landing .pt-stn-pic {
+  height: 12.5rem;
+  margin-top: 1rem;
+  border-radius: 16px;
+  background: #fff;
+  color: #1d1420;
+  overflow: hidden;
+  box-shadow: var(--pt-line-shadow);
+}
+.pt-landing .pt-stn-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+.pt-landing .pt-stn-story {
+  padding: 1.4rem;
+  font-size: 1rem;
+}
+.pt-landing .pt-stn-story small {
+  display: block;
+  font-size: 0.9375rem;
+  color: #5e4d62;
+}
+.pt-landing .pt-stn-story b {
+  display: block;
+  margin: 0.4rem 0 0.9rem;
+  font-family: var(--pt-font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .pt-line:not(.is-drawn) .pt-rail::after {
+    transform: scaleX(0);
+  }
+  .pt-js .pt-landing .pt-line:not(.is-drawn) .pt-stn::before {
+    transform: scale(0.4);
+  }
+}
+@media (max-width: 47.99rem) {
+  .pt-landing .pt-rail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .pt-landing .pt-rail::before,
+  .pt-landing .pt-rail::after {
+    left: 17px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    height: auto;
+  }
+  .pt-landing .pt-rail::after {
+    transform-origin: 50% 0;
+  }
+  .pt-js .pt-landing .pt-line:not(.is-drawn) .pt-rail::after {
+    transform: scaleY(0);
+  }
+  .pt-landing .pt-stn {
+    padding: 0.25rem 0 0 4rem;
+  }
+  .pt-landing .pt-stn p {
+    min-height: 0;
+  }
+  .pt-landing .pt-stn-pic {
+    height: 12.5rem;
+  }
+}
+
+/* ======================================================================================
+   v14 the explorer: a quiet reading band, its titles as underlined tabs
+   ====================================================================================== */
+.pt-landing .pt-explorer.pt-section {
+  padding-block: clamp(2.75rem, 4.5vw, 4rem);
+  scroll-margin-top: 0;
+  background: color-mix(in srgb, var(--pt-purple-text) 5%, var(--pt-paper));
+}
+.pt-js .pt-landing .pt-x-tab {
+  min-height: 3.25rem;
+  padding: 0.6rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--pt-line);
+  border-radius: 0;
+  background: none;
+  color: var(--pt-ink-2);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.pt-js .pt-landing .pt-x-tab:hover {
+  color: var(--pt-ink);
+}
+.pt-js .pt-landing .pt-x-tab[aria-expanded='true'] {
+  background: none;
+  color: var(--pt-purple-text);
+  box-shadow: inset 0 -3px 0 var(--pt-purple-text);
+}
+@media (min-width: 64rem) {
+  .pt-js .pt-landing .pt-x-grid {
+    column-gap: 1.25rem;
+    row-gap: 2rem;
+  }
+  .pt-js .pt-landing .pt-x-tab {
+    align-items: flex-end;
+  }
+}
+.pt-landing .pt-ch-line {
+  color: var(--pt-ink);
+}
+.pt-landing .pt-ch-detail > summary {
+  border-color: var(--pt-control-line);
+}
+
+/* ======================================================================================
+   v14, S14: the films as a screening area on the near-black band: one large 16:9 screen (about 800 px at 1440) with
+   the selected film, the four films beside it as a compact list (thumbnail, title at reading size, length, one line)
+   ====================================================================================== */
+.pt-landing .pt-watch.pt-section {
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  background: var(--pt-films-bg);
+  color: var(--pt-films-ink);
+}
+.pt-landing .pt-films-head {
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  gap: 0.75rem 2rem;
+}
+.pt-landing .pt-films-head p {
+  font-size: 1.0625rem;
+  color: var(--pt-films-soft);
+}
+.pt-landing .pt-watch a {
+  color: var(--pt-amber);
+}
+.pt-landing .pt-screening {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .pt-landing .pt-screening {
+    grid-template-columns: minmax(0, 50rem) minmax(20rem, 1fr);
+    gap: 2rem;
+  }
+}
+.pt-landing .pt-screen {
+  position: relative;
+  margin: 0;
+}
+.pt-landing .pt-screen-v {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #000;
+  box-shadow:
+    0 0 0 1px var(--pt-films-rule),
+    0 30px 80px rgba(0, 0, 0, 0.55);
+  object-fit: cover;
+}
+.pt-landing .pt-screen-play {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 1.5rem);
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: -2.75rem 0 0 -2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pt-amber);
+  color: var(--pt-line-ink);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.18s var(--pt-ease);
+}
+.pt-landing .pt-screen-play[hidden] {
+  display: none;
+}
+.pt-landing .pt-screen-play svg {
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.3rem;
+}
+.pt-landing .pt-screen-play:hover {
+  transform: scale(1.06);
+}
+.pt-landing .pt-screen-play:focus-visible {
+  outline: 3px solid var(--pt-hero-ink);
+  outline-offset: 4px;
+}
+.pt-landing .pt-screen-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  font-size: 1.125rem;
+}
+.pt-landing .pt-screen-cap span {
+  color: var(--pt-amber);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pt-landing .pt-watch .pt-films {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+}
+.pt-landing .pt-watch .pt-film-featured {
+  grid-row: auto;
+}
+.pt-landing .pt-clip.pt-film-item {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 1rem;
+  align-items: center;
+  padding: 0.6rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  color: var(--pt-films-ink);
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.pt-landing .pt-clip.pt-film-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.pt-landing .pt-clip.pt-film-item[aria-current='true'] {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--pt-amber);
+}
+.pt-landing .pt-film-item .pt-clip-frame {
+  grid-row: 1 / span 2;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  background: #000;
+}
+.pt-landing .pt-clip.pt-film-item:hover .pt-clip-frame {
+  transform: none;
+}
+.pt-landing .pt-film-item .pt-clip-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.pt-landing .pt-film-item .pt-clip-text {
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.pt-landing .pt-film-item .pt-clip-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+.pt-landing .pt-film-item .pt-clip-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--pt-films-soft);
+}
+.pt-landing .pt-film-item .pt-clip-len {
+  position: static;
+  align-self: start;
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin-top: 0.15rem;
+  padding: 0;
+  background: none;
+  color: var(--pt-amber);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pt-landing .pt-clip.pt-film-item:focus-visible {
+  outline: 3px solid var(--pt-amber);
+  outline-offset: 2px;
+}
+@media (max-width: 39.99rem) {
+  .pt-landing .pt-clip.pt-film-item {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+  .pt-landing .pt-film-item .pt-clip-line {
+    -webkit-line-clamp: 1;
+  }
+}
+
+/* ======================================================================================
+   v14 Start here: lilac, the roles in four columns under a purple rule
+   ====================================================================================== */
+.pt-landing .pt-start.pt-section {
+  padding-block: clamp(3.5rem, 5.5vw, 4.75rem);
+  background: var(--pt-lilac);
+  color: var(--pt-on-lilac);
+  --pt-ink: var(--pt-on-lilac);
+  --pt-ink-2: var(--pt-on-lilac-2);
+  --pt-purple-text: var(--pt-purple);
+  --pt-line: var(--pt-lilac-rule);
+  --pt-control-line: var(--pt-lilac-rule);
+  --pt-focus: var(--pt-purple);
+  --pt-surface: #ffffff;
+  --pt-paper: #ffffff;
+}
+.pt-landing .pt-start .pt-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+  border-top: 3px solid var(--pt-purple);
+}
+.pt-landing .pt-start .pt-card {
+  padding: 1.6rem 1.5rem 1.8rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.pt-landing .pt-start .pt-card-t {
+  font-family: var(--pt-font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--pt-purple);
+}
+.pt-landing .pt-start .pt-card:hover .pt-card-t {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.pt-landing .pt-start .pt-card-d {
+  font-size: 1.0625rem;
+  color: var(--pt-on-lilac-2);
+}
+.pt-landing .pt-start .pt-go-details {
+  border-top-color: var(--pt-lilac-rule);
+}
+.pt-landing .pt-start .pt-q-facts {
+  font-size: 1rem;
+}
+@media (max-width: 47.99rem) {
+  .pt-landing .pt-start .pt-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-landing .pt-start .pt-card {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--pt-lilac-rule);
+  }
+}
+
+/* ======================================================================================
+   v14 the close (S13): purple; the mark large (about 590 px at 1440); the drawn 3D block is a little larger than its
+   box at rest, so with the box 3.5% past the edge the window's left edge cuts the rim and a sliver of the p's stem
+   (about 5% of the block; at full tilt up to about 9%); the p keeps its bowl and most of its stem; the line and the button to its right
+   ====================================================================================== */
+.pt-landing .pt-close.pt-section {
+  position: relative;
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  background: var(--pt-close-glow), var(--pt-close-bg);
+  text-align: left;
+  overflow: clip;
+  --close-logo: clamp(15rem, 41vw, 40rem);
+}
+.pt-landing .pt-close .pt-logo--close {
+  position: absolute;
+  left: calc(var(--close-logo) * -0.035);
+  top: 50%;
+  width: var(--close-logo);
+  aspect-ratio: 1;
+  margin: 0;
+  transform: translateY(-50%);
+}
+.pt-landing .pt-close-grid {
+  position: static;
+  display: grid;
+  min-height: calc(var(--close-logo) * 0.78);
+  align-items: center;
+}
+.pt-landing .pt-close-copy {
+  position: relative;
+  z-index: 1;
+  /* clear of the drawn block's right edge (about 0.96 of the box from the window's edge) plus air */
+  margin-left: max(0px, calc(var(--close-logo) * 0.96 + 2.75rem - (100vw - min(100vw - 2 * var(--pt-gutter), 76rem)) / 2));
+}
+.pt-landing .pt-close .pt-close-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 0.4rem + 5.2vw, 5.5rem);
+  line-height: 1.02;
+  color: var(--pt-hero-ink);
+}
+.pt-landing .pt-close .pt-close-copy p {
+  max-width: 34rem;
+  margin: 1.1rem 0 1.75rem;
+  font-size: 1.125rem;
+  color: var(--pt-hero-soft);
+}
+.pt-landing .pt-close .pt-actions {
+  justify-content: flex-start;
+}
+@media (max-width: 47.99rem) {
+  /* phones: the mark large above the line, cut by the left edge too */
+  .pt-landing .pt-close.pt-section {
+    --close-logo: min(78vw, 22rem);
+    padding-top: calc(var(--close-logo) * 0.92 + 1rem);
+  }
+  .pt-landing .pt-close .pt-logo--close {
+    top: 2.5rem;
+    transform: none;
+  }
+  .pt-landing .pt-close-grid {
+    min-height: 0;
+  }
+  .pt-landing .pt-close-copy {
+    margin-left: 0;
+  }
+}
+
+/* ======================================================================================
+   v14 wayfinder and footer on the dark ground
+   ====================================================================================== */
+.pt-landing .pt-wayfinder {
+  background: var(--pt-header-bg);
+  border-color: transparent;
+  --pt-focus: var(--pt-amber);
+}
+.pt-landing .pt-wf-list a {
+  color: var(--pt-hero-faint);
+}
+.pt-landing .pt-wf-list a:hover {
+  color: var(--pt-hero-ink);
+}
+.pt-landing .pt-wf-list a[aria-current='true'],
+.pt-landing .pt-wf-list a[aria-current='location'] {
+  background: var(--pt-hero-ghost);
+  border-color: transparent;
+  color: var(--pt-hero-ink);
+}
+.pt-landing .pt-wayfinder .pt-btn-primary {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 10px;
+  background: var(--pt-amber);
+  border-color: var(--pt-amber);
+  color: var(--pt-line-ink);
+}
+.pt-landing.pt-footer {
+  background: var(--pt-footer-bg);
+  color: var(--pt-footer-ink);
+  --pt-ink-2: var(--pt-footer-ink);
+  --pt-ink: var(--pt-hero-ink);
+  --pt-focus: var(--pt-amber);
+}
+.pt-landing.pt-footer a {
+  color: var(--pt-footer-ink);
+}
+.pt-landing.pt-footer a:hover {
+  color: var(--pt-hero-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-landing .pt-draft,
+  .pt-landing .pt-rail::after,
+  .pt-landing .pt-stn::before,
+  .pt-landing .pt-btn,
+  .pt-landing .pt-screen-play {
+    transition: none;
+  }
+}
+
+/* ======================================================================================
+   S12: the Knowledge scene (Okf.astro, okf.ts). One picture in three moments; the same objects travel. The HTML is
+   moment 3 (data-step="3"). T12 (fix 5): without JavaScript and in print every moment is shown, stacked, the lights of
+   moment 3 on; nothing in the scene is hidden. With JavaScript on a screen from 72rem: one grid, every moment in the
+   same cells, so the scene never changes height (fix 1: the plans fill the stage, their caption right under them);
+   moving parts use transform and opacity only. With JavaScript below 72rem: the moments are tabs (fix 4).
+   ====================================================================================== */
+.pt-landing .pt-okf.pt-section {
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  background: var(--pt-paper);
+  color: var(--pt-ink);
+}
+.pt-landing .okf-head {
+  display: grid;
+  gap: 1rem 4rem;
+  align-items: end;
+}
+.pt-landing .okf-head .pt-strip-title {
+  color: var(--pt-ink);
+  font-size: clamp(2.4rem, 1.4rem + 3vw, 4rem);
+}
+.pt-landing .okf-lead {
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--pt-ink-2);
+  text-wrap: pretty;
+}
+@media (min-width: 64rem) {
+  .pt-landing .okf-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+/* the stepper (with JavaScript on a screen) */
+.pt-landing .okf-steps {
+  display: none;
+}
+@media screen {
+  .pt-js .pt-landing .okf-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2.25rem;
+    scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 0.75rem);
+  }
+}
+.pt-landing .okf-step,
+.pt-landing .okf-play,
+.pt-landing .okf-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem 0 0.5rem;
+  border: 1.5px solid var(--pt-control-line);
+  border-radius: 999px;
+  background: var(--pt-surface);
+  color: var(--pt-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.pt-landing .okf-step-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pt-purple-text) 12%, transparent);
+  color: var(--pt-purple-text);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+.pt-landing .okf-step[aria-pressed='true'] {
+  border-color: var(--pt-purple-text);
+  background: var(--pt-purple-text);
+  color: var(--pt-paper);
+}
+.pt-landing .okf-step[aria-pressed='true'] .okf-step-n {
+  background: var(--pt-amber);
+  color: var(--pt-line-ink);
+}
+.pt-landing .okf-play {
+  margin-left: auto;
+  padding: 0 1rem 0 0.85rem;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--pt-purple-text) 9%, transparent);
+  color: var(--pt-purple-text);
+}
+.pt-landing .okf-play[hidden],
+.pt-landing .okf-next-row[hidden] {
+  display: none;
+}
+.pt-landing .okf-play svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.pt-landing .okf-play path {
+  display: none;
+}
+.pt-landing .okf-play[data-state='playing'] .i-pause,
+.pt-landing .okf-play[data-state='paused'] .i-play,
+.pt-landing .okf-play[data-state='done'] .i-replay {
+  display: block;
+}
+.pt-landing .okf-step:focus-visible,
+.pt-landing .okf-play:focus-visible,
+.pt-landing .okf-next:focus-visible {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 3px;
+}
+.pt-landing .okf-next-row {
+  margin-top: 1.25rem;
+}
+.pt-landing .okf-next {
+  padding: 0 1.1rem;
+  border-color: var(--pt-purple-text);
+  background: var(--pt-purple-text);
+  color: var(--pt-paper);
+}
+
+/* ---- the objects ---- */
+.pt-landing .okf-stage {
+  position: relative;
+  margin-top: 1.5rem;
+  --okf-panel: color-mix(in srgb, var(--pt-purple-text) 5%, var(--pt-surface));
+  --okf-edge: color-mix(in srgb, var(--pt-purple-text) 22%, transparent);
+  /* moment 3: every file she reads in a soft light, the files that answer in strong amber (fix 2) */
+  --okf-read: color-mix(in srgb, var(--pt-amber) 17%, transparent);
+  --okf-lit: color-mix(in srgb, var(--pt-amber) 62%, transparent);
+}
+.pt-landing .okf-m1 {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.pt-landing .okf-board {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.pt-landing .okf-plan {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding: 1.1rem 1.1rem 1.25rem;
+}
+.pt-landing .okf-plan::before,
+.pt-landing .okf-suite::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 18px;
+  background: var(--okf-panel);
+  border: 1.5px solid var(--okf-edge);
+}
+.pt-landing .okf-plan-h {
+  display: grid;
+  gap: 0.1rem;
+}
+.pt-landing .okf-plan-h span,
+.pt-landing .okf-suite-k {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-plan-h b,
+.pt-landing .okf-suite-h b {
+  display: inline-block;
+  justify-self: start;
+  font-family: var(--pt-font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.015em;
+  transform-origin: 0 50%;
+}
+.pt-landing .okf-suite {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.85rem;
+}
+.pt-landing .okf-suite::before {
+  border: 1.5px solid var(--okf-edge);
+  background: var(--pt-surface);
+  border-radius: 14px;
+}
+.pt-landing .okf-suite--open::before {
+  border: 2px solid var(--pt-amber);
+}
+.pt-landing .okf-suite-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+.pt-landing .okf-suite-h b {
+  font-size: 1.05rem;
+}
+.pt-landing .okf-open {
+  align-self: center;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--pt-amber);
+  color: var(--pt-line-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.pt-landing .okf-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pt-landing .okf-tile {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 4.6rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--okf-edge);
+  background: var(--pt-surface);
+  color: var(--pt-purple-text);
+  font-family: var(--pt-font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  transform-origin: 0 50%;
+}
+.pt-landing .okf-tile small {
+  font-family: var(--sl-font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-tile--req {
+  background: var(--pt-amber);
+  border-color: var(--pt-amber);
+  color: var(--pt-line-ink);
+}
+.pt-landing .okf-tile--req small {
+  color: var(--pt-line-ink);
+}
+.pt-landing .okf-tile--run {
+  border-color: color-mix(in srgb, #1e9e62 55%, transparent);
+  color: var(--pt-ink);
+}
+.pt-landing .okf-tile--bug {
+  border-color: color-mix(in srgb, #d6453d 55%, transparent);
+  color: var(--pt-ink);
+}
+.pt-landing .okf-cap {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--pt-ink-2);
+  text-wrap: pretty;
+}
+.pt-landing .okf-cap b {
+  color: var(--pt-ink);
+}
+.pt-landing .okf-cap-3 {
+  display: none;
+}
+.pt-landing .okf-sync {
+  display: inline-block;
+  margin-right: 0.6rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  background: var(--pt-purple);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.pt-landing .okf-tree,
+.pt-landing .okf-file,
+.pt-landing .okf-req {
+  margin: 0;
+  border-radius: 16px;
+  border: 1.5px solid var(--okf-edge);
+  background: var(--pt-surface);
+  box-shadow: var(--pt-lift-small);
+}
+.pt-landing .okf-tree {
+  padding: 0.9rem 0.9rem 0.75rem;
+}
+.pt-landing .okf-repo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.pt-landing .okf-repo code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--pt-purple-text);
+}
+.pt-landing .okf-ico {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.pt-landing .okf-repo .okf-ico {
+  color: var(--pt-amber);
+  fill: color-mix(in srgb, var(--pt-amber) 30%, transparent);
+}
+.pt-landing .okf-okf {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-okf b {
+  color: var(--pt-ink);
+}
+.pt-landing .okf-ro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pt-purple-text) 12%, transparent);
+  color: var(--pt-purple-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.pt-landing .okf-rows {
+  margin-top: 0.6rem;
+  font-family: var(--pt-font-mono);
+  font-size: 0.8125rem;
+}
+.pt-landing .okf-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.375rem;
+  padding: 0 0.4rem 0 1.1rem;
+  white-space: nowrap;
+}
+.pt-landing .okf-row::before {
+  /* the light of moment 3: soft on every file she reads, strong amber on the files that answer */
+  content: '';
+  position: absolute;
+  inset: 1px 0;
+  z-index: 0;
+  border-radius: 6px;
+  background: var(--okf-read);
+}
+.pt-landing .okf-row.okf-lit::before {
+  background: var(--okf-lit);
+}
+.pt-landing .okf-row.okf-dir::before {
+  content: none;
+}
+.pt-landing .okf-row > * {
+  position: relative;
+}
+.pt-landing .okf-dir {
+  padding-left: 0.2rem;
+  font-weight: 700;
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-fname {
+  color: var(--pt-ink);
+}
+.pt-landing .okf-fnote {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--sl-font);
+  font-size: 0.75rem;
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-dots {
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-bar {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--okf-edge);
+}
+.pt-landing .okf-bar code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-code {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 0;
+  background: none;
+  font-family: var(--pt-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--pt-ink);
+}
+.pt-landing .okf-code code {
+  display: block;
+  white-space: normal;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+.pt-landing .okf-l {
+  position: relative;
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  min-height: 1.25rem;
+  /* wrapped lines hang under the line's text, as an editor with word wrap shows them */
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+.pt-landing .okf-l[data-pin] {
+  padding-right: 1.75rem;
+}
+.pt-landing .okf-l--fence {
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-l--h {
+  font-weight: 800;
+}
+.pt-landing .okf-k {
+  color: var(--pt-purple-text);
+  font-weight: 700;
+}
+/* the callouts: amber letters in a rounded square (fix 3: the steps are numbers in circles) */
+.pt-landing .okf-pin {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 5px;
+  background: var(--pt-amber);
+  color: var(--pt-line-ink);
+  font-family: var(--sl-font);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+.pt-landing .okf-l .okf-pin {
+  position: absolute;
+  right: 0;
+  top: 0;
+  text-indent: 0;
+}
+@media (max-width: 71.99rem) {
+  /* phones: the pins sit in the file's right margin, so they never push a line to wrap */
+  .pt-landing .okf-l[data-pin] {
+    padding-right: 0;
+  }
+  .pt-landing .okf-l .okf-pin {
+    right: -0.75rem;
+  }
+}
+.pt-landing .okf-notes {
+  display: grid;
+  gap: 0.75rem;
+  counter-reset: none;
+}
+.pt-landing .okf-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.55rem;
+  align-items: center;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+/* the badge sits on the label's line, centred on it (fix 3) */
+.pt-landing .okf-note .okf-pin {
+  grid-row: 1;
+  align-self: center;
+}
+.pt-landing .okf-note b {
+  grid-row: 1;
+  color: var(--pt-ink);
+}
+.pt-landing .okf-note span {
+  grid-column: 2;
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-leads {
+  display: none;
+}
+.pt-landing .okf-lit-box {
+  position: relative;
+}
+.pt-landing .okf-lit-box::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 17px;
+  box-shadow:
+    0 0 0 3px var(--pt-amber),
+    0 18px 40px color-mix(in srgb, var(--pt-amber) 25%, transparent);
+  pointer-events: none;
+}
+.pt-landing .okf-qa {
+  display: grid;
+  gap: 0.75rem;
+  align-items: center;
+}
+.pt-landing .okf-qa .ac--snippet {
+  min-width: 0;
+}
+.pt-landing .okf-arrow {
+  display: none;
+}
+.pt-landing .okf-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--pt-ink-2);
+}
+.pt-landing .okf-facts > span::before {
+  content: '';
+  display: inline-block;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin: 0 0.5rem 0.15rem 0;
+  border-radius: 50%;
+  background: var(--pt-amber);
+}
+
+/* ---- the stacked picture (no JavaScript, print, and the base of the phone tabs): every moment shown, in order, the
+   lights of moment 3 on ---- */
+.pt-landing .okf-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.pt-landing .okf-cap-2 {
+  margin-top: 1rem;
+}
+.pt-landing .okf-side {
+  display: grid;
+  gap: 1.25rem;
+}
+.pt-landing .okf-ro {
+  display: inline-flex;
+}
+/* wide screens without JavaScript, and print: the three plans in a row, the tree, the file and its notes side by side */
+@media (min-width: 72rem) {
+  .pt-landing .okf-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pt-landing .okf-stage {
+    display: grid;
+    grid-template-columns: minmax(12.5rem, 1fr) 28.5rem minmax(17rem, 1.3fr);
+    column-gap: 1.75rem;
+    row-gap: 1.25rem;
+    align-items: start;
+  }
+  .pt-landing .okf-m1,
+  .pt-landing .okf-cap-2,
+  .pt-landing .okf-qa {
+    grid-column: 1 / -1;
+  }
+  .pt-landing .okf-tree {
+    grid-column: 1;
+  }
+  .pt-landing .okf-file {
+    grid-column: 2;
+  }
+  .pt-landing .okf-side {
+    grid-column: 3;
+  }
+  .pt-landing .okf-code {
+    overflow-wrap: normal;
+    font-size: 0.84375rem;
+  }
+  .pt-landing .okf-file .okf-l {
+    white-space: pre;
+    padding-left: 0;
+    text-indent: 0;
+  }
+  /* the requirement's file is narrower at 1100: its lines wrap, hanging */
+  .pt-landing .okf-req .okf-code {
+    font-size: 0.8125rem;
+  }
+  .pt-landing .okf-qa {
+    grid-template-columns: minmax(0, 23rem) 3rem minmax(0, 1fr);
+  }
+  .pt-landing .okf-arrow {
+    display: block;
+    height: 3px;
+    background: var(--pt-amber);
+    border-radius: 2px;
+    position: relative;
+  }
+  .pt-landing .okf-arrow::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: -5px;
+    border: 6.5px solid transparent;
+    border-left: 9px solid var(--pt-amber);
+    border-right: 0;
+  }
+  .pt-landing .okf-board .okf-tile {
+    min-width: 5.75rem;
+    min-height: 3.5rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 1.1875rem;
+  }
+  .pt-landing .okf-board .okf-tile small {
+    font-size: 0.8125rem;
+  }
+  .pt-landing .okf-plan {
+    gap: 1.1rem;
+    padding: 1.35rem 1.35rem 1.5rem;
+  }
+  .pt-landing .okf-plan-h b {
+    font-size: 1.5rem;
+  }
+  .pt-landing .okf-suite-h b {
+    font-size: 1.2rem;
+  }
+  .pt-landing .okf-cap-1 {
+    font-size: 1.375rem;
+  }
+}
+
+/* ---- with JavaScript, on a screen from 72rem: one grid, the moments in the same cells ---- */
+@media screen and (min-width: 72rem) {
+  .pt-js .pt-landing .okf-stage {
+    grid-template-rows: 36rem 10rem;
+    align-items: stretch;
+  }
+  .pt-js .pt-landing .okf-m1 {
+    display: contents;
+  }
+  /* moment 1 fills the stage: the plans as tall as the cell, their caption right under them (fix 1) */
+  .pt-js .pt-landing .okf-board {
+    grid-area: 1 / 1 / 2 / 4;
+    align-self: stretch;
+    align-content: stretch;
+  }
+  .pt-js .pt-landing .okf-plan {
+    grid-template-rows: auto 1fr auto;
+    align-content: stretch;
+  }
+  .pt-js .pt-landing .okf-suite {
+    align-content: start;
+  }
+  .pt-js .pt-landing .okf-tree {
+    grid-area: 1 / 1 / 2 / 2;
+    align-self: start;
+  }
+  .pt-js .pt-landing .okf-file {
+    grid-area: 1 / 2 / 2 / 3;
+    align-self: start;
+  }
+  .pt-js .pt-landing .okf-side {
+    grid-area: 1 / 3 / 2 / 4;
+    position: relative;
+    display: block;
+  }
+  .pt-js .pt-landing .okf-leads {
+    display: block;
+    position: absolute;
+    left: -1.75rem;
+    top: 0;
+    width: calc(1.75rem + 3rem);
+    height: 35rem;
+    overflow: visible;
+  }
+  .pt-js .pt-landing .okf-leads path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+  .pt-js .pt-landing .okf-lead-l {
+    stroke: var(--pt-ink-2);
+    stroke-width: 1.25;
+    stroke-dasharray: 3 3;
+  }
+  .pt-js .pt-landing .okf-rel {
+    stroke: var(--pt-purple-text);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .pt-js .pt-landing .okf-rel-lit {
+    stroke: var(--pt-amber);
+    opacity: 0;
+  }
+  .pt-js .pt-landing .okf-notes {
+    display: block;
+  }
+  .pt-js .pt-landing .okf-note {
+    position: absolute;
+    left: 3rem;
+    right: 0;
+  }
+  .pt-js .pt-landing .okf-note-1 {
+    top: 40px;
+  }
+  .pt-js .pt-landing .okf-note-2 {
+    top: 100px;
+  }
+  .pt-js .pt-landing .okf-note-3 {
+    top: 166px;
+  }
+  .pt-js .pt-landing .okf-note-4 {
+    top: 240px;
+  }
+  .pt-js .pt-landing .okf-req {
+    position: absolute;
+    left: 3rem;
+    right: 0;
+    top: 340px;
+  }
+  .pt-js .pt-landing .okf-cap-1 {
+    grid-area: 2 / 1 / 3 / 4;
+    align-self: start;
+  }
+  .pt-js .pt-landing .okf-cap-2,
+  .pt-js .pt-landing .okf-qa {
+    grid-area: 2 / 1 / 3 / 4;
+    align-self: center;
+    margin: 0;
+  }
+
+  /* ---- moments: what each one shows (transform and opacity only) ---- */
+  .pt-js .pt-landing .okf-row::before,
+  .pt-js .pt-landing .okf-lit-box::after {
+    opacity: 0;
+  }
+  .pt-js .pt-landing .okf-board [data-to] {
+    transition:
+      transform 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.2s;
+  }
+  .pt-js .pt-landing .okf-plan::before,
+  .pt-js .pt-landing .okf-suite::before,
+  .pt-js .pt-landing .okf-fade,
+  .pt-js .pt-landing .okf-cap,
+  .pt-js .pt-landing .okf-qa,
+  .pt-js .pt-landing .okf-ro,
+  .pt-js .pt-landing .okf-tree,
+  .pt-js .pt-landing .okf-side,
+  .pt-js .pt-landing .okf-row,
+  .pt-js .pt-landing .okf-row::before,
+  .pt-js .pt-landing .okf-lit-box::after,
+  .pt-js .pt-landing .okf-rel-lit {
+    transition: opacity 0.35s;
+  }
+  .pt-js .pt-landing .okf-file,
+  .pt-js .pt-landing .okf-req {
+    transform-origin: 0 0;
+    transition:
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.3s;
+  }
+  /* moment 1: only the plans */
+  .pt-js .pt-landing [data-step='1'] :is(.okf-tree, .okf-side, .okf-cap-2, .okf-qa, .okf-ro),
+  .pt-js .pt-landing [data-step='1'] .okf-file {
+    opacity: 0;
+  }
+  .pt-js .pt-landing [data-step='1'] .okf-file,
+  .pt-js .pt-landing [data-step='1'] .okf-req {
+    transform: translate(var(--fx, 0), var(--fy, 0)) scale(var(--fs, 0.1));
+  }
+  /* moments 2 and 3: the plans' frames fade, their objects fly into the tree, the file opens from its row */
+  .pt-js .pt-landing :is([data-step='2'], [data-step='3']) .okf-plan::before,
+  .pt-js .pt-landing :is([data-step='2'], [data-step='3']) .okf-suite::before,
+  .pt-js .pt-landing :is([data-step='2'], [data-step='3']) :is(.okf-fade, .okf-cap-1) {
+    opacity: 0;
+  }
+  .pt-js .pt-landing :is([data-step='2'], [data-step='3']) .okf-board {
+    pointer-events: none;
+  }
+  .pt-js .pt-landing :is([data-step='2'], [data-step='3']) .okf-board [data-to] {
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--s, 1));
+    opacity: 0;
+    transition:
+      transform 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.25s 0.8s;
+  }
+  .pt-js .pt-landing [data-step='2'] :is(.okf-tree, .okf-side) {
+    transition: opacity 0.45s 0.55s;
+  }
+  .pt-js .pt-landing [data-step='2'] .okf-file {
+    transition:
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s,
+      opacity 0.3s 0.75s;
+  }
+  .pt-js .pt-landing [data-step='2'] .okf-req {
+    transition:
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.1s,
+      opacity 0.3s 1.1s;
+  }
+  .pt-js .pt-landing [data-step='2'] .okf-cap-2 {
+    transition: opacity 0.4s 0.3s;
+  }
+  .pt-js .pt-landing :is([data-step='1'], [data-step='3']) .okf-cap-2,
+  .pt-js .pt-landing :is([data-step='1'], [data-step='2']) :is(.okf-qa, .okf-ro) {
+    opacity: 0;
+  }
+  /* moment 3: every file she reads lights up, the files that answer most, along their links; the answer comes out */
+  .pt-js .pt-landing [data-step='3'] .okf-qa {
+    transition: opacity 0.5s 0.15s;
+  }
+  .pt-js .pt-landing [data-step='3'] .okf-row::before {
+    opacity: 1;
+    transition: opacity 0.4s 0.5s;
+  }
+  .pt-js .pt-landing [data-step='3'] .okf-lit-box::after,
+  .pt-js .pt-landing [data-step='3'] .okf-rel-lit {
+    opacity: 1;
+    transition: opacity 0.45s 0.9s;
+  }
+  .pt-js .pt-landing .okf-still,
+  .pt-js .pt-landing .okf-still *,
+  .pt-js .pt-landing .okf-still *::before,
+  .pt-js .pt-landing .okf-still *::after {
+    transition: none !important;
+  }
+  .pt-js .pt-landing .okf-measure :is([data-to], [data-from]) {
+    transform: none !important;
+  }
+}
+
+/* ---- with JavaScript, on a screen below 72rem: the moments are tabs, one at a time (fix 4) ---- */
+@keyframes okf-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@media screen and (max-width: 71.99rem) {
+  .pt-js .pt-landing .okf-steps {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  .pt-js .pt-landing .okf-step {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+  .pt-js .pt-landing [data-step='1'] :is(.okf-cap-2, .okf-cap-3, .okf-tree, .okf-file, .okf-side, .okf-qa),
+  .pt-js .pt-landing [data-step='2'] :is(.okf-m1, .okf-cap-3, .okf-qa, .okf-tree),
+  .pt-js .pt-landing [data-step='3'] :is(.okf-m1, .okf-cap-2, .okf-file, .okf-side) {
+    display: none;
+  }
+  .pt-js .pt-landing [data-step='3'] .okf-cap-3 {
+    display: block;
+  }
+  .pt-js .pt-landing .okf-cap-2 {
+    margin-top: 0;
+  }
+  /* moment 2 writes the files; moment 3 lights them */
+  .pt-js .pt-landing [data-step='2'] .okf-row::before,
+  .pt-js .pt-landing [data-step='2'] .okf-lit-box::after {
+    opacity: 0;
+  }
+}
+@media screen and (max-width: 71.99rem) and (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing .okf-stage > * {
+    animation: okf-in 0.4s var(--pt-ease) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-landing .okf-stage *,
+  .pt-landing .okf-stage *::before,
+  .pt-landing .okf-stage *::after {
+    transition: none !important;
+  }
+}
+@media print {
+  .pt-landing .okf-steps,
+  .pt-landing .okf-next-row {
+    display: none !important;
+  }
+}
+
+/* The two buttons of a row never touch; section titles use the display face. */
+.pt-landing .pt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.pt-landing .pt-h2 {
+  font-family: var(--pt-font-display);
+  font-weight: var(--pt-display-weight);
+}
+
+/* ======================================================================================
+   T12 (critique fixes; odd task pt8n-site-final-new-org T12). Numbers are the fix numbers of the critique.
+   These rules come last: they restyle the v14 parts above.
+   ====================================================================================== */
+
+/* ---- 7. the hero at 1440x900: the whole Alicia panel above the fold (tighter top, a shorter panel) ---- */
+@media (min-width: 64rem) {
+  .pt-landing.pt-hero {
+    padding-block: 1.25rem 2rem;
+  }
+  .pt-landing .pt-hero-title {
+    font-size: clamp(2.6rem, 0.6rem + 4.1vw, 4.375rem);
+    line-height: 1.04;
+  }
+  .pt-landing.pt-hero .pt-lead {
+    margin-top: 0.85rem;
+  }
+  .pt-landing.pt-hero .pt-actions {
+    margin-top: 1.1rem;
+  }
+  .pt-landing.pt-hero .pt-btn {
+    min-height: 3rem;
+  }
+  .pt-landing .pt-stage-wrap {
+    margin-top: 1.5rem;
+  }
+  .pt-landing.pt-hero .ac .ac-win {
+    --ac-height: clamp(26rem, 100svh - 28.5rem, 35rem);
+  }
+}
+
+/* ---- 6 and 7. her drafts: four places wait from the arrival (never a blank column); the one left out stays,
+   struck through, tagged "Left out" (no hole) ---- */
+.pt-landing .pt-drafts-col {
+  display: none;
+}
+@media (min-width: 68.75rem) {
+  .pt-landing .pt-drafts-col {
+    display: grid;
+    grid-column: 3;
+    grid-row: 1;
+    align-content: center;
+    gap: 0.75rem;
+    max-width: 16.5rem;
+  }
+  .pt-landing .pt-drafts-col .pt-drafts {
+    display: grid;
+    grid-column: auto;
+    grid-row: auto;
+    gap: 0.75rem;
+    max-width: none;
+  }
+}
+.pt-landing .pt-drafts-h {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pt-hero-faint);
+}
+.pt-landing .pt-draft {
+  position: relative;
+  border: 2px solid transparent;
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s,
+    background-color 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+  transition-delay: calc(var(--i) * 90ms);
+}
+.pt-landing .pt-draft > * {
+  transition: opacity 0.35s calc(var(--i) * 90ms + 0.15s);
+}
+/* waiting: an empty place, dashed, the same size as the card it will hold */
+.pt-landing [data-stage='analysis'] .pt-draft {
+  opacity: 1;
+  transform: none;
+  background: transparent;
+  border: 2px dashed color-mix(in srgb, var(--pt-hero-ink) 30%, transparent);
+  box-shadow: none;
+}
+.pt-landing [data-stage='analysis'] .pt-draft > * {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-landing [data-pt-stage]:not([data-ac-live]) .pt-draft {
+    opacity: 1;
+    background: transparent;
+    border: 2px dashed color-mix(in srgb, var(--pt-hero-ink) 30%, transparent);
+    box-shadow: none;
+  }
+  .pt-js .pt-landing [data-pt-stage]:not([data-ac-live]) .pt-draft > * {
+    opacity: 0;
+  }
+}
+.pt-landing .pt-st-out {
+  display: none !important;
+  background: color-mix(in srgb, #1d1420 10%, #fff);
+  color: #4a3646;
+}
+.pt-landing :is([data-stage='minus'], [data-stage='created']) .pt-draft.is-out {
+  opacity: 1;
+  transform: none;
+  background: #ede3ec;
+  box-shadow: none;
+}
+.pt-landing :is([data-stage='minus'], [data-stage='created']) .pt-draft.is-out b {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: #5e4d62;
+}
+.pt-landing :is([data-stage='minus'], [data-stage='created']) .pt-draft.is-out .pt-st-d {
+  display: none;
+}
+.pt-landing :is([data-stage='minus'], [data-stage='created']) .pt-draft.is-out .pt-st-out {
+  display: inline-block !important;
+}
+
+/* ---- 8. phones: the facts read as centred lines, each dot right before its words ---- */
+@media (max-width: 47.99rem) {
+  .pt-landing.pt-hero .pt-hero-facts {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+  }
+  .pt-landing .pt-hero-facts li {
+    display: block;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .pt-landing .pt-hero-facts li::before {
+    display: inline-block;
+    vertical-align: 0.2em;
+    margin: 0 0.5rem 0 0;
+  }
+}
+
+/* ---- 10. the line's pictures: square, readable, nothing cut ---- */
+.pt-landing .pt-stn-pic {
+  height: auto;
+  aspect-ratio: 1;
+  display: grid;
+  align-content: center;
+}
+.pt-landing .pt-stn-pic img {
+  object-position: 0 0;
+}
+.pt-landing .pt-stn-story {
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+}
+.pt-landing .pt-stn-pic--drafts {
+  padding: 0.5rem;
+  background: #f7f5f7;
+}
+.pt-landing .pt-stn-pic--drafts .ac.ac--snippet .ac-win--snippet {
+  box-shadow: none;
+  background: transparent;
+}
+.pt-landing .pt-stn-pic--drafts .ac-msg {
+  margin: 0;
+}
+.pt-landing .pt-stn-pic--dock {
+  padding: 0.75rem;
+  background: #f3f6fb;
+}
+.pt-landing .pt-dock {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem 0.85rem;
+  border: 2px solid #9cc7f0;
+  border-radius: 14px;
+  background: #fff;
+  color: #1f1f1f;
+  font-family: var(--sl-font);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.pt-landing .pt-dock-bar {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+.pt-landing .pt-dock-run {
+  display: grid;
+  gap: 0.2rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid #6bb700;
+}
+.pt-landing .pt-dock-run b {
+  font-weight: 650;
+}
+.pt-landing .pt-dock-run span {
+  color: #5c5c5c;
+}
+.pt-landing .pt-dock-run strong {
+  font-size: 0.9375rem;
+  font-weight: 750;
+}
+.pt-landing .pt-dock-run u {
+  text-underline-offset: 2px;
+}
+
+/* ---- 9. the films: larger thumbnails of the legible part, a plain frame, the whole title and line ---- */
+.pt-landing .pt-film-item .pt-clip-line {
+  display: block;
+  -webkit-line-clamp: none;
+  overflow: visible;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.pt-landing .pt-film-item .pt-clip-title {
+  text-wrap: pretty;
+}
+.pt-landing .pt-film-item .pt-clip-frame {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--pt-films-rule);
+}
+@media (min-width: 64rem) {
+  .pt-landing .pt-screening {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  }
+  .pt-landing .pt-clip.pt-film-item {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .pt-landing .pt-film-item .pt-clip-line {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
+/* phones: the four films in one row that scrolls sideways, a fade at the edge says there is more */
+@media (max-width: 63.99rem) {
+  .pt-landing .pt-watch .pt-films {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pt-gutter));
+    padding: 0.25rem 3rem 0.5rem var(--pt-gutter);
+    scroll-padding-inline: var(--pt-gutter);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+  .pt-landing .pt-watch .pt-films::-webkit-scrollbar {
+    display: none;
+  }
+  .pt-landing .pt-watch .pt-films > li {
+    flex: none;
+    width: min(16.5rem, 74vw);
+    scroll-snap-align: start;
+  }
+  .pt-landing .pt-clip.pt-film-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: 0.6rem;
+    height: 100%;
+    align-content: start;
+  }
+  .pt-landing .pt-film-item .pt-clip-frame {
+    grid-row: auto;
+  }
+  .pt-landing .pt-film-item .pt-clip-line {
+    font-size: 0.875rem;
+  }
+}
+
+/* ---- 14. Start here in the dark theme: a dark band (the lilac glared between the dark bands); 16. the roles are
+   links that look like links: an arrow that moves, the whole area takes the hover ---- */
+.pt-landing .pt-start.pt-section {
+  background: var(--pt-lilac);
+  --pt-purple-text: var(--pt-start-accent);
+  --pt-focus: var(--pt-start-accent);
+  --pt-surface: var(--pt-start-surface);
+  --pt-paper: var(--pt-start-surface);
+}
+.pt-landing .pt-start .pt-cards {
+  border-top-color: var(--pt-start-accent);
+}
+.pt-landing .pt-start .pt-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding-right: 1.5rem;
+  border-radius: 0 0 12px 12px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.pt-landing .pt-start .pt-card-t {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--pt-start-accent);
+}
+.pt-landing .pt-start .pt-card-go {
+  font-family: var(--sl-font);
+  font-weight: 700;
+  transition: transform 0.2s var(--pt-ease);
+}
+.pt-landing .pt-start .pt-card:hover {
+  background: color-mix(in srgb, var(--pt-start-accent) 9%, transparent);
+}
+.pt-landing .pt-start .pt-card:hover .pt-card-t {
+  text-decoration: none;
+}
+.pt-landing .pt-start .pt-card:hover .pt-card-go {
+  transform: translateX(4px);
+}
+.pt-landing .pt-start .pt-card:focus-visible {
+  outline: 2px solid var(--pt-start-accent);
+  outline-offset: 2px;
+}
+@media (min-width: 48rem) {
+  .pt-landing .pt-start .pt-card {
+    padding: 1.4rem 1.25rem 1.6rem;
+  }
+}
+/* phones: the four roles two by two */
+@media (max-width: 47.99rem) {
+  .pt-landing .pt-start .pt-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+  }
+  .pt-landing .pt-start .pt-card {
+    padding: 0.85rem 0.5rem 0.9rem 0;
+    border-radius: 0;
+  }
+  .pt-landing .pt-start .pt-card-t {
+    justify-content: space-between;
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+  .pt-landing .pt-start .pt-card-d {
+    font-size: 0.9375rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-landing .pt-start .pt-card-go {
+    transition: none;
+  }
+}
+
+/* ---- 11 and 12. the close: the mark cut by the left edge only. Desktop: the band as tall as the mark (no cut at the
+   top or bottom). Phones: the mark in the flow above the headline, its own space, in every mode ---- */
+.pt-landing .pt-close.pt-section {
+  --close-logo: clamp(15rem, 36vw, 36rem);
+}
+.pt-landing .pt-close-grid {
+  min-height: calc(var(--close-logo) * 1.12);
+}
+@media (max-width: 47.99rem) {
+  .pt-landing .pt-close.pt-section {
+    --close-logo: min(70vw, 20rem);
+    /* the drawn block is a little larger than its box, and tilts: room above it, so only the left edge cuts it */
+    padding-top: calc(var(--close-logo) * 0.14 + 1.25rem);
+  }
+  .pt-landing .pt-close-grid {
+    min-height: 0;
+  }
+  .pt-landing .pt-close .pt-logo--close {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 0 0 calc(var(--close-logo) * 0.12) calc(-1 * var(--pt-gutter) - var(--close-logo) * 0.05);
+  }
+}
+
+/* ---- 15. the explorer's titles: one line each, on one baseline ---- */
+@media (min-width: 64rem) {
+  .pt-js .pt-landing .pt-x-grid {
+    grid-template-columns: repeat(6, auto);
+    justify-content: space-between;
+    column-gap: clamp(0.75rem, 1.4vw, 1.5rem);
+  }
+  .pt-js .pt-landing .pt-x-tab {
+    align-items: flex-end;
+    padding-inline: 0.1rem;
+    font-size: clamp(0.875rem, 0.55rem + 0.5vw, 1rem);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+
+/* ---- 17. phones: "Get it" sits in the header row (no second bar); the page's progress runs along the header. The
+   home page's main pane drops its isolation there (landing.css loads on the home page only), so the bar can sit over
+   the header; no landing layer reaches the header's z-index (10) ---- */
+@media (max-width: 29.99rem) {
+  .main-pane:has(.pt-landing) {
+    isolation: auto;
+  }
+  .pt-js .pt-landing .pt-wayfinder {
+    top: 0;
+    z-index: 11;
+    height: var(--sl-nav-height);
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+  }
+  .pt-landing .pt-wayfinder .pt-wf-inner {
+    height: var(--sl-nav-height);
+    justify-content: flex-end;
+    padding-right: 3.25rem;
+  }
+  .pt-landing .pt-wf-list {
+    display: none;
+  }
+  .pt-landing .pt-wayfinder .pt-btn-primary {
+    pointer-events: auto;
+    min-height: 2.75rem;
+  }
+}
+
+/* ---- 25. touch-size screens: every control at least 44 px ---- */
+@media (max-width: 51.25rem) {
+  .pt-landing.pt-footer a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .pt-landing .okf-step,
+  .pt-landing .okf-play,
+  .pt-landing .okf-next,
+  .pt-landing .pt-go-detail > summary {
+    min-height: 44px;
+  }
+}
+
+/* ---- 4. phones: shorter bands (the page stays well under its old 10,000 px at 390) ---- */
+@media (max-width: 39.99rem) {
+  .pt-landing.pt-hero .ac .ac-win {
+    --ac-height: 31rem;
+  }
+  .pt-landing .pt-line,
+  .pt-landing .pt-okf.pt-section,
+  .pt-landing .pt-watch.pt-section,
+  .pt-landing .pt-start.pt-section {
+    padding-block: 2.75rem;
+  }
+}
+/* phones: the line's four stations in one row that scrolls sideways (the rail runs along it), a fade says there is more */
+@media (max-width: 47.99rem) {
+  .pt-landing .pt-rail {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pt-gutter));
+    padding: 0 3rem 1.5rem var(--pt-gutter);
+    scroll-padding-inline: var(--pt-gutter);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+  .pt-landing .pt-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .pt-landing .pt-rail::before,
+  .pt-landing .pt-rail::after {
+    left: var(--pt-gutter);
+    right: auto;
+    top: 17px;
+    bottom: auto;
+    width: calc(4 * min(17rem, 76vw) + 3rem);
+    height: 6px;
+  }
+  .pt-landing .pt-rail::after {
+    transform-origin: 0 50%;
+  }
+  .pt-js .pt-landing .pt-line:not(.is-drawn) .pt-rail::after {
+    transform: scaleX(0);
+  }
+  .pt-landing .pt-stn {
+    flex: none;
+    width: min(17rem, 76vw);
+    padding: 4rem 0 0;
+    scroll-snap-align: start;
+  }
+  .pt-landing .pt-stn p {
+    min-height: 4.4em;
+  }
+  .pt-landing .pt-stn-pic {
+    height: auto;
+  }
+}
+
+/* ---- 1. the Knowledge scene's plans: the suites list their test cases with titles (fuller plans, more presence); with
+   JavaScript from 72rem the plans fill the stage, the suite at the top, the plan's other objects at its foot ---- */
+.pt-landing .okf-cases {
+  display: grid;
+  gap: 0.4rem;
+}
+.pt-landing .okf-tile--row {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.75rem;
+}
+.pt-landing .okf-tile--row .okf-id {
+  flex: none;
+}
+.pt-landing .okf-tile--row .okf-tt {
+  font-family: var(--sl-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pt-ink);
+}
+@media (min-width: 72rem) {
+  .pt-landing .okf-board .okf-tile--row {
+    min-width: 0;
+    min-height: 2.6rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 1.0625rem;
+  }
+  .pt-landing .okf-board .okf-tile--row .okf-tt {
+    font-size: 1rem;
+  }
+}
+@media screen and (min-width: 72rem) {
+  .pt-js .pt-landing .okf-suite {
+    align-self: start;
+  }
+  .pt-js .pt-landing .okf-plan > .okf-tiles {
+    align-self: end;
+  }
+}
+@media (max-width: 71.99rem) {
+  .pt-landing .okf-tile--row {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.65rem;
+  }
+}
+
+/* ---- 4. phones: the three plans side by side in a row that scrolls (a fade says there is more); with JavaScript the
+   repository's tree shows once, in moment 3, lit, and the open file once, in moment 2 ---- */
+@media (max-width: 47.99rem) {
+  .pt-landing .okf-board {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pt-gutter));
+    padding: 0 3rem 0.25rem var(--pt-gutter);
+    scroll-padding-inline: var(--pt-gutter);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+  .pt-landing .okf-board::-webkit-scrollbar {
+    display: none;
+  }
+  .pt-landing .okf-plan {
+    flex: none;
+    width: min(19.5rem, 82vw);
+    scroll-snap-align: start;
+  }
+}
+
+/* ---- 10. the pictures' own text keeps its size (the station's sentence rule does not reach into them) ---- */
+.pt-landing .pt-stn .pt-stn-pic p {
+  min-height: 0;
+  margin-top: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.pt-landing .pt-stn-pic--drafts .ac {
+  font-size: 13px;
+}
+.pt-landing .pt-stn-pic--drafts .ac .ac-p {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.pt-landing .pt-stn-pic--drafts .ac .ac-p + .ac-p,
+.pt-landing .pt-stn-pic--drafts .ac .ac-list + .ac-p {
+  margin-top: 0.4rem;
+}
+.pt-landing .pt-stn-pic--drafts .ac .ac-li {
+  font-size: 13px;
+}
+.pt-landing .pt-stn .pt-dock-bar {
+  font-size: 0.9375rem;
+}
+.pt-landing .pt-dock {
+  align-self: center;
+  align-content: start;
+}

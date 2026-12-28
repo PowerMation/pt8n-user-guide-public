@@ -15,7 +15,7 @@ AI agents can perform your test cases in a real browser, step by step, like a te
 
 **What you need**
 - A machine with **Docker**: macOS, Linux or Windows.
-- The machine can reach your app, and the Power Testmation services (see 1.5).
+- The machine can reach your app, and the PT8N services (see 1.5).
 
 **Steps**
 1. Open **Power Testmation** > **Runners**.
@@ -24,7 +24,7 @@ AI agents can perform your test cases in a real browser, step by step, like a te
 4. Paste the command in a terminal on the machine, in PowerShell on Windows, and run it.
 5. Back in the hub, choose **Refresh**. The new runner appears in the list.
 
-![The Runners hub: two runners, one of them paused, and the licence line](img/s13-runners.png)
+![The Runners hub: three runners, one of them paused, and the licence line](img/s13-runners.png)
 
 **Good to know**
 - **The command holds a one-time enrollment code.** It's valid for a short time and only once. If it runs out, the dialog gives you a new one. Don't share the command.
@@ -76,7 +76,7 @@ Before you start:
 2. Choose the agent's name, then **Run in [Env: Staging]** (or another environment).
 3. The run appears in the **live run dock**.
 
-![A test case's ⋯ menu: the agents, each with Run in [Env: ...]](img/s16-agent-menu.jpg)
+![A test case's ⋯ menu: the agent Checkout explorer, with Run in [Env: Staging]](img/s16-agent-menu.jpg)
 
 > **No agents in the menu?** If the plan has no environment yet, the menu shows **Select test environment** instead. Choose it, tick the environments the plan uses, and choose **Ok**.
 
@@ -86,10 +86,10 @@ You can also ask Alicia: "Run test case 15412 in Staging." or "Run this suite in
 
 The dock lists your runs, newest first, and follows each one live:
 - **Waiting and queued:** "Waiting for the runner…", or the run's place in the queue, until a runner takes it. **Cancel** stops it.
-- **Running:** which runner took it ("Running on Rana"), with the test case, environment and agent, and each step as the agent takes it.
+- **Running:** which runner took it ("Running on Mars"), with the test case, environment and agent, and each step as the agent takes it.
 - **Done:** the verdict (**PASSED** or **FAILED**), the agent's own sentence about what happened, and its steps. The row is tinted by the outcome. **View results** opens the full result (4.4), and **Dismiss** removes the row.
 
-![The live run dock while an agent runs test case 15431 on the runner Rana](img/s16-run-dock.jpg)
+![The live run dock while an agent runs test case 15586 on the runner Mars](img/s16-run-dock.jpg)
 
 ![The same run, done: the verdict, the agent's sentence and its steps](img/s16a-run-done.jpg)
 
@@ -129,7 +129,7 @@ In a supervised session, you tell an agent in plain words what to do, watch it w
 
 ![Starting a supervised session: environment and the instruction for the agent](img/s17-session-start.jpg)
 
-![A session with two turns: the first attempt, then the tester steers the agent to the right address and it completes the task](img/s17a-session-turns.jpg)
+![A session with two turns: the agent finds the price, then the tester asks a precise question and it answers](img/s17a-session-turns.jpg)
 
 **Saving**
 

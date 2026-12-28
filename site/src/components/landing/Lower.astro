@@ -1,0 +1,230 @@
+---
+// The lower page (brief v12), the original sections from main:
+//   #watch   "See it in action": Meet Alicia (0:25) featured, the other three films small beside it; his line
+//   #start   "Start here": his four roles and one "All examples" link (v13, F8: the demo is in #watch, the guide in the
+//            hero and the closing band); How it works, Learn by example and Questions as closed disclosures; under
+//            them, shown, one line with the price, the licence address and his Azure Test Plans line
+//   closing  his "Try PT8N free for 30 days" ("free" with the marker underline), the large 3D mark beside it (v14)
+// v14: the films as a screening area on the near-black band (S14: one large screen, the four films beside it); Start
+// here on lilac,
+// the roles in four columns under a purple rule (no boxes); the purple close with the mark.
+// Plus the one shared video <dialog>: film cards are links to the MP4, which landing.ts opens in the dialog.
+import { Image, getImage } from 'astro:assets';
+import { films } from '../../data/films.mjs';
+import { MARKETPLACE } from './links.mjs';
+import HowItWorks from './Loop.astro';
+import pt8nSvg from './logo3d/pt8n.svg?raw';
+import boltSvg from './logo3d/bolt.svg?raw';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const brand = import.meta.env.PT_BRAND === 'bolt' ? 'bolt' : 't8n';
+// The four house films (public/media/films/). S14: their posters are frames of the films themselves where the product
+// UI is whole, centred and readable (src/assets/landing/poster-*.jpg, extracted with ffmpeg: meet-alicia 5.5 s,
+// watch-every-run 23 s, record-once 35 s, knowledge-sync 31 s).
+const posters = import.meta.glob<{ default: ImageMetadata }>('../../assets/landing/poster-*.jpg', { eager: true });
+const posterOf = (file: string) => {
+  const hit = posters[`../../assets/landing/poster-${file}.jpg`];
+  if (!hit) throw new Error(`No poster for the film ${file}`);
+  return hit.default;
+};
+// T12 (fix 9): the list's thumbnails are the legible part of each poster, cropped (src/assets/landing/thumb-*.jpg)
+const thumbs = import.meta.glob<{ default: ImageMetadata }>('../../assets/landing/thumb-*.jpg', { eager: true });
+const thumbOf = (file: string) => {
+  const hit = thumbs[`../../assets/landing/thumb-${file}.jpg`];
+  if (!hit) throw new Error(`No thumbnail for the film ${file}`);
+  return hit.default;
+};
+const screenPosters = await Promise.all(films.map(async (f) => (await getImage({ src: posterOf(f.file), width: 1280, format: 'webp', quality: 82 })).src));
+// his "Start here" and "Learn by example" cards (main), verbatim
+const roles = [
+  ['Azure DevOps admin', 'Install, access, Knowledge and runners.', '/start/admin/'],
+  ['QA lead', 'Plans, suites, environments and regression planning.', '/start/qa-lead/'],
+  ['QA tester', 'Write test cases with Alicia and run them.', '/start/tester/'],
+  ['Developer', 'Playwright export and the coding agents.', '/start/developer/'],
+];
+const examples = [
+  ['Set up the project', 'Environments, user stories and the Knowledge repository.', '/examples/01-set-up-the-project/'],
+  ['Alicia writes test cases from a user story', 'Scope analysis, drafts, review and create.', '/examples/03-test-cases-from-a-user-story/'],
+  ['Run website tests with an AI agent', 'One test case from its menu, then a whole suite from the chat.', '/examples/09-agent-run-website/'],
+  ['All 11 examples', 'With short reading paths by topic.', '/examples/'],
+];
+// his five questions (main), verbatim; answers may hold a link [text, path]
+const questions: [string, string, [string, string]?][] = [
+  ['Do our testers need the Azure Test Plans licence?', 'No. Each user needs only the Basic access level in Azure DevOps, plus a PT8N licence. See', ['What you need', '/guide/01-getting-started/#12-what-you-need']],
+  ['Which Azure DevOps does it work with?', 'Azure DevOps Services, the cloud version on dev.azure.com.'],
+  ['Where do the AI agents run?', 'On runners: Docker containers that you host. You only need one if you want agents to run tests. See', ['Running tests with AI agents', '/guide/04-running-tests/']],
+  ['Is there a free trial?', 'Yes, 30 days from the first time someone in your organization opens PT8N. The Knowledge add-on has its own free 30-day trial.'],
+  ['Does Alicia answer in my language?', 'Yes. Alicia answers in the language you write in.'],
+];
+const play = 'M3.5 1.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L4.4 1.3a.6.6 0 0 0-.9.5z';
+---
+
+<section id="watch" class="pt-section pt-watch" aria-labelledby="pt-watch-h">
+  <div class="pt-container">
+    <div class="pt-films-head">
+      <h2 id="pt-watch-h" class="pt-display pt-strip-title">See it in action</h2>
+      <p>Try the <a href={`${base}/demo/`}>interactive demo</a> of Alicia, or watch the <a href={`${base}/videos/`}>short films</a>.</p>
+    </div>
+    {/* S14: a screening area. The selected film on one large 16:9 screen; the four films beside it as a list. Without
+        JavaScript the screen is a plain video (controls) and each film is a link to its MP4; with it, a film in the list
+        selects the screen, and the big play button plays it there, with sound. Nothing starts by itself. */}
+    <div class="pt-screening" data-pt-screening>
+      <div class="pt-screen">
+        <video
+          class="pt-screen-v"
+          controls
+          preload="none"
+          playsinline
+          muted
+          poster={screenPosters[0]}
+          width="1920"
+          height="1080"
+          src={`${base}/media/films/${films[0].file}.mp4`}
+          aria-label={films[0].title}
+          data-pt-screen-video
+        ></video>
+        <button type="button" class="pt-screen-play" data-pt-screen-play hidden aria-label={`Play ${films[0].title} (${films[0].length}), with sound`}>
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d={play} fill="currentColor" /></svg>
+        </button>
+        <p class="pt-screen-cap" aria-live="polite">
+          <b data-pt-screen-title>{films[0].title}</b>
+          <span data-pt-screen-len>{films[0].length}</span>
+        </p>
+      </div>
+      <ol class="pt-films" aria-label="Films">
+        {
+          films.map((f, i) => (
+            <li>
+              <a
+                class:list={['pt-clip', 'pt-film-item', { 'pt-film-featured': i === 0 }]}
+                href={`${base}/media/films/${f.file}.mp4`}
+                data-pt-film-src={`${base}/media/films/${f.file}.mp4`}
+                data-pt-poster={screenPosters[i]}
+                data-pt-title={f.title}
+                data-pt-length={f.length}
+                aria-current={i === 0 ? 'true' : undefined}
+              >
+                <span class="pt-clip-frame">
+                  <Image src={thumbOf(f.file)} alt="" widths={[320, 640]} sizes="(min-width: 64rem) 11.5rem, 16.5rem" loading="lazy" />
+                </span>
+                <span class="pt-clip-text">
+                  <span class="pt-clip-title">{f.title}</span>
+                  <span class="pt-clip-line">{f.line}</span>
+                </span>
+                <span class="pt-clip-len">
+                  <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true">
+                    <path d={play} fill="currentColor" />
+                  </svg>
+                  <span class="pt-sr">, </span>
+                  {f.length}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="pt-section pt-grain pt-start" aria-labelledby="pt-start-h">
+  <div class="pt-container">
+    <h2 id="pt-start-h" class="pt-h2 pt-strip-h">Start here</h2>
+    <ul class="pt-cards">
+      {
+        roles.map(([t, d, href]) => (
+          <li>
+            <a class="pt-card" href={`${base}${href}`}>
+              <span class="pt-card-t">
+                {t}
+                <span class="pt-card-go" aria-hidden="true">→</span>
+              </span>
+              <span class="pt-card-d">{d}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {/* v13 (F8): one link under the roles */}
+    <p class="pt-go-links">
+      <a class="pt-more" href={`${base}/examples/`}>All examples <span aria-hidden="true">→</span></a>
+    </p>
+    <div class="pt-go-details">
+      <HowItWorks />
+      <details id="learn" class="pt-go-detail">
+        <summary>Learn by example</summary>
+        <p class="pt-start-lead">Eleven walkthroughs recorded in a real Azure DevOps project, from an empty project to agent runs and a Playwright export.</p>
+        <ul class="pt-exlist">
+          {
+            examples.map(([t, d, href]) => (
+              <li>
+                <a href={`${base}${href}`}>{t}</a>
+                <span>{d}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <details id="questions" class="pt-go-detail">
+        <summary>Questions</summary>
+        <div class="pt-faq pt-faq-list">
+          {
+            questions.map(([q, a, link]) => (
+              <details class="pt-faq-item">
+                <summary>{q}</summary>
+                <div class="pt-faq-a">
+                  <p>
+                    {a}
+                    {link && (
+                      <>
+                        {' '}
+                        <a href={`${base}${link[1]}`}>{link[0]}</a>.
+                      </>
+                    )}
+                  </p>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </details>
+    </div>
+    {/* v13 (F8): the price, the licence address and his Azure Test Plans line, in one line under the Questions, shown
+        (the Marketplace listing and publisher are explained once, in the footer: F9) */}
+    <p class="pt-q-facts">
+      <span><strong>$45 per user per month</strong> after a 30-day trial.</span>
+      <span>To buy a licence: <a href="mailto:sales@powert8n.com">sales@powert8n.com</a></span>
+      <span class="pt-go-atp">Using Azure Test Plans today? See <a href={`${base}/compare/`}>how PT8N compares</a> and how to <a href={`${base}/azure-test-plans/`}>bring your suites over</a>.</span>
+    </p>
+  </div>
+</section>
+
+<section class="pt-section pt-band-purple pt-close" aria-labelledby="pt-close-h" data-pt-draw>
+  <div class="pt-container pt-close-grid">
+    {/* the mark, whole here: it lands once when the band comes into view (3D with mount.ts; the flat mark's glyphs drop
+        in with CSS where WebGL is missing), then follows the mouse (S13); decorative */}
+    <div class:list={['pt-logo', 'pt-logo--close', 'pt-close-logo', `pt-close-logo--${brand}`]} data-pt-logo3d data-mark={brand === 'bolt' ? 'bolt' : 'pt8n'} aria-hidden="true" set:html={brand === 'bolt' ? boltSvg : pt8nSvg} />
+    <div class="pt-close-copy">
+      <h2 id="pt-close-h" class="pt-display pt-close-title">Try PT8N <span class="pt-ul pt-ul-close">free</span> for 30 days</h2>
+      <p>Install it from the Visual Studio Marketplace.</p>
+      <div class="pt-actions">
+        <a class="pt-btn pt-btn-primary" href={MARKETPLACE}>Get it on the Marketplace</a>
+        <a class="pt-btn pt-btn-ghost" href={`${base}/guide/01-getting-started/`}>Read the getting started guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* The footer is rendered outside <main> by PageFrame.astro (a real contentinfo landmark). */}
+
+<dialog class="pt-dialog" aria-labelledby="pt-dialog-title" data-pt-dialog>
+  <div class="pt-dialog-bar">
+    <p id="pt-dialog-title" class="pt-dialog-title"></p>
+    <span class="pt-dialog-len" data-pt-dialog-len></span>
+    <button class="pt-dialog-close" type="button" aria-label="Close the video" data-pt-dialog-close>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+  {/* muted until a film opens (landing.ts unmutes films; loops stay muted) */}
+  <video controls preload="none" playsinline muted poster={`${base}/media/films/meet-alicia.jpg`} width="1920" height="1080"></video>
+</dialog>

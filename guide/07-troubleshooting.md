@@ -8,7 +8,7 @@ Find the message you see, or the symptom, and follow its fix. If nothing here he
 
 | You see | What it means | What to do |
 |---|---|---|
-| A message asking you to **"grant access to https://www.powert8n.ai/"** | Your browser can't reach Alicia. Usually a company proxy or firewall blocks it. | Ask your IT team to allow the three Power Testmation addresses in 1.5. Then reload the page. |
+| A message asking you to **"grant access to https://www.powert8n.ai/"** | Your browser can't reach Alicia. Usually a company proxy or firewall blocks it. | Ask your IT team to allow the three PT8N addresses in 1.5. Then reload the page. |
 | Alicia, Knowledge or the Runners hub don't load, but Azure DevOps works | One of the three addresses is blocked. | Same as above: check all three addresses in 1.5, not only `www.powert8n.ai`. |
 
 ## 7.2 Licence
@@ -25,7 +25,7 @@ The line next to **Sync knowledge**, under **Test Plan Details**, says what's wr
 
 | The line starts with | What to do | Who |
 |---|---|---|
-| "This organization's knowledge trial has ended, or it has no knowledge licence, or you are not in its list of knowledge users" | Email **sales@powert8n.com** for a Knowledge licence, or to be added to its users. Check the Power Testmation licence is valid too. | Org admin |
+| "This organization's knowledge trial has ended, or it has no knowledge licence, or you are not in its list of knowledge users" | Email **sales@powert8n.com** for a Knowledge licence, or to be added to its users. Check the PT8N licence is valid too. | Org admin |
 | "The knowledge licence of this organization could not be checked just now" | Nothing is wrong on your side. Choose **Check again** in a moment. Write to support if it keeps happening. | Anyone |
 | "The extension's Azure DevOps token lacks a scope knowledge needs" | Authorize the extension's **Code (read and write)** permission (5.3), then reload the page. | Org admin |
 | "This project has no pt8n-alicia-knowledge repository" | Create the empty repository (5.4), or give the person **Read** on it (5.5). | Project admin |

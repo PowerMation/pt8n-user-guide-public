@@ -14,13 +14,13 @@ Open the plan **PT8N website**, open the **Alicia** tab and ask:
 
 > Export the whole PT8N website plan as a Playwright project called pt8n-website-tests.
 
-Alicia first says what she'll export ("I'll export 6 test cases from 1 plan in 5 folders"), builds the project, and then posts **Your Playwright project is ready to download**:
+Alicia resolves which test cases that means ("Resolving the test case scope…"), builds the project, and then posts **Your Playwright project is ready to download**. (In earlier releases she first said in one line what she would export, for example "I'll export 6 test cases from 1 plan in 5 folders"; this time she went straight to the result.)
 
-![Alicia's export message: 6 test skeletons, 5 suites, azure-pipelines.yml, first steps and the download link](img/11a-export-ready.jpg)
+![Alicia's export message: 8 test skeletons, 5 suites, azure-pipelines.yml, first steps and the download link](img/11a-export-ready.jpg)
 
 The message says what's in the project and what to do next:
 
-- **pt8n-website-tests** holds 6 test skeletons, one per test case, and the plan's 5 suites. They are placeholders, not automated tests yet: you or your coding agent write each one.
+- **pt8n-website-tests** holds 8 test skeletons, one per test case, from the plan's 5 suites. They are placeholders, not automated tests yet: you or your coding agent write each one.
 - An Azure DevOps pipeline, `azure-pipelines.yml`, is included.
 - First steps, the `.env` settings (`BASE_URL`, your own personal access token as `AGENT_AZDO_PAT`), and `npm run agent` to start your coding agent.
 - The project includes a Knowledge skill. Because this project is synced (example 04), run `npm run knowledge -- pull` in the project to feed it.
@@ -33,19 +33,23 @@ Choose **Click here to download pt8n-website-tests.zip**. In the dialog, leave *
 
 Without the token, the zip holds no credentials, so it's safe to keep or share. You add your own personal access token in `.env` (guide 6.3).
 
+(For this run we closed the dialog with **Cancel** and didn't download the zip, so step 3 describes the layout the export produces, guide 6.4, filled in with this plan's test cases.)
+
 ### 3. What's in the zip
 
-`pt8n-website-tests.zip` holds 180 files. The ones you work with:
+The ones you work with in `pt8n-website-tests.zip`:
 
 ```
 pt8n-website-tests/
 ├── tests/                 # One placeholder per test case
-│   ├── TM-15495.spec.ts   # Verify main navigation links open successfully
-│   ├── TM-15496.spec.ts   # Verify the home page explains Power Testmation and displays navigation
-│   ├── TM-15497.spec.ts   # Verify the Product page explains Alicia, AI agent runs, and Knowledge
-│   ├── TM-15498.spec.ts   # Verify Legal and Privacy footer links open the correct pages
-│   ├── TM-15499.spec.ts   # Footer shows all its links and the company name on every page
-│   └── TM-15518.spec.ts   # Verify Starter Plan Pricing on Product Page (example 10)
+│   ├── TM-15585.spec.ts   # Verify the home page explains PT8N and displays the main navigation
+│   ├── TM-15586.spec.ts   # Verify that the Home, Product, and Contact navigation links open successfully
+│   ├── TM-15587.spec.ts   # Verify the Product page explains Alicia, AI agent runs, and Knowledge
+│   ├── TM-15588.spec.ts   # Verify the pricing section displays the price per user per month
+│   ├── TM-15589.spec.ts   # Footer shows the company name on every page
+│   ├── TM-15590.spec.ts   # Verify Legal and Privacy links open the correct pages
+│   ├── TM-15591.spec.ts   # Verify legal-page footer links are valid and navigable
+│   └── TM-15615.spec.ts   # Verify Power Testmation Starter pricing (example 10)
 ├── test-plan/scope.json   # The exported plan, suites and steps
 ├── src/                   # Azure DevOps client, page objects, helpers, fixtures
 ├── tools/                 # Agent config generator, Knowledge reader, env-keys
@@ -58,17 +62,17 @@ pt8n-website-tests/
 └── README.md
 ```
 
-Each test file is tagged with its plan, suite and test case (`@plan:15464`, `@suite:15473`, `@TM:15495`), so results can go back to the right test case. The body is a `test.fixme` with a TODO that tells you how to print the steps:
+Each test file is tagged with its plan, suite and test case (for #15586: `@plan:15554`, `@suite:15565`, `@TM:15586`), so results can go back to the right test case. The body is a `test.fixme` with a TODO that tells you how to print the steps:
 
 ```ts
-test.fixme('Verify main navigation links open successfully', { tag: '@TM:15495' }, async ({ page }) => {
-  // TODO: Implement test case TM:15495. Either command prints its steps and expected results:
-  //   npm run knowledge -- case 15495     (offline, from the knowledge bundle in .knowledge/)
-  //   npm run ado -- get-test-case 15495  (from Azure DevOps, with the credential in .env)
+test.fixme('Verify that the Home, Product, and Contact navigation links open successfully', { tag: '@TM:15586' }, async ({ page }) => {
+  // TODO: Implement test case TM:15586. Either command prints its steps and expected results:
+  //   npm run knowledge -- case 15586     (offline, from the knowledge bundle in .knowledge/)
+  //   npm run ado -- get-test-case 15586  (from Azure DevOps, with the credential in .env)
 });
 ```
 
-`.env` ships with `AGENT_AZDO_PAT` and `AGENT_AZDO_TOKEN` empty, because we left the session token cleared. `BASE_URL` is there but commented out, so tests go to `http://localhost:3000` until you set it.
+With the session token left cleared, `.env` ships with `AGENT_AZDO_PAT` and `AGENT_AZDO_TOKEN` empty. `BASE_URL` is there but commented out, so tests go to `http://localhost:3000` until you set it.
 
 ### 4. Set it up and write the tests
 
@@ -88,7 +92,7 @@ This part runs on your own computer, so it isn't recorded here.
 | Item | Result |
 |---|---|
 | Project | `pt8n-website-tests.zip` |
-| Tests | 6 placeholders (`tests/TM-<id>.spec.ts`), one per test case in *PT8N website*, from 5 suites |
+| Tests | 8 placeholders (`tests/TM-<id>.spec.ts`), one per test case in *PT8N website*, from 5 suites |
 | Pipeline | `azure-pipelines.yml` |
 | Credentials | None (session token left cleared) |
 

@@ -40,7 +40,7 @@ Select a **static** suite, then tell Alicia what to test. You can give her:
 
 2. **Drafts:** when you approve, she drafts the test cases, with a description, preconditions, steps and expected results. They're only drafts: nothing is created yet.
 
-   ![One of Alicia's drafted test cases, with "These are drafts only; nothing has been created."](img/s10b-alicia-drafts.png)
+   ![One of Alicia's drafted test cases, with "Please confirm whether you authorize creating these three test cases in suite #15402."](img/s10b-alicia-drafts.png)
 
 3. **Your review:** ask for changes if you want ("add a case for an expired card", "merge cases 2 and 3").
 4. **Create:** when you say yes, she creates them in the selected suite. They appear in the **Plan suites** tab.
@@ -88,7 +88,7 @@ For example: "Create a suite called *Payments* under *Checkout*, and move the ca
 3. She lists the duplicates she found, with the reason, and recommends which one to keep.
 4. When you agree, she links each duplicate to the one you keep with a **Duplicate Of** link. Nothing is deleted.
 
-![Alicia's duplicate check in the Login suite: her three questions, then one pair of semantic duplicates and her recommendation](img/s12-alicia-duplicates.png)
+![Alicia's duplicate check in the Environments suite: her three questions, then one pair of semantic duplicates and her recommendation](img/s12-alicia-duplicates.png)
 
 > **With Knowledge** (section 5), Alicia can look for duplicates across the whole project, not only in one suite.
 

@@ -1,0 +1,42 @@
+---
+// Starlight MarkdownContent override: the image-zoom plugin's own override (tap-to-zoom for every image), plus compact
+// frames for tall and wide captures on pages written in Markdown (the guide, the examples, the tour), and the examples
+// index as a list of cards (examples-index.ts). See
+// src/data/captures.mjs. MDX pages (the home page, the demo) render untouched.
+import StarlightMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro';
+import { frameTallCaptures } from './frame.mjs';
+import { examplesIndex } from './examples-index';
+
+const route = Astro.locals.starlightRoute;
+const markdown = /\.md$/.test(route.entry?.filePath ?? '');
+const framed0 = markdown ? frameTallCaptures(await Astro.slots.render('default'), route.id) : '';
+// T12 (fix 21): the examples index's table, as a list of cards
+const html = route.id === 'examples' ? await examplesIndex(framed0) : framed0;
+const framed = html.includes('data-pt-cap');
+---
+
+<ImageZoom />
+<StarlightMarkdownContent>{markdown ? <Fragment set:html={html} /> : <slot />}</StarlightMarkdownContent>
+{
+  framed && (
+    <dialog class="pt-capview" aria-label="Full capture" data-pagefind-ignore>
+      <div class="pt-capview-bar">
+        <p class="pt-capview-title" />
+        <button type="button" class="pt-capview-close" data-pt-capview-close>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          Close
+        </button>
+      </div>
+      <div class="pt-capview-scroll" tabindex="0">
+        <img class="pt-capview-img" alt="" decoding="async" />
+      </div>
+    </dialog>
+  )
+}
+
+<script>
+  import './captures.ts';
+</script>

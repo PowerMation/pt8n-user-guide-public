@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 344" width="344" height="344" role="img" aria-label="PT8N">
+  <title>PT8N</title>
+  <!-- Rebuilt by tools/trace-bolt.py from the 344 px raster logo (no vector source exists): potrace 1.16 trace,
+       then fitted primitives. Box gradient: quadratic least-squares fit along the diagonal (rms R 4.5,
+       G 4.4, B 0.4). Measured PNG colours: top-left patch #2955F5, bottom-right patch #773CED. -->
+  <defs>
+    <linearGradient id="bolt-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2159F5"/>
+      <stop offset="0.25" stop-color="#3951F3"/>
+      <stop offset="0.5" stop-color="#5049F1"/>
+      <stop offset="0.75" stop-color="#6841EF"/>
+      <stop offset="1" stop-color="#8139ED"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bolt-box" width="344" height="344" rx="91" fill="url(#bolt-gradient)"/>
+
+  <g id="bolt-glyphs" fill="#FFFFFF">
+    <!-- open ring: 270 degrees, outer r 139.6, inner r 98.6, centre (172.02, 171.93), open in the upper-right quadrant -->
+    <path id="bolt-ring" d="M172.02 32.34A139.6 139.6 0 1 0 311.61 171.93L270.62 171.93A98.6 98.6 0 1 1 172.02 73.33Z"/>
+    <!-- lightning bolt through the centre; its lower tip is cut on the ring's inner circle -->
+    <path id="bolt-bolt" d="M178.42 71.9L132.24 176L178.85 176L150.8 268.23L151.98 268.48L228.04 147.75L178.99 147.75L212.87 81.36Z"/>
+  </g>
+</svg>

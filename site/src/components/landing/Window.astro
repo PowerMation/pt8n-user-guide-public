@@ -1,0 +1,18 @@
+---
+// A product window: a quiet title bar and the layered ink shadow ("lift"). The media goes in the slot.
+// Extra attributes (data-step, …) go on the window element.
+interface Props {
+  label?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['pt-window', className]} {...rest}>
+  <div class="pt-window-bar" aria-hidden="true">
+    <span class="pt-window-dots"><i></i><i></i><i></i></span>
+    {label && <span class="pt-window-url">{label}</span>}
+  </div>
+  <div class="pt-window-body"><slot /></div>
+</div>

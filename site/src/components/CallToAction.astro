@@ -4,7 +4,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section class="cta not-content">
-  <h2>Try Power Testmation free for 30 days</h2>
+  <h2>Try PT8N free for 30 days</h2>
   <p>Install it from the Visual Studio Marketplace. The trial starts when your team first opens it.</p>
   <div class="buttons">
     <a class="primary" href="https://marketplace.visualstudio.com/items?itemName=hu-it.pt8n">Get it on the Marketplace</a>
@@ -16,13 +16,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .cta {
     margin-block: 4rem 2rem;
     padding: 2.5rem 2rem;
-    border-radius: var(--pt-radius);
-    background: var(--pt-gradient);
-    color: #fff;
+    border-radius: 16px;
+    background: var(--pt-purple);
+    color: var(--pt-on-purple);
     text-align: center;
   }
   h2 {
-    color: #fff;
+    color: var(--pt-on-purple);
     font-size: var(--sl-text-3xl);
     margin-bottom: 0.5rem;
   }
@@ -44,11 +44,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     text-decoration: none;
   }
   .primary {
-    background: #fff;
-    color: #304fe8;
+    background: var(--pt-on-purple);
+    color: var(--pt-purple);
   }
   .secondary {
-    border: 1px solid rgb(255 255 255 / 0.7);
-    color: #fff;
+    border: 1px solid var(--pt-on-purple-line);
+    color: var(--pt-on-purple);
   }
 </style>

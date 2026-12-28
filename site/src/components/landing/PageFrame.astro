@@ -1,0 +1,16 @@
+---
+// Starlight PageFrame override: Starlight's own frame, plus, on the home page only, the landing footer AFTER the
+// frame, so it sits outside <main> and is a real contentinfo landmark (Starlight's Footer slot is inside <main>).
+import Default from '@astrojs/starlight/components/PageFrame.astro';
+import SiteFooter from './SiteFooter.astro';
+
+const { id } = Astro.locals.starlightRoute;
+const isHome = id === '' || id === 'index';
+---
+
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+</Default>
+{isHome && <SiteFooter />}

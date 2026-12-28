@@ -1,10 +1,10 @@
 # 1. Getting started
 
-> **Who does this:** the Azure DevOps admin installs and licenses Power Testmation (steps 1.3 to 1.5). Everyone reads the tour (1.6) and their own quick path (1.7).
+> **Who does this:** the Azure DevOps admin installs and licenses PT8N (steps 1.3 to 1.5). Everyone reads the tour (1.6) and their own quick path (1.7).
 
-## 1.1 What Power Testmation is
+## 1.1 What PT8N is
 
-Power Testmation (PT8N) is a test management app that lives inside Azure DevOps.
+PT8N (Power Testmation) is a test management app that lives inside Azure DevOps.
 
 - You manage **test plans, suites, test cases and runs** in Azure DevOps, under a new **Power Testmation** group in the project's left menu.
 - They are stored as ordinary Azure DevOps work items tagged **PowerT8n**, so your boards, queries and permissions work with them.
@@ -17,8 +17,8 @@ Power Testmation (PT8N) is a test management app that lives inside Azure DevOps.
 |---|---|
 | **Azure DevOps Services** | An organization on `dev.azure.com`. |
 | **Basic access level** for each user | That's all. Users **don't** need the Azure Test Plans licence (Basic + Test Plans). |
-| **A Power Testmation licence** | Power Testmation with Alicia is $45 per user per month. A 30-day trial starts when the extension is installed. See 1.4. |
-| **Browser access to the Power Testmation services** | See 1.5. |
+| **A PT8N licence** | PT8N with Alicia is $45 per user per month. A 30-day trial starts when the extension is installed. See 1.4. |
+| **Browser access to the PT8N services** | See 1.5. |
 | **Optional: the Knowledge add-on** | It has its own free 30-day trial. See section 5. |
 | **Optional: a machine with Docker** | Only if you want AI agents to run tests. See section 4. |
 
@@ -42,15 +42,15 @@ Power Testmation (PT8N) is a test management app that lives inside Azure DevOps.
 | Code (read and write) | Knowledge: the sync writes to the `pt8n-alicia-knowledge` repository, and Alicia reads it. |
 | Project and team, Graph, User profile | Reading the project, people and your own profile. |
 
-> **Updating from an older version?** Version 1.0.0.387 added the **Code (read and write)** permission. An organization admin must authorize it once: **Organization settings** > **Extensions**, then under **Action required**, select Power Testmation and authorize the updated permissions. Until then, Knowledge doesn't work (section 5).
+> **Updating from an older version?** Version 1.0.0.387 added the **Code (read and write)** permission. An organization admin must authorize it once: **Organization settings** > **Extensions**, then under **Action required**, select **Power Testmation** and authorize the updated permissions. Until then, Knowledge doesn't work (section 5).
 
 ## 1.4 Licences
 
-**Power Testmation with Alicia**
+**PT8N with Alicia**
 - **Price:** $45 per user per month.
-- **Trial:** 30 days. It starts when the extension is installed, once the first person in the organization signs in and opens Power Testmation.
+- **Trial:** 30 days. It starts when the extension is installed, once the first person in the organization signs in and opens PT8N.
 - **To buy a licence:** email **sales@powert8n.com**.
-- **The licence check:** Power Testmation checks the organization's licence when Alicia connects.
+- **The licence check:** PT8N checks the organization's licence when Alicia connects.
 
 **Without a valid licence** (after the trial, or when the check fails), **Active work** shows a red banner:
 
@@ -61,7 +61,7 @@ Until you get a licence:
 - Actions that need a licence are hidden from the menus.
 
 **Knowledge add-on**
-- Knowledge has **its own licence**, separate from Power Testmation.
+- Knowledge has **its own licence**, separate from PT8N.
 - A free **30-day trial** starts automatically with your organization's first **Sync knowledge**. You don't need to request anything.
 - The price isn't set yet. To keep using Knowledge after the trial, email sales@powert8n.com.
 - Details are in section 5.
@@ -71,9 +71,9 @@ Until you get a licence:
 - The **Runners** hub shows the count on one line, for example `Licence: 1 of 10 runner slots used · 9 free`.
 - Paused and inactive runners keep their slot until you remove them.
 
-## 1.5 Let browsers reach Power Testmation
+## 1.5 Let browsers reach PT8N
 
-Power Testmation runs inside Azure DevOps, but Alicia, Knowledge and agent runs talk to Power Testmation services. If your company filters web traffic, allow these three addresses for everyone who uses Power Testmation. Nothing else is needed:
+PT8N runs inside Azure DevOps, but Alicia, Knowledge and agent runs talk to PT8N services. If your company filters web traffic, allow these three addresses for everyone who uses PT8N. Nothing else is needed:
 
 | Address | Used by |
 |---|---|
@@ -85,14 +85,14 @@ If the browser can't reach Alicia, you see a message that asks you to "grant acc
 
 ## 1.6 A tour of the hubs
 
-Open your project. All of Power Testmation is under **Power Testmation** in the left menu.
+Open your project. All of PT8N is under **Power Testmation** in the left menu.
 
 ![The Power Testmation group in the left menu, with its six hubs](img/s1-hub-menu.png)
 
 | Hub | What you do there |
 |---|---|
 | **Active work** | Your day-to-day page for one test plan. It has two tabs: **Plan suites**, the suite tree and the test cases of the selected suite (**New test case**, **Add existing test case**), and **Alicia**, the chat with your AI tester. Next to them, **Test Plan Details** shows the plan's charts and the **Sync knowledge** button, and **Test Execution Report** shows results. |
-| **Test plans** | The list of your Power Testmation plans. Create one with **New Test plan**, mark favourites, and open a plan in **Active work**. |
+| **Test plans** | The list of your PT8N plans. Create one with **New Test plan**, mark favourites, and open a plan in **Active work**. |
 | **Environments** | The environments you test in (for example Staging or Production) and their variables, such as URLs and test users. |
 | **Custom agents** | The AI agents that run your test cases. |
 | **Runners** | The Docker containers that run the agents, on machines you host. You can start new ones, pause, update and remove them. |
@@ -111,7 +111,7 @@ Open your project. All of Power Testmation is under **Power Testmation** in the 
 **Azure DevOps admin**
 1. Install the extension (1.3). If you're updating, authorize the new permissions.
 2. Make sure each user has the **Basic** access level.
-3. Allow the Power Testmation addresses (1.5).
+3. Allow the PT8N addresses (1.5).
 4. To use Knowledge, create the empty `pt8n-alicia-knowledge` repository in each project and set its permissions (section 5).
 5. To use AI test runs, start a runner on a machine with Docker (section 4).
 

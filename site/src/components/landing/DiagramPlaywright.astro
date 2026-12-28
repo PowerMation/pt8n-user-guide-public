@@ -1,0 +1,35 @@
+---
+// Chapter 5's diagram: what you have in PT8N (the test plan, and the Knowledge Alicia reads) → export → a Playwright
+// project with its agent harness (the one highlighted area: plan → write → check), one file per test case and the
+// Azure Pipelines file → your IDE, where you and the agents write each test. Facts: guide 6 (lines 5, 7), 6.4
+// (72–76, 80–82), 6.5 (95). Drawn with sketch.ts.
+import { sketch, label } from './sketch';
+
+const alt = 'pt-dg-pw-alt';
+const n = (i: number, s: string) => `<g class="pt-dg-n" style="--i:${i}">${s}</g>`;
+
+const T = (() => {
+  const k = sketch(5300);
+  return {
+    vb: '0 0 340 470',
+    svg:
+      n(0, k.box(4, 4, 74, 24, { r: 7 }) + label(41, 21, 'In PT8N', { cls: 't' }) + k.box(4, 28, 332, 70, { r: 14, station: true }) + k.box(18, 44, 140, 38, { r: 8, cls: 'sk p' }) + label(88, 68, 'Test plan', { cls: 's' }) + k.box(182, 44, 140, 38, { r: 8, cls: 'sk p' }) + label(252, 68, 'Knowledge', { cls: 's' })) +
+      `<g style="--i:1">${k.arrow([[96, 106], [91, 126], [96, 146]])}</g>` +
+      n(2, label(112, 132, 'export', { cls: 'n', anchor: 'start', role: 'note' })) +
+      n(3, k.box(4, 156, 150, 24, { r: 7 }) + label(79, 173, 'Playwright project', { cls: 't' }) + k.box(4, 180, 332, 168, { r: 14, cls: 'sk p', station: true })) +
+      n(4, k.hatch(14, 192, 312, 62) + label(28, 216, 'agent harness', { cls: 's b', anchor: 'start' }) + label(28, 238, 'plan → write → check', { cls: 's', anchor: 'start' })) +
+      n(5, label(28, 290, 'tests/', { cls: 'xs mono', anchor: 'start' }) + label(84, 290, 'one file per test case', { cls: 'xs', anchor: 'start' }) + label(28, 322, 'azure-pipelines.yml', { cls: 'xs mono', anchor: 'start' })) +
+      `<g style="--i:6">${k.arrow([[96, 356], [91, 376], [96, 396]])}</g>` +
+      n(7, label(112, 382, 'you and the agents write each test', { cls: 'n', anchor: 'start', role: 'note' }) + k.box(36, 404, 124, 34, { r: 8 }) + label(98, 426, 'Your IDE', { cls: 's' })),
+  };
+})();
+---
+
+<div class="pt-dg pt-dg--pw" data-pt-dg>
+  <ol id={alt} class="pt-sr">
+    <li>From PT8N you export a test plan; the project can also carry a copy of the Knowledge Alicia reads.</li>
+    <li>You get a Playwright project with an agent harness that plans, writes and checks each test, one file per test case, and an Azure Pipelines file.</li>
+    <li>In your IDE, you and the coding agents write each test from its test case.</li>
+  </ol>
+  <svg class="pt-dg-tall" viewBox={T.vb} role="img" aria-labelledby={alt}><Fragment set:html={T.svg} /></svg>
+</div>

@@ -1,0 +1,89 @@
+---
+// The home page's Alicia chat, in the hero (v14, artboard 04 with the requested S9 correction: the chat looks like the
+// real Alicia panel, not like chat bubbles). The product's own panel: the Plan suites / Alicia tabs with their icons
+// and the blue rule, white Alicia cards with the soft shadow and the square top-left corner, grey visitor cards,
+// dotted status cards, the signature line, headings and tables, the input with its placeholder, the new-chat icon,
+// "Low", the clip and the send icon. The script is in src/data/alicia-demo.mjs; the markup in alicia-render.mjs; the
+// behaviour in alicia-chat.ts.
+//
+// In the HTML: the whole first conversation, finished (a user story becomes three test cases, linked). That is what
+// visitors without JavaScript and with reduced motion see. With JavaScript and motion allowed the panel arrives
+// showing the request, the status cards and Alicia's analysis (the later turns are hidden by CSS before first paint),
+// then plays the rest of the conversation once (alicia-chat.ts). The suggested messages stay clickable all the time
+// and take over. The /demo/ page keeps the screenshot walkthrough (AliciaDemo.astro).
+import { icons } from './alicia-icons.mjs';
+import { message, turnHtml } from './alicia-render.mjs';
+import { starters, turns, welcome } from '../../data/alicia-demo.mjs';
+import './alicia-chat.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const icon = (name: keyof typeof icons, cls = '', attrs = '') => {
+  const { em, d } = icons[name];
+  return `<svg class="ac-ico ${cls}" viewBox="0 0 ${em} ${em}" aria-hidden="true" focusable="false" ${attrs}><path transform="matrix(1 0 0 -1 0 ${em})" d="${d}"/></svg>`;
+};
+// branch 1, from the request to the created test cases; the first turn is what the panel shows on arrival
+const branch = ['write', 'write-drafts', 'write-update', 'write-create'];
+const staticTurns = branch
+  .map((id, i) => `<div class="ac-turn${i ? ' ac-later' : ''}" data-ac-turn="${id}">${turnHtml(turns[id])}</div>`)
+  .join('');
+---
+
+<div class="ac not-content" data-ac data-ac-auto>
+  <div class="ac-win">
+    <div class="ac-tabs">
+      <div class="ac-tabs-l" aria-hidden="true">
+        <div class="ac-tab"><span><Fragment set:html={icon('Org')} /><span class="ac-tab-text" data-content="Plan suites">Plan suites</span></span></div>
+        <div class="ac-tab is-sel"><span><Fragment set:html={icon('Insights', 'ac-ico-alicia')} /><span class="ac-tab-text" data-content="Alicia">Alicia</span></span></div>
+      </div>
+      {/* the demo's one control (not product UI): Pause while it plays, Play when paused, Replay when it is done */}
+      <button type="button" class="ac-play" data-ac-play data-state="playing" hidden>
+        <svg class="ac-play-i" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path class="i-pause" d="M4.5 3h2.2v10H4.5zM9.3 3h2.2v10H9.3z" />
+          <path class="i-play" d="M5 2.8v10.4a.6.6 0 0 0 .9.5l8-5.2a.6.6 0 0 0 0-1l-8-5.2a.6.6 0 0 0-.9.5z" />
+          <path class="i-replay" d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7l1.5.5A3.9 3.9 0 1 0 8 4.1V6L4.8 3.3 8 .6z" />
+        </svg>
+        <span data-ac-play-label>Pause</span>
+      </button>
+    </div>
+    <div class="ac-hist" role="log" aria-live="polite" aria-label="Conversation with Alicia (sample data)" tabindex="0" data-ac-log>
+      <Fragment set:html={message('alicia', welcome)} />
+      <div class="ac-static" data-ac-static><Fragment set:html={staticTurns} /></div>
+    </div>
+    <div class="ac-input">
+      {/* the demo's suggested messages, in the input area above the box where a person would type (not product UI) */}
+      <div class="ac-suggest" role="group" aria-label="Suggested messages" data-ac-suggest>
+        <p class="ac-try">Ask Alicia:</p>
+        <div class="ac-chips" data-ac-chips>
+          {starters.map((id) => <button type="button" class="ac-chip" data-ac-ask={id}><span>{turns[id].ask}</span><Fragment set:html={icon('Send', 'ac-chip-send')} /></button>)}
+        </div>
+      </div>
+      <div class="ac-field">
+        <textarea class="ac-ta" rows="3" readonly tabindex="-1" aria-hidden="true" placeholder="Send with (Ctrl+Enter)"></textarea>
+      </div>
+      <div class="ac-bar" aria-hidden="true">
+        <Fragment set:html={icon('ChatInviteFriend', 'ac-pad')} />
+        <div class="ac-bar-r">
+          <span class="ac-effort"><span>Low</span><Fragment set:html={icon('ChevronDownMed')} /></span>
+          <Fragment set:html={icon('Attach', 'ac-pad')} />
+          <span class="ac-send"><Fragment set:html={icon('Send', 'ac-pad', 'data-ac-send-icon')} /></span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="ac-skip" data-ac-skip hidden aria-label="Show the full answer">Skip <span aria-hidden="true">»</span></button>
+  </div>
+  <noscript>
+    <p class="ac-nojs">
+      This sample conversation is written out in full. <a href={`${base}/demo/`}>Open the step-by-step demo</a>
+    </p>
+    <style is:inline>
+      .ac .ac-suggest {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+</div>
+
+<script>
+  import { start } from './alicia-chat';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-ac]')) start(root);
+</script>

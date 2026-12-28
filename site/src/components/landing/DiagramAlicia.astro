@@ -1,0 +1,51 @@
+---
+// Chapter 2's diagram (v10, redrawn with sketch.ts): You ask → Alicia drafts → You approve (the one highlighted area),
+// a return arrow "change it in plain words", and the way into Azure DevOps: "test cases are created only after this"
+// (owner, v10: the promise is about test cases; guide 3.2 steps 1–4, 3.3). Nodes on a grid of three equal columns,
+// the two forward arrows of equal length on one axis.
+import { sketch, label } from './sketch';
+
+const alt = 'pt-dg-alicia-alt';
+const n = (i: number, s: string) => `<g class="pt-dg-n" style="--i:${i}">${s}</g>`;
+type K = ReturnType<typeof sketch>;
+const bubble = (k: K, x: number, y: number) =>
+  k.box(x, y, 100, 56, { r: 12, station: true }) +
+  k.line([[x + 26, y + 56], [x + 18, y + 72], [x + 42, y + 56]]) +
+  [0, 1, 2].map((i) => `<circle class="sk-dot" cx="${x + 32 + i * 18}" cy="${y + 28}" r="3.6" />`).join('');
+const card = (k: K, x: number, y: number) =>
+  k.box(x, y, 100, 72, { r: 10, cls: 'sk p', station: true }) +
+  k.line([[x + 14, y + 22], [x + 80, y + 22]], { cls: 'sk-soft' }) +
+  k.line([[x + 14, y + 37], [x + 86, y + 37]], { cls: 'sk-soft' }) +
+  k.line([[x + 14, y + 52], [x + 64, y + 52]], { cls: 'sk-soft' });
+const gate = (k: K, x: number, y: number) =>
+  k.hatch(x - 8, y - 8, 116, 88) +
+  k.box(x + 22, y + 4, 56, 56, { r: 10, station: true }) +
+  k.line([[x + 34, y + 33], [x + 46, y + 45], [x + 66, y + 19]], { cls: 'sk sk-tick' });
+
+const T = (() => {
+  const k = sketch(2300);
+  const x = 80;
+  return {
+    vb: '0 0 340 440',
+    svg:
+      n(0, bubble(k, x, 6) + label(200, 40, 'You ask', { anchor: 'start' })) +
+      `<g style="--i:1">${k.arrow([[x + 50, 84], [x + 45, 100], [x + 50, 116]])}</g>` +
+      n(2, card(k, x, 122) + label(200, 162, 'Alicia drafts', { cls: 'pu', anchor: 'start' })) +
+      `<g style="--i:3">${k.arrow([[x + 50, 202], [x + 45, 218], [x + 50, 234]])}</g>` +
+      n(4, gate(k, x, 244) + label(200, 280, 'You approve', { anchor: 'start' })) +
+      n(5, k.arrow([[x - 10, 280], [34, 220], [x - 10, 160]]) + `<text class="n" transform="translate(18 220) rotate(-90)" text-anchor="middle" data-dg-note>change it in plain words</text>`) +
+      n(6, k.arrow([[x + 50, 334], [x + 45, 354], [x + 50, 374]]) + k.lock(x + 72, 350) + label(x + 86, 348, 'test cases are created', { cls: 'n', anchor: 'start', role: 'note' }) + label(x + 86, 366, 'only after this', { cls: 'n', anchor: 'start', role: 'note' })) +
+      n(7, k.box(x - 10, 382, 120, 30, { r: 8 }) + label(x + 50, 402, 'Azure DevOps')),
+  };
+})();
+---
+
+<div class="pt-dg pt-dg--alicia" data-pt-dg>
+  <ol id={alt} class="pt-sr">
+    <li>You ask Alicia in plain words.</li>
+    <li>Alicia drafts the test cases and shows them to you.</li>
+    <li>You approve them, or ask for a change in plain words and she drafts again.</li>
+    <li>The test cases are created in Azure DevOps only after your approval.</li>
+  </ol>
+  <svg class="pt-dg-tall" viewBox={T.vb} role="img" aria-labelledby={alt}><Fragment set:html={T.svg} /></svg>
+</div>

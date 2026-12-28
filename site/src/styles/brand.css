@@ -1,38 +1,427 @@
-/* Power Testmation brand, taken from powert8n.com: primary hsl(230 80% 55%), secondary hsl(270 70% 60%),
-   accent hsl(190 95% 45%), text hsl(220 20% 20%), font Inter, radius 0.75rem. */
+/* PT8N brand: the identity of the product videos and the logo.
+   Purple #52164B, ink #2A1428, amber #F2A03D on a white reading surface (v14, artboard 04: the beige paper is gone);
+   Figtree (self-hosted, OFL) for display headings, Inter for the rest.
+   Every colour used by the site's own components is defined here, once, as a --pt-* token. Component CSS uses the
+   tokens only, so a second identity can be switched in by replacing this block. */
 
 :root {
-  --sl-font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --pt-primary: #304fe8;
-  --pt-secondary: #9952e0;
-  --pt-cyan: #06bbe0;
-  --pt-gradient: linear-gradient(135deg, var(--pt-primary), var(--pt-secondary));
-  --pt-radius: 0.75rem;
+  /* T12 (fix 24): a fallback sized to Inter's measure, so text keeps its lines when Inter arrives (no layout shift) */
+  --sl-font: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* v14: Figtree, the closest open-licence match to the artboard's Avenir Next Heavy (geometric, two-storey a, same
+     colour at 800-900); one variable latin file, self-hosted through @fontsource-variable/figtree */
+  --pt-font-display: 'Figtree Variable', 'Figtree Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pt-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* dark theme */
-  --sl-color-accent-low: #141f5e;
-  --sl-color-accent: #7088f5;
-  --sl-color-accent-high: #ccd5fd;
+  /* ---- Tokens, dark theme (Starlight's default) ---- */
+  --pt-paper: #1c0f1b;
+  --pt-surface: #2b1829;
+  --pt-ink: #ede3ec;
+  --pt-ink-2: #c4b3c2;
+  --pt-line: #4a2a47;
+  --pt-purple: #52164b;
+  --pt-purple-text: #e0aeda;
+  --pt-amber: #f2a03d;
+  --pt-pass: #4aa26d;
+  --pt-on-purple: #fffdf8;
+  --pt-on-amber: #2a1428;
+  /* the primary button: the brightest thing on a dark screen */
+  --pt-btn-bg: #e0aeda;
+  --pt-btn-bg-hover: #ecc6e7;
+  --pt-btn-fg: #2a1428;
+  --pt-btn-border: #e0aeda;
+  /* the demo band: dark in both themes, a step lighter than the page in dark */
+  --pt-band-bg: #2b1829;
+  --pt-band-card: #1c0f1b;
+  /* the always-dark palette (demo band, dialog, media frames) */
+  --pt-dark-paper: #1c0f1b;
+  --pt-dark-surface: #2b1829;
+  --pt-dark-ink: #ede3ec;
+  --pt-dark-ink-2: #c4b3c2;
+  --pt-dark-line: #4a2a47;
+  --pt-dark-purple-text: #e0aeda;
+  --pt-media-bg: #2a1428;
+  --pt-scrim: rgba(28, 15, 27, 0.82);
+  --pt-backdrop: rgba(28, 15, 27, 0.78);
+  --pt-glow: rgba(122, 42, 112, 0.35);
+  --pt-light: rgba(122, 42, 112, 0.35);
+  --pt-grain-blend: soft-light;
+  /* static grain: SVG feTurbulence, ink-tinted (the tint is the ink colour #2A1428 as a colour matrix) */
+  --pt-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .165 0 0 0 0 .078 0 0 0 0 .157 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  --pt-amber-ring: rgba(242, 160, 61, 0.55);
+  --pt-amber-ring-0: rgba(242, 160, 61, 0);
+  --pt-tint: rgba(122, 42, 112, 0.12);
+  --pt-tint-line: rgba(224, 174, 218, 0.4);
+  --pt-on-purple-line: rgba(255, 253, 248, 0.6);
+  --pt-on-purple-soft: rgba(255, 253, 248, 0.88);
+  --pt-on-purple-hover: rgba(255, 253, 248, 0.08);
+  --pt-lift: 0 1px 1px rgba(0, 0, 0, 0.16), 0 4px 8px rgba(0, 0, 0, 0.16), 0 16px 32px rgba(0, 0, 0, 0.2),
+    0 40px 80px rgba(0, 0, 0, 0.24);
+  --pt-lift-2: 0 1px 1px rgba(0, 0, 0, 0.22), 0 6px 12px rgba(0, 0, 0, 0.22), 0 22px 44px rgba(0, 0, 0, 0.28),
+    0 56px 112px rgba(0, 0, 0, 0.32);
+  --pt-lift-small: 0 1px 1px rgba(0, 0, 0, 0.18), 0 4px 8px rgba(0, 0, 0, 0.18), 0 10px 20px rgba(0, 0, 0, 0.18);
+  --pt-lift-dialog: 0 40px 120px rgba(0, 0, 0, 0.5);
+  --pt-lift-border: 1px solid var(--pt-line);
+
+  /* display type and the hero highlighter (tuned to Anton's metrics: ascent 1.18em, descent 0.33em; at 76% the
+     band sits on the lower half of the letters, like a marker, instead of under the baseline) */
+  --pt-display-weight: 900;
+  --pt-display-tracking: -0.03em;
+  --pt-display-leading: 1.02;
+  /* 1.08: line one's comma clears line two's capitals (audit F3) */
+  --pt-h1-leading: 1.08;
+  --pt-h1-min: 2.25rem;
+  /* the H1 follows its column (container units) so "inside Azure DevOps." always fits on line two */
+  --pt-h1-fluid: 12cqi;
+  --pt-h1-max: 10rem;
+  /* dark: a lower-alpha band, so the light H1 text on it stays >= 4.5:1 (measured 5.6:1) */
+  --pt-mark-bg: color-mix(in srgb, var(--pt-amber) 45%, transparent);
+  --pt-mark-pos: 76%;
+  /* focus ring: >= 3:1 against the ground it sits on (amber on paper is only ~2:1) */
+  --pt-focus: #f2a03d;
+  --pt-focus-on-band: #f2a03d;
+  --pt-focus-on-close: #f2a03d;
+  /* the demo band's top and bottom edge: a line in dark theme, where band and page are close in value */
+  --pt-band-border: 1px solid var(--pt-line);
+  --pt-mark-size: 0.38em;
+  --pt-close-bg: var(--pt-purple);
+  --pt-quote-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem);
+  /* v5 poster type: Anton sets the measure; Inter 800 (bolt) needs ~78% of the size for the same measure */
+  --pt-poster-scale: 1;
+  --pt-mark3d-w: 16%;
+  --pt-mark3d-top: -1.25rem;
+  --pt-site-title: #ffffff;
+  --pt-strip-bg: #f2a03d;
+
+  /* v14 bands (artboard 04, the same in both themes unless redefined below): the dark purple stage, the amber line,
+     the reading band, the near-black films, the lilac Start here, the purple close; the marker underline */
+  --pt-header-bg: #200820;
+  --pt-hero-bg: radial-gradient(56rem 38rem at 50% 78%, #a53b8f 0, #6d1f62 34%, transparent 72%),
+    linear-gradient(#200820, #4a1243 70%, #2c0a29);
+  --pt-hero-ink: #ffffff;
+  --pt-hero-soft: #f3e3f1;
+  --pt-hero-faint: #e5c9e1;
+  --pt-hero-ghost: rgba(255, 255, 255, 0.11);
+  --pt-hero-ghost-hover: rgba(255, 255, 255, 0.18);
+  --pt-hero-ring: rgba(255, 255, 255, 0.1);
+  --pt-stage-shadow: 0 50px 120px rgba(16, 3, 15, 0.6);
+  --pt-card-shadow: 0 24px 50px rgba(16, 3, 15, 0.45);
+  --pt-line-bg: #f2a03d;
+  --pt-line-ink: #2a0a27;
+  --pt-line-rail: #c97a1c;
+  --pt-line-shadow: 0 22px 50px rgba(91, 50, 0, 0.35);
+  --pt-x-bg: #ffffff;
+  --pt-films-bg: #0f030f;
+  --pt-films-ink: #ffffff;
+  --pt-films-soft: #dcc3d9;
+  --pt-films-rule: rgba(255, 255, 255, 0.22);
+  /* Start here (T12, fix 14): a dark plum band in the dark theme, lilac in the light one (below) */
+  --pt-lilac: #2a1228;
+  --pt-on-lilac: #f3e3f1;
+  --pt-on-lilac-2: #dcc3d9;
+  --pt-lilac-rule: rgba(224, 174, 218, 0.28);
+  --pt-start-accent: #e8b9e2;
+  --pt-start-surface: #1c0f1b;
+  --pt-close-glow: radial-gradient(44rem 32rem at 22% 50%, #9a3488, transparent 72%);
+  --pt-footer-bg: #170616;
+  --pt-footer-ink: #dcc3d9;
+  --pt-underline: #f2a03d;
+  --pt-underline-on-line: #ffffff;
+  --pt-draft-bg: #fbe3c2;
+  --pt-draft-ink: #5b3200;
+  --pt-created-bg: #d5f0dd;
+  --pt-created-ink: #0f5128;
+  --pt-logo-shadow: rgba(42, 20, 40, 0.28);
+  /* the compare table's marks: a white tick on the pass colour, a grey dash */
+  --pt-mark-yes-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.3 2.2 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --pt-mark-none-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 6h5' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  /* Old names, kept so every page and component keeps working; now the purple family */
+  --pt-primary: #52164b;
+  --pt-secondary: #7a2a70;
+  --pt-cyan: #a3539a;
+  --pt-gradient: linear-gradient(var(--pt-purple), var(--pt-purple));
+  --pt-radius: 0.875rem;
+
+  /* ---- Starlight: accents and ground ---- */
+  --sl-color-accent-low: #3a1335;
+  --sl-color-accent: #d9a6d2;
+  --sl-color-accent-high: #f6e6f3;
+  --sl-color-bg: var(--pt-paper);
+  --sl-color-bg-nav: var(--pt-surface);
+  --sl-color-bg-sidebar: var(--pt-paper);
+  --sl-color-hairline-light: #3a2238;
+  --sl-color-hairline: #3a2238;
+  --sl-color-hairline-shade: #12090f;
+  --sl-color-gray-5: #4a2a47;
+  --sl-color-gray-6: #2b1829;
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #dde3fd;
-  --sl-color-accent: #304fe8;
-  --sl-color-accent-high: #16288a;
-  --sl-color-white: #29303d;
+  /* v14: a white reading surface (no beige), lilac-grey hairlines */
+  --pt-paper: #ffffff;
+  --pt-surface: #ffffff;
+  --pt-ink: #2a1428;
+  --pt-ink-2: #4a3646;
+  --pt-line: rgba(42, 20, 40, 0.14);
+  --pt-purple-text: #52164b;
+  --pt-btn-bg: #52164b;
+  --pt-btn-bg-hover: #3f1039;
+  --pt-btn-fg: #fffdf8;
+  --pt-btn-border: #52164b;
+  --pt-lilac: #f0dcee;
+  --pt-on-lilac: #2a0a27;
+  --pt-on-lilac-2: #4a2a47;
+  --pt-lilac-rule: rgba(82, 22, 75, 0.25);
+  --pt-start-accent: #52164b;
+  --pt-start-surface: #ffffff;
+  --pt-band-bg: #1c0f1b;
+  --pt-band-card: #2b1829;
+  --pt-light: rgba(255, 253, 248, 0.95);
+  --pt-mark-bg: color-mix(in srgb, var(--pt-amber) 70%, transparent);
+  --pt-focus: #52164b;
+  --pt-band-border: 0 solid transparent;
+  --pt-grain-blend: multiply;
+  --pt-tint: rgba(82, 22, 75, 0.06);
+  --pt-tint-line: rgba(82, 22, 75, 0.35);
+  --pt-lift: 0 1px 1px rgba(42, 20, 40, 0.08), 0 4px 8px rgba(42, 20, 40, 0.08), 0 16px 32px rgba(42, 20, 40, 0.1),
+    0 40px 80px rgba(42, 20, 40, 0.12);
+  --pt-lift-2: 0 1px 1px rgba(42, 20, 40, 0.11), 0 6px 12px rgba(42, 20, 40, 0.11), 0 22px 44px rgba(42, 20, 40, 0.14),
+    0 56px 112px rgba(42, 20, 40, 0.17);
+  --pt-lift-small: 0 1px 1px rgba(42, 20, 40, 0.1), 0 4px 8px rgba(42, 20, 40, 0.1), 0 10px 20px rgba(42, 20, 40, 0.1);
+  --pt-lift-border: 1px solid rgba(42, 20, 40, 0.08);
+
+  --sl-color-accent-low: #f0e1ee;
+  --sl-color-accent: #52164b;
+  --sl-color-accent-high: #2a1428;
+  --sl-color-white: #2a1428;
+  --sl-color-bg: var(--pt-paper);
+  --sl-color-bg-nav: var(--pt-surface);
+  --sl-color-bg-sidebar: #fbf8fb;
+  --sl-color-hairline-light: #efe8ee;
+  --sl-color-hairline: #e4d9e3;
+  --sl-color-hairline-shade: #cdbfcb;
+  --sl-color-gray-6: #f3edf2;
+  --sl-color-gray-7: #f9f6f9;
 }
 
-/* Hero: the product name in the brand gradient, as on powert8n.com */
-.hero h1 {
-  background: linear-gradient(90deg, var(--pt-primary), var(--pt-cyan) 55%, var(--pt-secondary));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* ===================================================================================================
+   Second identity, "bolt": the blue-violet system of powert8n.com and of the header's bolt logo.
+   Built with PT_BRAND=bolt (npm run build:bolt), which puts data-brand="bolt" on <html> in the server-rendered
+   HTML. Only tokens change here; every --pt-* token of the default identity is redefined for both themes.
+   =================================================================================================== */
+:root[data-brand='bolt'] {
+  --pt-font-display: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pt-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- dark theme ---- */
+  --pt-paper: #0d1020;
+  --pt-surface: #161a2e;
+  --pt-ink: #e9ecf7;
+  --pt-ink-2: #aeb6cc;
+  --pt-line: #2a3050;
+  --pt-purple: #3150e8;
+  --pt-purple-text: #a9b8ff;
+  --pt-amber: #3ad0ee;
+  --pt-pass: #4ac38a;
+  --pt-on-purple: #ffffff;
+  --pt-on-amber: #0d1020;
+  --pt-btn-bg: #a9b8ff;
+  --pt-btn-bg-hover: #c6d0ff;
+  --pt-btn-fg: #0d1020;
+  --pt-btn-border: #a9b8ff;
+  --pt-band-bg: #161a2e;
+  --pt-band-card: #0d1020;
+  --pt-dark-paper: #0d1020;
+  --pt-dark-surface: #161a2e;
+  --pt-dark-ink: #e9ecf7;
+  --pt-dark-ink-2: #aeb6cc;
+  --pt-dark-line: #2a3050;
+  --pt-dark-purple-text: #a9b8ff;
+  --pt-media-bg: #0d1020;
+  --pt-scrim: rgba(13, 16, 32, 0.82);
+  --pt-backdrop: rgba(13, 16, 32, 0.78);
+  --pt-glow: rgba(49, 80, 232, 0.3);
+  --pt-light: rgba(49, 80, 232, 0.16);
+  --pt-grain-blend: normal;
+  /* a clean ground: no grain in this identity */
+  --pt-grain-image: none;
+  --pt-amber-ring: rgba(58, 208, 238, 0.55);
+  --pt-amber-ring-0: rgba(58, 208, 238, 0);
+  --pt-tint: rgba(49, 80, 232, 0.14);
+  --pt-tint-line: rgba(169, 184, 255, 0.4);
+  --pt-on-purple-line: rgba(255, 255, 255, 0.6);
+  --pt-on-purple-soft: rgba(255, 255, 255, 0.9);
+  --pt-on-purple-hover: rgba(255, 255, 255, 0.1);
+  --pt-lift: 0 1px 1px rgba(0, 0, 0, 0.16), 0 4px 8px rgba(0, 0, 0, 0.16), 0 16px 32px rgba(0, 0, 0, 0.2),
+    0 40px 80px rgba(0, 0, 0, 0.24);
+  --pt-lift-2: 0 1px 1px rgba(0, 0, 0, 0.22), 0 6px 12px rgba(0, 0, 0, 0.22), 0 22px 44px rgba(0, 0, 0, 0.28),
+    0 56px 112px rgba(0, 0, 0, 0.32);
+  --pt-lift-small: 0 1px 1px rgba(0, 0, 0, 0.18), 0 4px 8px rgba(0, 0, 0, 0.18), 0 10px 20px rgba(0, 0, 0, 0.18);
+  --pt-lift-dialog: 0 40px 120px rgba(0, 0, 0, 0.5);
+  --pt-lift-border: 1px solid var(--pt-line);
+
+  /* display type: Inter 800 instead of Anton (Inter is wider, so the H1 is smaller); a lighter highlighter
+     band, placed for Inter's metrics (ascent 0.97em, descent 0.24em) */
+  --pt-display-weight: 800;
+  --pt-display-tracking: -0.035em;
+  --pt-display-leading: 1.02;
+  --pt-h1-leading: 1.08;
+  --pt-h1-min: 2rem;
+  --pt-h1-fluid: 9.5cqi;
+  --pt-h1-max: 8rem;
+  --pt-mark-bg: color-mix(in srgb, var(--pt-amber) 30%, transparent);
+  --pt-mark-pos: 70%;
+  --pt-focus: #a9b8ff;
+  --pt-focus-on-band: #a9b8ff;
+  --pt-focus-on-close: #ffffff;
+  --pt-band-border: 1px solid var(--pt-line);
+  --pt-mark-size: 0.34em;
+  --pt-quote-size: clamp(1.9rem, 1.25rem + 2.2vw, 3.1rem);
+  --pt-poster-scale: 0.78;
+  --pt-mark3d-w: 15%;
+  --pt-mark3d-top: -1rem;
+  --pt-site-title: #ffffff;
+  --pt-strip-bg: #bdeff9;
+
+  /* v14 bands in the bolt colours: navy stage with the blue-violet light, a cyan line, white reading band, near-black
+     films, an ice-blue Start here, the gradient close; a cyan marker */
+  --pt-header-bg: #0b0e1d;
+  --pt-hero-bg: radial-gradient(56rem 38rem at 50% 78%, #6a4fe6 0, #2c3ab0 34%, transparent 72%),
+    linear-gradient(#0b0e1d, #1a2160 70%, #0f1330);
+  --pt-hero-ink: #ffffff;
+  --pt-hero-soft: #e4e8fb;
+  --pt-hero-faint: #c9d0f2;
+  --pt-hero-ghost: rgba(255, 255, 255, 0.11);
+  --pt-hero-ghost-hover: rgba(255, 255, 255, 0.18);
+  --pt-hero-ring: rgba(255, 255, 255, 0.1);
+  --pt-stage-shadow: 0 50px 120px rgba(5, 7, 20, 0.6);
+  --pt-card-shadow: 0 24px 50px rgba(5, 7, 20, 0.45);
+  --pt-line-bg: #8fe3f5;
+  --pt-line-ink: #0b0e1d;
+  --pt-line-rail: #3aa9c4;
+  --pt-line-shadow: 0 22px 50px rgba(5, 40, 60, 0.3);
+  --pt-x-bg: #ffffff;
+  --pt-films-bg: #070912;
+  --pt-films-ink: #ffffff;
+  --pt-films-soft: #c9d0f2;
+  --pt-films-rule: rgba(255, 255, 255, 0.22);
+  --pt-lilac: #161a2e;
+  --pt-on-lilac: #e9ecf7;
+  --pt-on-lilac-2: #c9d0f2;
+  --pt-lilac-rule: rgba(169, 184, 255, 0.3);
+  --pt-start-accent: #b4c2ff;
+  --pt-start-surface: #0d1020;
+  --pt-close-glow: radial-gradient(44rem 32rem at 22% 50%, rgba(255, 255, 255, 0.16), transparent 72%);
+  --pt-footer-bg: #070912;
+  --pt-footer-ink: #c9d0f2;
+  --pt-underline: #3ad0ee;
+  --pt-underline-on-line: #ffffff;
+  --pt-draft-bg: #dff3fb;
+  --pt-draft-ink: #0b3a4a;
+  --pt-created-bg: #d5f0dd;
+  --pt-created-ink: #0f5128;
+  --pt-logo-shadow: rgba(13, 16, 32, 0.3);
+  /* the brand signature, allowed in this identity only: the site's diagonal gradient */
+  --pt-gradient: linear-gradient(135deg, #3150e8, #9952e0);
+  --pt-close-bg: var(--pt-gradient);
+  /* the compare table's marks: a white tick on the pass colour, a cool grey dash */
+  --pt-mark-yes-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.3 2.2 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --pt-mark-none-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 6h5' stroke='%23838ba0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  --pt-primary: #3150e8;
+  --pt-secondary: #9952e0;
+  --pt-cyan: #06bbe0;
+  --pt-radius: 0.875rem;
+
+  /* ---- Starlight, dark ---- */
+  --sl-color-accent-low: #141f5e;
+  --sl-color-accent: #7088f5;
+  --sl-color-accent-high: #ccd5fd;
+  --sl-color-bg: var(--pt-paper);
+  --sl-color-bg-nav: var(--pt-surface);
+  --sl-color-bg-sidebar: var(--pt-paper);
+  --sl-color-hairline-light: #222842;
+  --sl-color-hairline: #222842;
+  --sl-color-hairline-shade: #070912;
+  --sl-color-gray-5: #2a3050;
+  --sl-color-gray-6: #161a2e;
 }
-.hero img,
-.pt-hero-video {
-  border-radius: var(--pt-radius);
-  box-shadow: 0 0 40px hsl(230 80% 55% / 0.25);
+
+:root[data-brand='bolt'][data-theme='light'] {
+  --pt-paper: #ffffff;
+  --pt-surface: #f6f7fb;
+  --pt-ink: #29303d;
+  --pt-ink-2: #576175;
+  --pt-line: #e2e4e9;
+  --pt-purple-text: #2a45cc;
+  --pt-amber: #06bbe0;
+  --pt-pass: #1e9e62;
+  --pt-btn-bg: var(--pt-gradient);
+  --pt-btn-bg-hover: linear-gradient(135deg, #2541d0, #8843cf);
+  --pt-btn-fg: #ffffff;
+  --pt-btn-border: transparent;
+  --pt-lilac: #e3e8fd;
+  --pt-on-lilac: #0b0e1d;
+  --pt-on-lilac-2: #2a3050;
+  --pt-lilac-rule: rgba(42, 69, 204, 0.25);
+  --pt-start-accent: #2a45cc;
+  --pt-start-surface: #ffffff;
+  --pt-band-bg: #0d1020;
+  --pt-band-card: #161a2e;
+  --pt-light: rgba(49, 80, 232, 0.06);
+  --pt-focus: #3150e8;
+  --pt-band-border: 0 solid transparent;
+  --pt-tint: rgba(49, 80, 232, 0.06);
+  --pt-tint-line: rgba(49, 80, 232, 0.35);
+  --pt-lift: 0 1px 1px rgba(41, 48, 61, 0.08), 0 4px 8px rgba(41, 48, 61, 0.08), 0 16px 32px rgba(41, 48, 61, 0.1),
+    0 40px 80px rgba(41, 48, 61, 0.12);
+  --pt-lift-2: 0 1px 1px rgba(41, 48, 61, 0.11), 0 6px 12px rgba(41, 48, 61, 0.11), 0 22px 44px rgba(41, 48, 61, 0.14),
+    0 56px 112px rgba(41, 48, 61, 0.17);
+  --pt-lift-small: 0 1px 1px rgba(41, 48, 61, 0.1), 0 4px 8px rgba(41, 48, 61, 0.1), 0 10px 20px rgba(41, 48, 61, 0.1);
+  --pt-lift-border: 1px solid rgba(41, 48, 61, 0.08);
+
+  --sl-color-accent-low: #e3e8fd;
+  --sl-color-accent: #2a45cc;
+  --sl-color-accent-high: #16288a;
+  --sl-color-white: #29303d;
+  --sl-color-bg: var(--pt-paper);
+  --sl-color-bg-nav: var(--pt-paper);
+  --sl-color-bg-sidebar: var(--pt-paper);
+  --sl-color-hairline-light: #eceef2;
+  --sl-color-hairline: #e2e4e9;
+  --sl-color-hairline-shade: #cfd3dc;
+  --sl-color-gray-6: #eef0f5;
+  --sl-color-gray-7: #f6f7fb;
+}
+
+/* Fallback for Inter while it loads (T12, fix 24): Arial scaled to Inter's width and vertical metrics (the values
+   next/font computes for Inter), so a paragraph wraps the same before and after the swap (guide 02 and 05 shifted 28 px). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+
+/* Fallback for Figtree while it loads: Arial Black is close in colour; sized and spaced to Figtree 900's measure
+   (Figtree's ascent 0.95em, descent 0.25em), so the headings keep their line count. */
+@font-face {
+  font-family: 'Figtree Fallback';
+  src: local('Arial Black'), local('Arial-Black'), local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 92%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+/* Focus: a 2px ring in the focus colour of the ground it sits on, everywhere */
+:focus-visible {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 3px;
 }
 
 .sl-markdown-content img {
@@ -41,18 +430,9 @@
 }
 
 .sl-link-button.primary {
-  background: var(--pt-gradient);
-  border-color: transparent;
-}
-
-/* Landing hero video: same frame as the screenshot it replaces */
-.pt-hero-video {
-  display: block;
-  width: 100%;
-  max-width: 36rem;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: #141f5e;
+  background: var(--pt-btn-bg);
+  border-color: var(--pt-btn-border);
+  color: var(--pt-btn-fg);
 }
 
 .pt-small-print {
@@ -63,4 +443,384 @@
 /* The compare page needs the room for its seven-column table */
 :root:has(.compare) {
   --sl-content-width: 76rem;
+}
+
+/* Site title in the header (every page, both identities, both themes): like the product's own wordmark, a heavy,
+   compact grotesque. Inter Variable 800, tight tracking; ink in light, near-white in dark. */
+.site-title {
+  font-family: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--pt-site-title);
+}
+
+/* Docs tables that scroll sideways show it: soft shadows at the edge that has more (audit F23). The two "local"
+   gradients cover the shadows when the table is scrolled to that edge. */
+.sl-markdown-content table {
+  background:
+    linear-gradient(to right, var(--sl-color-bg) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--sl-color-bg) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), transparent) left / 0.9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), transparent) right / 0.9rem 100% no-repeat scroll;
+}
+/* control outlines ≥ 3:1 against the page in dark (audit F14): the docs' search and page-action buttons */
+:root[data-theme='dark'] site-search button,
+:root[data-theme='dark'] .action-button {
+  border-color: color-mix(in srgb, var(--sl-color-white) 50%, var(--sl-color-bg));
+}
+
+/* Focus without a size change (critique F14). The skip link keeps its padding while it is hidden (it is fixed, so
+   it never moves the page), and the image-zoom button keeps its 44px box and its border: hidden, both are clipped
+   to nothing; focused, the clip goes and the 2px focus outline above shows. */
+a.sl-skip-link {
+  padding: 0.5rem 1rem;
+}
+starlight-image-zoom-zoomable button.starlight-image-zoom-control:not(:focus):not(:focus-within) {
+  clip: auto;
+  clip-path: inset(50%);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 10px;
+  border: 2px solid var(--sl-color-gray-2);
+  overflow: visible;
+}
+
+/* Wide screenshots on phones (critique F7). scripts/prepare-content.mjs wraps every capture at least 840px wide in
+   .pt-wide with its pixel width as --pt-w. The captures are taken at 2x; fitted to a phone column they show Azure
+   DevOps text at 6-8px. Here they show at half their pixel width (the size they had on screen) in a frame that
+   scrolls sideways; tap-to-zoom still shows the whole capture. */
+.pt-wide {
+  display: block;
+}
+@media (max-width: 50rem) {
+  .pt-wide {
+    container-type: inline-size;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pt-tint-line) transparent;
+    border-radius: 0.5rem;
+  }
+  .pt-wide starlight-image-zoom-zoomable {
+    width: max-content;
+    max-width: none;
+  }
+  .sl-markdown-content .pt-wide img {
+    /* never narrower than the column, never wider than the capture's own pixels */
+    width: min(calc(var(--pt-w) * 1px), max(100cqi, calc(var(--pt-w) * 0.5px)));
+    max-width: none;
+    height: auto;
+  }
+}
+
+/* ===================================================================================================
+   v14: the guide, examples and other pages in the landing's family, calm for reading. The header is the landing's
+   dark purple stage (both themes), headings take the display face, links carry an amber underline, callouts are
+   tinted boxes with a full border (no side bar). The reading surface stays white (light) or deep plum (dark).
+   =================================================================================================== */
+:root header.header {
+  background: var(--pt-header-bg);
+  border-bottom-color: transparent;
+  /* Starlight's header parts (search, theme select, menu button, icons) read these: light-on-dark in both themes */
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: var(--pt-hero-soft);
+  --sl-color-gray-2: var(--pt-hero-faint);
+  --sl-color-gray-3: var(--pt-hero-faint);
+  --sl-color-gray-4: color-mix(in srgb, var(--pt-hero-faint) 70%, var(--pt-header-bg));
+  --sl-color-gray-5: color-mix(in srgb, #ffffff 30%, var(--pt-header-bg));
+  --sl-color-gray-6: color-mix(in srgb, #ffffff 10%, var(--pt-header-bg));
+  --sl-color-black: color-mix(in srgb, #ffffff 6%, var(--pt-header-bg));
+  --sl-color-text-accent: var(--pt-amber);
+  --sl-color-accent: var(--pt-amber);
+  --sl-color-hairline-shade: transparent;
+  /* focus rings on the dark header: the amber, not the page's purple */
+  --pt-focus: var(--pt-amber);
+  color-scheme: dark;
+}
+:root header.header .site-title {
+  color: var(--pt-site-title);
+}
+:root header.header .site-title img {
+  border-radius: 9px;
+}
+
+/* headings of the docs in the display face; the body stays Inter */
+.sl-markdown-content :is(h1, h2, h3),
+.content-panel h1#_top {
+  font-family: var(--pt-font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.content-panel h1#_top {
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+/* links in running text: the purple text, an amber underline below the letters */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--sl-color-text-accent);
+  text-decoration-color: var(--pt-amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-thickness: 3px;
+}
+::selection {
+  background: color-mix(in srgb, var(--pt-amber) 45%, transparent);
+}
+
+/* callouts: a tinted box with a full border, in the identity's purple (note, tip) or amber (caution) */
+.starlight-aside {
+  border: 1px solid var(--sl-color-asides-border);
+  border-radius: 0.75rem;
+}
+.starlight-aside--note,
+.starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--sl-color-text-accent);
+  --sl-color-asides-border: color-mix(in srgb, var(--pt-purple-text) 40%, transparent);
+  background-color: color-mix(in srgb, var(--pt-purple-text) 7%, var(--sl-color-bg));
+}
+.starlight-aside--caution {
+  --sl-color-asides-border: color-mix(in srgb, var(--pt-amber) 70%, transparent);
+  background-color: color-mix(in srgb, var(--pt-amber) 14%, var(--sl-color-bg));
+}
+:root[data-theme='light'] .starlight-aside--caution {
+  --sl-color-asides-text-accent: #7a4300;
+}
+
+/* the sidebar's current page: the identity's purple, bold */
+nav.sidebar [aria-current='page'],
+.sidebar-content [aria-current='page'] {
+  font-weight: 650;
+}
+
+/* the guide's "Who does this" and "Updating from…" notes are blockquotes: shown as the same tinted box as the
+   callouts, with a full border (no side bar) */
+.sl-markdown-content blockquote {
+  padding: 0.85rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--pt-purple-text) 30%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--pt-purple-text) 5%, var(--sl-color-bg));
+  color: var(--sl-color-white);
+}
+.sl-markdown-content blockquote > :first-child {
+  margin-top: 0;
+}
+
+/* ===================================================================================================
+   T12 (critique fixes, the guide and examples; numbers are the critique's)
+   =================================================================================================== */
+
+/* 23. prose at a reading measure (about 75 characters a line); captures, tables and the frames stay wider. Paragraphs
+   avoid a one-word last line; headings balance (above). */
+.sl-markdown-content :is(p, ul, ol, dl, blockquote, .starlight-aside):not(:where(.not-content *)):not(:has(img, .pt-cap, table)) {
+  max-inline-size: 38rem;
+}
+.sl-markdown-content :is(p, li, dd, blockquote):not(:where(.not-content *)) {
+  text-wrap: pretty;
+}
+.sl-markdown-content :is(li, td, th) :is(p, ul, ol) {
+  max-inline-size: none;
+}
+
+/* 22. phones: Copy Markdown, Open and Share in one compact row, each 44 px tall */
+@media (max-width: 50rem) {
+  :root div.actions-container {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+  :root div.actions-container .dropdown-container {
+    gap: 0.4rem;
+  }
+  :root div.actions-container .action-button {
+    height: 44px;
+    min-height: 44px;
+    padding-inline: 0.65rem;
+    white-space: nowrap;
+  }
+}
+
+/* 25. phones: Starlight's controls at least 44 px: the menu, search, the skip link, the "On this page" contents and its
+   links */
+@media (max-width: 50rem) {
+  :root {
+    --sl-menu-button-size: 2.75rem;
+  }
+  :root site-search button[data-open-modal] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  :root a.sl-skip-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  :root mobile-starlight-toc summary {
+    min-height: 44px;
+  }
+  :root mobile-starlight-toc .isMobile a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  :root .pagination-links a {
+    min-height: 44px;
+  }
+  :root header.header .site-title {
+    min-height: 44px;
+  }
+  :root .expressive-code .copy button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* 26. a focused video shows its ring: inside its edge, in amber over the dark film (outside it, the phone column's edge
+   cut it off) */
+.pt-video video:focus-visible {
+  outline: 3px solid var(--pt-amber);
+  outline-offset: -3px;
+}
+
+/* 21. the examples index: a list of cards (src/components/captures/examples-index.ts) */
+.sl-markdown-content .pt-exindex {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  max-inline-size: none;
+}
+.pt-exindex .pt-ex {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: start;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.9rem;
+  background: var(--sl-color-bg);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.pt-exindex .pt-ex:hover {
+  border-color: var(--pt-tint-line);
+  background: var(--pt-tint);
+}
+.pt-exindex .pt-ex:has(.pt-ex-a:focus-visible) {
+  outline: 2px solid var(--pt-focus);
+  outline-offset: 2px;
+}
+.pt-exindex .pt-ex-n {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.6rem;
+  background: var(--pt-purple);
+  color: var(--pt-on-purple);
+  font-family: var(--pt-font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pt-exindex .pt-ex-body {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.pt-exindex .pt-ex-t {
+  font-family: var(--pt-font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pt-exindex .pt-ex-a {
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+/* the whole card is the link's target */
+.pt-exindex .pt-ex-a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.pt-exindex .pt-ex-a:focus-visible {
+  outline: none;
+}
+.pt-exindex .pt-ex:hover .pt-ex-a {
+  text-decoration: underline;
+  text-decoration-color: var(--pt-amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.pt-exindex .pt-ex-d {
+  color: var(--sl-color-gray-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.pt-exindex .pt-ex-s {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+  font-variant-numeric: tabular-nums;
+}
+.pt-exindex .pt-ex-k {
+  margin-right: 0.35rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pt-amber) 22%, transparent);
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-xs);
+  font-weight: 650;
+}
+.pt-exindex .pt-ex-thumb {
+  grid-column: 2;
+  position: relative;
+  display: block;
+  width: min(100%, 15rem);
+  height: 8.5rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.6rem;
+  background: #fff;
+}
+.sl-markdown-content .pt-exindex .pt-ex-thumb img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
+}
+@media (min-width: 50rem) {
+  .pt-exindex .pt-ex--pic {
+    grid-template-columns: auto minmax(0, 1fr) 13rem;
+  }
+  .pt-exindex .pt-ex-thumb {
+    grid-column: 3;
+    grid-row: 1;
+    width: 13rem;
+    height: 7.5rem;
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-exindex .pt-ex {
+    transition: none;
+  }
 }

@@ -44,7 +44,7 @@ You can name plans or suites, an area or iteration path, tags, priority, state, 
 
 If you tick **Include a 1-hour session token**, the project's `.env` file gets a token that lets the project read and update your test cases in Azure DevOps, with your own permissions. It's handy for a first try.
 - It **stops working after about an hour**. After that, the project needs a personal access token (6.3).
-- It's written only in `.env`, and it's never stored by Power Testmation.
+- It's written only in `.env`, and it's never stored by PT8N.
 - **Don't share** the zip or its `.env` file while the token is valid.
 
 > **The link says "This download is no longer available"?** Links expire when you start a new chat or Alicia builds a newer project with the same name. Ask Alicia to generate the project again.
@@ -94,7 +94,7 @@ npm run report       # the last run's report
 
 If your project uses Knowledge (section 5), the exported project can read it **offline**, so the coding agents see which test cases, runs and defects already exist before they write a test.
 
-1. In Power Testmation, press **Sync knowledge** (5.6).
+1. In PT8N, press **Sync knowledge** (5.6).
 2. In the exported project, run:
    ```bash
    npm run knowledge -- pull

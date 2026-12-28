@@ -1,6 +1,6 @@
 ---
 title: Playwright export
-description: Alicia turns Power Testmation test cases into a Playwright project with one test file per test case, coding agents and an Azure Pipelines file.
+description: Alicia turns PT8N test cases into a Playwright project with one test file per test case, coding agents and an Azure Pipelines file.
 ---
 
 When your test cases are ready to automate, Alicia turns them into a Playwright project you finish in your own IDE.

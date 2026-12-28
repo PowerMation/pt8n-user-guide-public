@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 585" width="585" height="585" role="img" aria-label="t8n">
+  <title>t8n</title>
+
+  <rect id="t8n-box" width="585" height="585" rx="90" fill="#52164B"/>
+
+  <g id="t8n-glyphs" fill="#FFFFFF">
+    <!-- t: stem + crossbar + rounded foot -->
+    <path id="t8n-t" d="M67 187 H141 V255 H201 V311 H141 V440 Q141 468 165 468 H201 V532 H150 C95 532 67 505 67 450 V311 H21 V255 H67 Z"/>
+
+    <!-- 8: outer silhouette (two bowls with a pinched waist) minus two counters -->
+    <path id="t8n-8" fill-rule="evenodd" d="
+      M351 219
+      C407 219 448 252 448 303
+      C448 333 434 354 410 366
+      C440 378 461 404 461 444
+      C461 497 412 537 351 537
+      C290 537 242 497 242 444
+      C242 404 262 378 292 366
+      C268 354 255 333 255 303
+      C255 252 296 219 351 219 Z
+      M309 308 a41.5 42.5 0 1 0 83 0 a41.5 42.5 0 1 0 -83 0 Z
+      M302 441 a49 48 0 1 0 98 0 a49 48 0 1 0 -98 0 Z"/>
+
+    <!-- n: superscript -->
+    <path id="t8n-n" d="M405 35 H450 V55 C465 40 485 33 505 33 C545 33 567 55 567 95 V210 H522 V100 C522 83 512 76 497 76 C470 76 450 92 450 115 V210 H405 Z"/>
+  </g>
+</svg>

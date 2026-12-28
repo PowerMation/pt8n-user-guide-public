@@ -1,0 +1,18 @@
+---
+// Starlight Head override: Starlight's own head, plus, on the home page only, a preload of the Figtree latin woff2
+// (the display face of the default identity; the same file the @fontsource CSS points at, so the browser fetches it
+// once). The bolt identity sets its display type in Inter, so it neither preloads nor uses Figtree. Every page preloads
+// the Inter latin woff2 (the body face).
+import Default from '@astrojs/starlight/components/Head.astro';
+import figtreeUrl from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+const { id } = Astro.locals.starlightRoute;
+const isHome = id === '' || id === 'index';
+const usesFigtree = import.meta.env.PT_BRAND !== 'bolt';
+---
+
+<Default />
+{/* T12 (fix 24): Inter, the body face, is preloaded on every page, so it arrives before the first paint when it can */}
+<link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+{isHome && usesFigtree && <link rel="preload" href={figtreeUrl} as="font" type="font/woff2" crossorigin />}
