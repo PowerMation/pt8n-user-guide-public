@@ -7,7 +7,7 @@
     "dev": "node scripts/prepare-content.mjs && astro dev",
     "build": "node scripts/prepare-content.mjs && astro build",
     "preview": "astro preview",
-    "check:landing": "node scripts/check-landing.mjs",
+    "check:landing": "node scripts/check-landing.mjs && node scripts/check-phone-width.mjs",
     "shoot:landing": "node scripts/shoot-landing.mjs",
     "check:captures": "node scripts/check-captures.mjs",
     "build:bolt": "node scripts/prepare-content.mjs && PT_BRAND=bolt astro build --outDir dist-bolt",

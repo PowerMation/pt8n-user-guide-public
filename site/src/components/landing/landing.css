@@ -4796,3 +4796,12 @@
   align-self: center;
   align-content: start;
 }
+
+/* A sideways scroller holds its own hidden text: positioned from the page, that text made phones lay the page out at
+   860px, with the search button off the screen. */
+.pt-landing .pt-films,
+.pt-landing .pt-wf-list,
+.pt-landing .pt-xp-tree,
+.pt-landing .okf-board {
+  position: relative;
+}
